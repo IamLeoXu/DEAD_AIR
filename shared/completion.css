@@ -1,0 +1,24 @@
+/* In the integrated edition the recording belongs to the current programme. */
+#endingResult #stationEnd,#afterTape button{
+  display:flex;align-items:center;justify-content:center;min-height:46px;padding:12px 20px;
+  border:1px solid #eee9dd85;border-radius:0;background:#231f30;color:#fff9e7;
+  font:700 15px/1.45 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:.05em;cursor:pointer;
+}
+#endingResult #stationEnd{width:100%;margin:14px 0 8px;background:#fff3da;color:#18121e;box-shadow:4px 4px 0 #100e16}
+#endingResult #stationEnd:hover,#afterTape #tapeEnd{background:#d2fa50;color:#141218;border-color:#d2fa50}
+#afterTape{
+  position:absolute;z-index:5;top:calc(50% - 17px);left:50%;transform:translate(-50%,-50%);
+  width:min(840px,92%);display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+  color:#fff6e7;background:#171420fa;padding:clamp(18px,2vw,32px);
+  border:1px solid #9e92a5;border-left:6px solid #d2fa50;box-shadow:0 0 0 150vmax #06041083,8px 10px #0b0910aa;
+  font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;text-align:left;
+}
+#afterTape[hidden],#afterTape button[hidden]{display:none!important}
+#afterTape div{margin-right:auto;display:grid;gap:6px}
+#afterTape small{color:#d2fa50;font:700 12px Consolas,monospace;letter-spacing:.14em}
+#afterTape strong{font-size:clamp(18px,1.55vw,26px)}
+#afterTape span{font-size:14px;color:#cec5d7}
+#afterTape button:hover,#afterTape #tapeEnd:hover{background:#fff7dc;color:#171420}
+#afterTape button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:790px){#afterTape div{width:100%}#afterTape button{flex:1;padding:10px 6px;font-size:13px;white-space:nowrap}}
+

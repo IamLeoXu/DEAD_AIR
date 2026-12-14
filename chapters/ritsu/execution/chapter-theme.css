@@ -1,0 +1,26 @@
+/* Color identity only; all receiver sizes and positions remain Chapter01's originals. */
+.loading-title h1{color:#d9f3ff}.loading-tape-caption{color:#a8dfff}.record-title{color:#b8ddfa}
+#lyric{max-width:none;pointer-events:none;transition:none}
+#lyric .lyric-copy{padding:0;border:0;background:none;box-shadow:none;max-width:none}
+#lyric .lyric-copy span{display:block;font-size:var(--score-font,28px);line-height:1.14;color:#f0f7fb;text-shadow:0 2px 2px #061026,2px 0 1px #061026,-2px 0 1px #061026;letter-spacing:-.02em;font-weight:800;white-space:normal}
+#lyric .lyric-copy span:empty{display:none}
+#lyric .lyric-copy span+span{color:#bce6ff;font-size:calc(var(--score-font,28px)*.94);margin-top:.12em}
+#lyric[data-score=chant] .lyric-copy span{font-family:Impact,"Arial Black",sans-serif;font-weight:400;letter-spacing:.015em;text-transform:uppercase;line-height:1.04}
+#lyric[data-score=quiet] .lyric-copy span{font-weight:600;letter-spacing:.015em}
+#lyric[data-align=center]{text-align:center}#lyric[data-align=right]{text-align:right}#lyric[data-align=left]{text-align:left}
+
+/* Fade from black with tape hiss, then keep the normal one-second snow tail. */
+#picture[data-composition=blackout][data-transport=source]::after{content:"";position:absolute;inset:0;z-index:300;background:#000;pointer-events:none;opacity:calc(1 - var(--tail-snow,0));mix-blend-mode:normal}
+
+/* Both refrains keep the small lead separate from the translucent cut letters. */
+#lyric:is([data-type=accent],[data-type=water]){position:absolute;inset:0!important;display:block;text-align:left;pointer-events:none}
+#lyric:is([data-type=accent],[data-type=water]) .lyric-copy{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#lyric:is([data-type=accent],[data-type=water])::before{
+  position:absolute;display:block;content:attr(data-lead);font:italic 900 var(--lead-font)/1 Bahnschrift,"Arial Black",Arial,sans-serif;
+  transform:skewX(-7deg);letter-spacing:.065em;color:#fff5e2;
+  text-shadow:0 1px 3px #050b20,0 0 6px #050b20;white-space:nowrap
+}
+#lyric[data-type=accent]::before{left:7.3%;bottom:41.6%}
+#lyric[data-type=water]::before{left:8.65%;top:7.25%;font-size:calc(var(--lead-font)*.87);letter-spacing:.1em}
+#lyric[data-echo=waiting] #lyricTwo{visibility:hidden}
+#lyric[data-echo=one] #lyricTwo{clip-path:inset(0 50% 0 0);width:max-content}

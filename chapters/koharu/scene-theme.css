@@ -1,0 +1,6 @@
+/* Shared workstations with Chapter01's warm pink/plum wash. Functional UI colors stay intact. */
+.app[data-scene=lobby] .stage-backdrop{background-image:url('assets/chapter-shared/line-desk.png');filter:saturate(.58) hue-rotate(48deg) brightness(.62)}
+.app[data-scene=archive] .stage-backdrop{background-image:url('assets/chapter-shared/records-desk.png');filter:saturate(.52) hue-rotate(48deg) brightness(.58)}
+.app:not([data-scene=studio]) .stage-shade{background:linear-gradient(0deg,#17101be8,transparent 42%),linear-gradient(90deg,#3e18369c,#6f3a593d)}
+
+:root{--air-exterior:url('../../chapters/koharu/assets/city.webp');--air-residence:url('../../chapters/koharu/assets/empty-windows.webp');--air-shelf:url('../../chapters/koharu/assets/paper-vault.webp')}

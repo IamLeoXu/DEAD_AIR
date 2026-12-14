@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111019">
+  <title>DEAD AIR · 积隅 / 第一章 2.1.2</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23d2f850' d='M0 0h40v40H0z'/%3E%3Cpath fill='%23111019' d='M9 6h9q16 0 16 14T18 34H9zm8 7v14h2q8 0 8-7t-8-7z'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="execution/assets/character/details/calm-empty-hands.png?v=0.8.1">
+  <link rel="preload" as="image" href="assets/city.webp">
+  <link rel="stylesheet" href="../../shared/workbench/style.css">
+  <link rel="stylesheet" href="../../shared/workbench/chapter.css">
+  <link rel="stylesheet" href="../../shared/workbench/life.css">
+  <link rel="stylesheet" href="../../shared/workbench/radio.css?v=0.8.1">
+  <link rel="stylesheet" href="../../shared/workbench/edition.css?v=0.8.1">
+  <link rel="stylesheet" href="../../shared/workbench/onboarding.css?v=0.8.1">
+  <link rel="stylesheet" href="../../shared/workbench/programme.css?v=0.8.1">
+  <link rel="stylesheet" href="../../shared/workbench/revision.css?v=0.8.1">
+  <link rel="stylesheet" href="../../shared/workbench/journey.css?v=2.1.2">
+  <link rel="stylesheet" href="../../shared/workbench/inquiry.css?v=2.1.2">
+  <link rel="stylesheet" href="../../shared/workbench/portrait.css?v=2.1.2">
+  <link rel="stylesheet" href="../../shared/workbench/revision-v0110.css?v=2.1.2">
+  <link rel="stylesheet" href="../../shared/workbench/revision-v0120.css?v=2.1.2">
+  <link rel="stylesheet" href="../../shared/workbench/release-v200.css?v=2.1.2">
+  <link rel="stylesheet" href="../../shared/workbench/revision-v201.css?v=2.1.2">
+  <link rel="stylesheet" href="../../shared/workbench/revision-v204.css?v=2.1.2">
+  <link rel="stylesheet" href="scene-theme.css?v=2.1.2">
+<script id="chapterScripts" type="application/json">["case-data.js?v=2.1.2","chapter-data.js","life-data.js","radio-data.js?v=0.8.1","edition-data.js?v=0.8.1","journey-data.js?v=2.1.2","investigation-data.js?v=2.1.2","revision-v0110.js?v=2.1.2","judgment-data.js?v=2.1.2","presentation-v0120.js?v=2.1.2","revision-v0120.js?v=2.1.2","copy-v211.js?v=2.1.2","inquiry-engine.js?v=2.1.2","case-engine.js?v=0.8.1","chapter-engine.js?v=0.8.1","../../shared/workbench/programme-engine.js?v=2.1.2","verdict-engine.js?v=2.1.2","../../shared/workbench/life-engine.js?v=2.1.2","execution/cassette.js?v=0.8.1","../../shared/workbench/portrait-engine.js?v=2.1.2","debug.js?v=2.1.2","scene-theme.js?v=2.1.2","game.js?v=2.1.2","chapter.js?v=2.1.2","life.js?v=2.1.2","radio.js?v=2.1.2","inquiry.js?v=2.1.2","social.js?v=2.1.2","onboarding.js?v=2.1.2"]</script>
+  <script defer src="../../core/bridge.js"></script>
+  <style>html:not(.connected) body{visibility:hidden}html.low-motion *,html.low-motion *::before,html.low-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}</style>
+</head>
+<body>
+  <div id="app" class="app" data-scene="studio" data-phase="first">
+    <header class="masthead">
+      <a class="brand" href="#" id="brandHome" aria-label="返回节目台">DEAD<span class="brand-dot"></span>AIR<small>AFTER HOURS / FM 107.9</small></a>
+      <div class="case-id"><span>FILE / 001</span><b>WHAT REMAINS</b></div>
+      <div class="header-actions">
+        <span class="off-air"><i></i>OFF AIR</span>
+        <button class="utility" id="audioToggle" aria-label="开关音效" aria-pressed="true">SOUND ON</button>
+        <button class="utility help-btn" id="helpButton" aria-label="操作说明">?</button>
+      </div>
+    </header>
+    <main id="playArea">
+<nav class="investigation-lanes" aria-label="采访与调查"><div class="case-lane"><span>01 / THE CASE</span><b>案件核实</b><small id="caseProgress">0 / 3 卷</small></div><div id="lifeLaneStatus" class="life-lane-status"><span>02 / HER PORTRAIT</span><b>人物经历与关系</b><small id="lifeQuickStatus">P / 从一段经历开始</small></div></nav>
+      <section class="case-heading" aria-label="当前调查问题">
+        <div class="question-number" id="phaseNumber">01</div>
+        <div class="question-copy"><span id="phaseEyebrow">A DOOR THAT WASN'T LOCKED</span><h1 id="phaseQuestion">她把人锁住了吗？</h1><p id="phaseHint">查看物件，组合材料，向小春提出一个有根据的说法。</p></div>
+        <div class="round-indicators" aria-label="调查进度"><span id="roundOne" class="current">01<span>THE DOOR</span></span><i></i><span id="roundTwo">02<span>THE WARNING</span></span></div>
+      </section>
+
+      <nav id="caseLayerTabs" class="case-layer-tabs" aria-label="案件卷宗分层"></nav>
+      <section id="inquiryDesk" class="inquiry-desk" aria-label="当前可追问的问题"></section>
+      <section id="receivedSources" class="received-sources" aria-label="收到的原件与提供来源" hidden></section>
+
+      <section class="stage" id="stage" aria-label="调查场景">
+        <div class="stage-backdrop" aria-hidden="true"></div>
+        <div class="stage-shade" aria-hidden="true"></div>
+        <div class="scene-typeset" aria-hidden="true" id="sceneTypeset">AFTER<br>HOURS.</div>
+        <div class="window-frame" aria-hidden="true"><i></i><i></i></div>
+        <div class="scene-marker"><i></i><span id="sceneCode">STUDIO / 01</span><b id="sceneTitle">录音室</b></div>
+        <div class="portrait-halo" aria-hidden="true"></div>
+        <img id="portrait" class="portrait" src="execution/assets/character/details/held-letter.png" alt="小春的常态立绘" draggable="false">
+        <span id="emotionTag" class="emotion-tag">CALM / LISTENING</span>
+        <div class="desk-surface" aria-hidden="true"><span>AH–02 / INTERVIEW DESK</span><i></i></div>
+        <div class="hotspots" id="hotspots"></div>
+        <div id="sceneEmpty" class="scene-empty" hidden></div>
+        
+        <button class="talk-person" id="talkPerson"><i></i><span>TALK TO HER<small>和小春谈谈</small></span><b>↗</b></button>
+        <div class="scene-caption"><span id="captionSpeaker">小春</span><p id="sceneCaption">这些材料，我都带来了。先别拿一张照片就下结论。</p></div>
+        <div class="scene-count" id="sceneCount">MATERIALS / 0</div>
+      </section>
+
+      <footer class="field-controls">
+        <nav class="location-nav" aria-label="调查地点">
+          <button data-location="studio" class="active" aria-current="location"><span>01</span><b>STUDIO<small>录音室</small></b></button>
+          <button data-location="lobby"><span>02</span><b>LINE DESK<small>连线台</small></b></button>
+          <button data-location="archive"><span>03</span><b>CHECK DESK<small>核对台</small></b></button>
+        </nav>
+        <div class="field-actions">
+          <button class="profile-button" id="profileButton"><b>PORTRAIT<small>侧写拼图</small></b><span id="profileCount">0 关系</span><kbd>P</kbd></button>
+          <button class="file-button" id="notebookButton"><span class="file-icon" aria-hidden="true"></span><b>CASE NOTES<small id="noteCount">0 FACTS</small></b><kbd>N</kbd></button>
+          <button class="assemble-button" id="buildButton"><span><b>COMPARE ORIGINALS</b><small>比较原件 · 组合追问</small></span><kbd>B</kbd><i>↗</i></button>
+          <button class="assemble-button" id="rundownButton" disabled aria-disabled="true" title="先核实一项最初指控"><span><b>RUNDOWN <em id="rundownCount">0 TRACKS</em></b><small>播出单 · <span id="broadcastStatus">OFF AIR</span></small></span><kbd>R</kbd><i>↗</i><span id="rundownEntryHint" hidden>先核实一项最初指控</span></button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <section class="title-screen" id="titleScreen" aria-label="游戏开始画面">
+    <div class="title-backdrop" aria-hidden="true"></div><div class="title-slash" aria-hidden="true"></div>
+    <div class="title-mast">DEAD AIR<span>AFTER HOURS / CASE 001</span></div>
+    <div class="title-copy"><span class="pilot-label">CHAPTER 01 / GREED</span><p class="title-kicker">THE MONEY ARRIVED.<br>THEY WERE TOLD TO WAIT.</p><h2><em>积隅</em></h2><p class="title-description">她来澄清一句“别走”。你查到了更多。<br>事实摆在这里，她究竟是个怎样的人？</p><div class="title-buttons"><button id="startButton">BEGIN INQUIRY <span>↗</span></button><button id="resumeButton" hidden>CONTINUE <span>→</span></button></div><p class="title-control-hint">电台来访 · 共同采访 · 推理核实 · 决定播什么</p><a class="guide-link" href="walkthrough.html" target="_blank" rel="noopener">WALKTHROUGH / 攻略与全部组合 ↗</a></div>
+    <img class="title-person" src="execution/assets/character/shadows/stand-reaching-profile.png" alt="小春的常态站姿" draggable="false">
+    <div class="title-record"><img src="assets/tape-decal.png" alt="蝴蝶结、心形钥匙与信封图案"><span>AMANE KOHARU / SIDE A</span></div>
+    <div class="title-bottom"><span>AN AFTER HOURS RECORD</span><span>CHAPTER 01 / 2.1.2</span></div>
+  </section>
+
+  <dialog id="viewer" class="viewer-dialog">
+    <header class="dialog-bar"><span id="viewerLabel">EVIDENCE / 01</span><button data-close="viewer" class="close-button" aria-label="关闭材料">×</button></header>
+    <div id="viewerContent" class="viewer-content"></div>
+    <footer class="viewer-footer"><span id="viewerSaved"><i></i>ADDED TO CASE FILE</span><div><button id="companionButton" class="secondary-button" hidden>TURN PAGE ↗</button><button class="ink-button" data-close="viewer">KEEP LOOKING →</button></div></footer>
+  </dialog>
+
+  <dialog id="builder" class="builder-dialog">
+    <header class="dialog-bar"><span>EDIT DESK / PREPARE THE QUESTION</span><button data-close="builder" class="close-button" aria-label="返回调查场景">×</button></header>
+    <div class="builder-top"><div><span class="eyebrow">BEFORE THE RED LIGHT</span><h2>这句追问，依据是什么？</h2></div><p>先比较原件，再录下追问。<br>这里是采访准备，尚未向听众播出。</p></div>
+    <section id="editCoach" class="edit-coach" aria-label="导播操作引导" aria-live="polite"></section>
+    <div class="builder-layout">
+      <section class="evidence-drawer" aria-label="当前卷宗材料"><header><span>THIS FILE ONLY</span><span id="materialCount">00</span></header><p id="poolScope" class="pool-scope"></p><div id="materialTabs" class="material-tabs"></div><div id="evidencePool" class="evidence-pool"></div></section>
+      <section class="argument-area" aria-label="组合与说法">
+        <div id="builderMap" class="builder-map"><b>上方 A/B/C 是卷宗，不是来源编号。</b><br>先选一句说法，再用下方最多三份材料共同支持它。来源顺序不限，可以留空；切换材料标签不会清空已选来源。</div><div id="topicTabs" class="topic-tabs" role="tablist" aria-label="正在讨论的问题"></div>
+        <div class="claim-block"><span class="field-label">CLAIM / 选择一句说法</span><p id="builderQuestion" class="builder-question"></p><div id="claimOptions" class="claim-options"></div><p id="claimRole" class="claim-role"></p><div id="claimRecipes" class="claim-recipes" hidden></div></div>
+        <div class="support-block"><div class="support-heading"><span class="field-label">SOURCES / 支持它的材料</span><button id="clearSlots" class="text-button">CLEAR</button></div><div id="evidenceSlots" class="evidence-slots" aria-label="放入最多三份材料"></div><p class="slot-tip">三个来源位共同支撑当前说法，顺序不影响结果，也不必填满。点材料放入；↗ 只用于阅读。</p></div>
+        <button id="debugInference" class="debug-inference" type="button">一键推理</button><section id="debugInferencePanel" class="debug-inference-panel" hidden></section><div class="edit-transport"><span class="edit-bus-label">SOURCE → CUE → RECORD BUS</span><button id="editCue" class="deck-key">CUE<small>预听来源</small></button><button id="editArm" class="deck-key record-key">ARM<small>录音待命</small></button><span id="editTakeState" class="edit-take-state">SAFE</span></div><div class="argument-footer"><p id="submitHint">先选择一个明确的说法。</p><button id="submitArgument" class="submit-argument" disabled>REC / ASK <span>↗</span></button></div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog id="conversation" class="conversation-dialog">
+    <div class="conversation-art" aria-hidden="true"><div id="conversationSession" class="conversation-session" hidden><span data-voice="koharu">小春 / 在场</span><span data-voice="nao">奈央 / 连线</span><span data-voice="saki">纱纪 / 工作室</span><span data-voice="mother">母亲 / 连线</span><span data-voice="host">你 / 主持人</span></div><img id="conversationPortrait" src="execution/assets/character/details/calm-empty-hands.png?v=0.8.1" alt=""><div id="conversationTape" class="conversation-tape" hidden></div><div id="conversationSignal" class="conversation-signal" hidden><img src="assets/signal-only.svg" alt="仅音频连线的电台信号画面"><div class="signal-caption"><span id="signalRoute">LINE 02 / CONNECTED</span><strong id="signalSpeaker">奈央</strong><small>仅音频连线</small></div></div></div>
+    <div class="conversation-content"><span id="conversationLabel" class="eyebrow">INTERVIEW / OFF AIR</span><span class="speaker-tag" id="conversationSpeaker">小春</span><p id="conversationText"></p><div id="conversationChoices" class="conversation-choices"></div><div class="conversation-bottom"><span id="conversationCounter"></span><div class="conversation-nav"><button class="secondary-button" id="conversationPrev" disabled>← 上一页</button><button class="ink-button" id="conversationNext">下一页 →</button></div></div></div>
+  </dialog>
+
+  <dialog id="notebook" class="notebook-dialog">
+    <header class="dialog-bar"><span>CASE NOTES / YOUR RECORD</span><button data-close="notebook" class="close-button" aria-label="关闭调查笔记">×</button></header>
+    <div class="notebook-heading"><span class="eyebrow">WHAT YOU CAN SAY</span><h2>已经核实的，<br>与还没说清的。</h2></div><div id="notebookContent"></div>
+  </dialog>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <header class="dialog-bar"><span>FIELD GUIDE / CONTROLS</span><button data-close="helpDialog" class="close-button" aria-label="关闭操作说明">×</button></header>
+    <h2>先取材，<br>再点亮红灯。</h2>
+    <div class="help-note"><b id="broadcastTask">今晚的节目还在准备</b><p id="broadcastNote"></p><button id="radioCueAction" class="radio-cue-action" hidden>继续取材 →</button></div>
+    
+    <ol><li><b>开播前</b><p>接收来稿，送 CUE 本地预听，调出原件。录音室的 REC 是采访准备，尚未对听众播出；前台页是你与小春共同核对的授权记录。</p></li><li><b>核实与补访</b><p>B 比较原件和推论，三卷案件分别核实。材料随询问和调查取得；P 核对经历、拼合正反侧写。推理只需选说法与来源，一次提交。模块打开时才出现对应引导。</p></li><li><b>编排与播出</b><p>R 打开播出单（RUNDOWN）。A 轨选择案件推论，B 轨选择人物解读并自动带入两段依据；不必取齐所有卷宗。文字预听后署名，ON AIR 按实际采用内容播出。</p></li></ol>
+    <div class="help-keys"><span><kbd>B</kbd>追问</span><span><kbd>N</kbd>笔记</span><span><kbd>P</kbd>人生</span><span><kbd>R</kbd>播出单</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>取材区</span><span><kbd>ESC</kbd>返回</span><span><kbd>ENTER</kbd>继续</span></div>
+    <p class="help-note">游戏自动保存。P 人物档案，H 分阶段提示。可以只采用手边的片段收尾，也可继续点开原件的随附材料。</p>
+    <div class="chapter-help-links"><button id="hintButton" class="secondary-button">HINT / 当前提示</button><a class="guide-link" href="walkthrough.html" target="_blank" rel="noopener">完整攻略 ↗</a><a class="guide-link" href="case-notes.html" target="_blank" rel="noopener">节目档案 ↗</a><button id="previewCG" class="text-button">ARCHIVE / 演出预览</button></div>
+    <div class="help-actions"><button id="restartButton" class="text-button">RESTART THIS RECORD</button><button class="ink-button" data-close="helpDialog">BACK TO THE CASE →</button></div>
+    <div id="restartConfirm" class="restart-confirm" hidden><p>重新开始本期调查。已播节目和收藏的磁带仍会保留。</p><button id="confirmRestart" class="danger-button">确认重新开始</button><button id="cancelRestart" class="secondary-button">取消</button></div>
+  </dialog>
+
+  <dialog id="ending" class="ending-dialog">
+    <header class="dialog-bar"><span>END OF THE PROGRAMME / RECORD 001</span><button data-close="ending" class="close-button" aria-label="继续查看材料">×</button></header>
+    <div class="ending-layout"><div class="ending-art"><span>WHAT<br>REMAINS.</span><img src="execution/assets/character/details/held-letter.png" alt="小春握着信封的剪影"></div><section class="ending-copy"><span class="eyebrow">THE NEXT QUESTION</span><h2>门没锁。<br>他们知道多少？</h2><div id="endingFacts"></div><p class="ending-context">你确认了危险信息没有完整传达。事故的因果、款项与其他人的责任，还需要下一段调查。</p><p id="endingDecisionNotice" class="ending-decision-notice">选好收尾方式后，调到 FM 107.9，推上话筒才会播出。还想核实就点下方的 RETURN TO MATERIALS。</p><div id="verdictAssessment" class="judgment-assessment"></div><div id="verdictChains" class="verdict-chains"></div><div id="endingOptions" class="ending-options"><button data-ending="good"><b>GOOD / 我认定她是个好人</b><span>采用事实与正面侧写，给她的整个人作出判断。</span></button><button data-ending="bad"><b>BAD / 我认定她是个坏人</b><span>采用事实与反面侧写，给她的整个人作出判断。</span></button><button data-ending="objective"><b>完整客观播报 / 不给她定好坏</b><span>须完成全部调查，并把必要案件与人物材料完整选入本期；该结尾自动呈现整体侧写的两面。</span></button><button data-ending="zero"><b>材料不足 / 只播现有摘要，结束本期</b><span>本期只播现有摘要。调查尚未完成，不能计入完整客观播报。</span></button></div><div id="endingResult" class="ending-result" hidden></div><div class="ending-actions"><button id="saveRecord" class="secondary-button">YOUR RECORD ↗</button><button id="returnToMaterials" data-close="ending" class="ink-button">RETURN TO MATERIALS / 继续核实 →</button></div></section></div>
+  </dialog>
+
+  <dialog id="recordDialog" class="record-dialog">
+    <header class="dialog-bar"><span>YOUR RECORD / THE CASE YOU MADE</span><button data-close="recordDialog" class="close-button" aria-label="关闭调查记录">×</button></header>
+    <h2>你留下的记录。</h2><p>包含核实的事实、仍未解决的问题，以及你提出过的说法。</p>
+    <textarea id="recordText" readonly aria-label="可复制的完整调查记录" spellcheck="false"></textarea>
+    <footer><span id="recordCopyStatus">可以选中文字保存。</span><button id="copyRecord" class="ink-button">COPY RECORD</button></footer>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="transitionFlash" class="transition-flash" aria-hidden="true"></div>
+
+  <dialog id="profileDialog" class="profile-dialog">
+    <header class="dialog-bar"><span>WITH HER / JOINT REPORTING</span><div class="life-bar-actions"><button id="lifeHintButton" class="text-button">HINT / 侧写提示</button><button data-close="profileDialog" class="close-button" aria-label="关闭人物侧写">×</button></div></header>
+    <div class="life-heading"><div><span class="eyebrow">A LIFE WITH OTHER PEOPLE</span><h2>她不是从这场事故<br>才开始生活。</h2></div><p id="lifeProgress"></p></div>
+    <nav id="lifeModes" class="life-modes" aria-label="人物调查步骤"><button data-life-mode="inquiry">01 / 经历核对 <small>旧档 · 补访 · 重建</small></button><button data-life-mode="connections">02 / 关系推断 <small>连接经历，而非贴标签</small></button><button data-life-mode="portrait">03 / 正反拼图 <small>同一个人的两种读法</small></button></nav>
+    <div id="lifeWorkspace" class="life-workspace"></div>
+  </dialog>
+
+  <dialog id="hintDialog" class="hint-dialog"><header class="dialog-bar"><span>FIELD NOTES / A LITTLE HELP</span><button data-close="hintDialog" class="close-button" aria-label="关闭提示">×</button></header><h2 id="hintTitle"></h2><p id="hintText"></p><div><button id="nextHint" class="ink-button">再提示一步 →</button><a class="guide-link" href="walkthrough.html" target="_blank" rel="noopener">看完整攻略 ↗</a></div></dialog>
+
+  <section id="cgScreen" class="cg-screen" hidden aria-label="处决记录播放"><header><span id="cgStatus">MEMORY ARCHIVE / KOHARU</span><button id="exitCG">RETURN TO CASE / 返回记录 ×</button></header><iframe id="cgFrame" title="完整处决 CG 播放台" allow="autoplay" allowfullscreen></iframe></section>
+
+  <section id="radioScene" class="radio-scene" hidden aria-label="电台开场与播出"><div class="radio-scene-backdrop" aria-hidden="true"></div><header class="radio-scene-header"><span>AFTER HOURS / FM 107.9</span><b id="radioSceneStatus">BEFORE THE RED LIGHT</b><button id="radioSceneSkip">熟悉操作 / 跳过教学</button></header><div class="radio-scene-layout"><article class="radio-story"><span id="radioStoryTime" class="radio-story-time">00:52</span><span id="radioStoryTag" class="eyebrow"></span><h1 id="radioStoryTitle"></h1><div id="radioStoryBody"></div><div id="radioStoryActions"></div><p id="radioStoryFeedback" role="status"></p><footer><span id="radioStoryCount">01 / 05</span><button id="radioStoryNext" class="ink-button">接入值班线路 →</button></footer></article><aside id="radioStoryArt" class="radio-story-art" aria-label="值班台"></aside></div></section>
+
+  <dialog id="rundownDialog" class="rundown-dialog"><header class="dialog-bar"><span>AFTER HOURS / TONIGHT'S RUNDOWN</span><button data-close="rundownDialog" class="close-button" aria-label="关闭播出单">×</button></header><div class="rundown-heading"><span class="eyebrow">YOU SIGN THE LAST SENTENCE</span><h2>今晚，这座城会听见哪一段她。</h2><p>核实与补访先留在预听。选入你要采用的 TAKE，送入 CUE 预听，再署名收尾。没有选入的材料留在台内。</p></div><div class="rundown-scroll"><div id="programmeGuide" class="programme-guide"><b>播出单就是 RUNDOWN；这里决定本期采用什么。</b><br>A 轨选案件推论；B 轨选人物解读，相关经历自动带入。人物拼图确认经历与年代；A 轨选用的案件材料与 B 轨整体侧写共同形成依据。更换采用内容后重新 CUE 即可，已经完成的调查不用重做。</div><div id="rundownSegments" class="rundown-segments"></div><section class="rundown-edit"><h3>先认识事，还是先认识人？</h3><p class="rundown-order-note">两种编排会改变开场、段落衔接和听众留言的切入点；采用材料不变，结局资格不变。</p><p class="editorial-scope">正式定性需要把行为与人物链一同放进本期；下一页检查论证，不必查完她的六段人生。</p><div id="rundownOrder" class="rundown-order"><button data-radio-order="facts-first"><b>A → B</b><span>先让听众听见发生了什么，再认识当事人。</span></button><button data-radio-order="life-first"><b>B → A</b><span>先让听众认识她，再回到那晚的行为。</span></button></div></section></div><footer class="rundown-footer"><p id="rundownReadyNote"></p><div><button id="rundownNewDraft" class="secondary-button" hidden>用现有素材重新编排一版 ↗</button><button id="rundownRead" class="secondary-button">CUE / 文字预听</button><button id="rundownArm" class="ink-button">进入播出 / 最后一句 ↗</button></div></footer></dialog>
+
+  <dialog id="radioScript" class="radio-script-dialog"><header class="dialog-bar"><span>CUE / SCRIPT PREVIEW</span><button data-close="radioScript" class="close-button" aria-label="返回播出单">×</button></header><div class="radio-script-heading"><span class="eyebrow">LOCAL MONITOR / NOT ON AIR</span><h2>先让你自己听清楚。</h2><p>本期的文字预听稿；原录音、录像与补访仍以授权转录呈现。</p></div><div id="radioScriptBody" class="radio-script-body"></div><footer><button id="radioScriptConfirm" class="ink-button">确认这份编排 / 返回播出单 →</button></footer></dialog>
+</body>
+</html>

@@ -1,0 +1,1742 @@
+{
+  "version": "1.9.0",
+  "duration": 169.919979,
+  "cuts": [
+    {
+      "id": "c0",
+      "t": 0,
+      "end": 0.05,
+      "mode": "黑场",
+      "art": [],
+      "detail": "黑场",
+      "note": ""
+    },
+    {
+      "id": "pickup-three-1",
+      "t": 0.05,
+      "end": 0.12,
+      "mode": "回闪",
+      "art": [
+        "sticks"
+      ],
+      "detail": "鼓手抬起鼓棒",
+      "note": "1 / 3 · notch"
+    },
+    {
+      "id": "pickup-three-2",
+      "t": 0.12,
+      "end": 0.185,
+      "mode": "回闪",
+      "art": [
+        "drive"
+      ],
+      "detail": "踏板链条",
+      "note": "2 / 3 · null"
+    },
+    {
+      "id": "pickup-three-3",
+      "t": 0.185,
+      "end": 0.27,
+      "mode": "回闪",
+      "art": [
+        "cymbal"
+      ],
+      "detail": "鼓组",
+      "note": "3 / 3 · horizon"
+    },
+    {
+      "id": "opening-four-1",
+      "t": 0.27,
+      "end": 0.56,
+      "mode": "回闪",
+      "art": [
+        "count"
+      ],
+      "detail": "律举手数拍",
+      "note": "1 / 4 · null"
+    },
+    {
+      "id": "opening-four-2",
+      "t": 0.56,
+      "end": 0.775,
+      "mode": "回闪",
+      "art": [
+        "pedal"
+      ],
+      "detail": "底鼓踏板",
+      "note": "2 / 4 · down"
+    },
+    {
+      "id": "opening-four-3",
+      "t": 0.775,
+      "end": 1.055,
+      "mode": "回闪",
+      "art": [
+        "sticks"
+      ],
+      "detail": "鼓手抬起鼓棒",
+      "note": "3 / 4 · crease"
+    },
+    {
+      "id": "opening-four-4",
+      "t": 1.055,
+      "end": 1.34,
+      "mode": "回闪",
+      "art": [
+        "mic"
+      ],
+      "detail": "话筒与空椅",
+      "note": "4 / 4 · null"
+    },
+    {
+      "id": "c1340",
+      "t": 1.34,
+      "end": 9.595,
+      "mode": "白场",
+      "art": [
+        "cg-profile"
+      ],
+      "detail": "律捂脸",
+      "note": ""
+    },
+    {
+      "id": "c9595",
+      "t": 9.595,
+      "end": 18.875,
+      "mode": "卧室",
+      "art": [
+        "room-cage",
+        "cg-seated"
+      ],
+      "detail": "卧室 / 律蹲坐",
+      "note": "律蹲坐"
+    },
+    {
+      "id": "shot-005",
+      "t": 18.875,
+      "end": 23.975,
+      "mode": "定点动作",
+      "art": [
+        "crowd-night"
+      ],
+      "detail": "晚高峰",
+      "note": "start_walk → walk_loop"
+    },
+    {
+      "id": "c23975",
+      "t": 23.975,
+      "end": 24.55,
+      "mode": "印刷切片",
+      "art": [
+        "strangers"
+      ],
+      "detail": "门外的人群",
+      "note": "notch"
+    },
+    {
+      "id": "c24550",
+      "t": 24.55,
+      "end": 25.145,
+      "mode": "印刷切片",
+      "art": [
+        "cymbal"
+      ],
+      "detail": "鼓组",
+      "note": "horizon"
+    },
+    {
+      "id": "c25145",
+      "t": 25.145,
+      "end": 28.015,
+      "mode": "定镜或推拉",
+      "art": [
+        "queue"
+      ],
+      "detail": "后台入口的人群",
+      "note": "舞台浮尘"
+    },
+    {
+      "id": "c28015",
+      "t": 28.015,
+      "end": 29.735,
+      "mode": "定镜或推拉",
+      "art": [
+        "spare"
+      ],
+      "detail": "悠提着备用线",
+      "note": ""
+    },
+    {
+      "id": "c29735",
+      "t": 29.735,
+      "end": 33.36,
+      "mode": "隔音玻璃",
+      "art": [
+        "glass",
+        "pickup"
+      ],
+      "detail": "采访间 / 返场数拍",
+      "note": "反光 31.995 / 32.995"
+    },
+    {
+      "id": "c33360",
+      "t": 33.36,
+      "end": 35.445,
+      "mode": "定镜或推拉",
+      "art": [
+        "breath"
+      ],
+      "detail": "仰头屏息",
+      "note": "SKIN 33.36 / NAME 34.495"
+    },
+    {
+      "id": "c35445",
+      "t": 35.445,
+      "end": 36.585,
+      "mode": "定镜或推拉",
+      "art": [
+        "held"
+      ],
+      "detail": "攥住裤料",
+      "note": ""
+    },
+    {
+      "id": "c36585",
+      "t": 36.585,
+      "end": 37.16,
+      "mode": "印刷切片",
+      "art": [
+        "ampTop"
+      ],
+      "detail": "音箱上方",
+      "note": "skew"
+    },
+    {
+      "id": "c37160",
+      "t": 37.16,
+      "end": 37.725,
+      "mode": "印刷切片",
+      "art": [
+        "mallet"
+      ],
+      "detail": "底鼓鼓槌",
+      "note": "shard"
+    },
+    {
+      "id": "c37725",
+      "t": 37.725,
+      "end": 41.735,
+      "mode": "定镜或推拉",
+      "art": [
+        "pickup"
+      ],
+      "detail": "返场数拍",
+      "note": "舞台浮尘"
+    },
+    {
+      "id": "c41735",
+      "t": 41.735,
+      "end": 43.96,
+      "mode": "定镜或推拉",
+      "art": [
+        "vacant"
+      ],
+      "detail": "空舞台",
+      "note": "舞台浮尘"
+    },
+    {
+      "id": "c43960",
+      "t": 43.96,
+      "end": 44.85,
+      "mode": "印刷切片",
+      "art": [
+        "chair"
+      ],
+      "detail": "空椅子",
+      "note": ""
+    },
+    {
+      "id": "riff-a-1",
+      "t": 44.85,
+      "end": 45.14,
+      "mode": "回闪",
+      "art": [
+        "pedal"
+      ],
+      "detail": "底鼓踏板",
+      "note": "1 / 13 · down"
+    },
+    {
+      "id": "riff-a-2",
+      "t": 45.14,
+      "end": 45.42,
+      "mode": "回闪",
+      "art": [
+        "sticks"
+      ],
+      "detail": "鼓手抬起鼓棒",
+      "note": "2 / 13 · slash"
+    },
+    {
+      "id": "riff-a-3",
+      "t": 45.42,
+      "end": 45.7,
+      "mode": "回闪",
+      "art": [
+        "drive"
+      ],
+      "detail": "踏板链条",
+      "note": "3 / 13 · orbit"
+    },
+    {
+      "id": "riff-a-4",
+      "t": 45.7,
+      "end": 45.985,
+      "mode": "回闪",
+      "art": [
+        "cymbal"
+      ],
+      "detail": "鼓组",
+      "note": "4 / 13 · sail"
+    },
+    {
+      "id": "riff-a-5",
+      "t": 45.985,
+      "end": 46.125,
+      "mode": "回闪",
+      "art": [
+        "pedal"
+      ],
+      "detail": "底鼓踏板",
+      "note": "5 / 13 · hammer"
+    },
+    {
+      "id": "riff-a-6",
+      "t": 46.125,
+      "end": 46.27,
+      "mode": "回闪",
+      "art": [
+        "socket"
+      ],
+      "detail": "音箱与插头",
+      "note": "6 / 13 · jack"
+    },
+    {
+      "id": "riff-a-7",
+      "t": 46.27,
+      "end": 46.55,
+      "mode": "回闪",
+      "art": [
+        "sticks"
+      ],
+      "detail": "鼓手抬起鼓棒",
+      "note": "7 / 13 · split"
+    },
+    {
+      "id": "riff-a-8",
+      "t": 46.55,
+      "end": 46.845,
+      "mode": "回闪",
+      "art": [
+        "drive"
+      ],
+      "detail": "踏板链条",
+      "note": "8 / 13 · bass"
+    },
+    {
+      "id": "riff-a-9",
+      "t": 46.845,
+      "end": 47.13,
+      "mode": "回闪",
+      "art": [
+        "cymbal"
+      ],
+      "detail": "鼓组",
+      "note": "9 / 13 · spin"
+    },
+    {
+      "id": "riff-a-10",
+      "t": 47.13,
+      "end": 47.41,
+      "mode": "回闪",
+      "art": [
+        "pedal"
+      ],
+      "detail": "底鼓踏板",
+      "note": "10 / 13 · skew"
+    },
+    {
+      "id": "riff-a-11",
+      "t": 47.41,
+      "end": 47.705,
+      "mode": "回闪",
+      "art": [
+        "sticks"
+      ],
+      "detail": "鼓手抬起鼓棒",
+      "note": "11 / 13 · cross"
+    },
+    {
+      "id": "riff-a-12",
+      "t": 47.705,
+      "end": 47.844,
+      "mode": "回闪",
+      "art": [
+        "drive"
+      ],
+      "detail": "踏板链条",
+      "note": "12 / 13 · punch"
+    },
+    {
+      "id": "riff-a-13",
+      "t": 47.844,
+      "end": 47.984,
+      "mode": "回闪",
+      "art": [
+        "socket"
+      ],
+      "detail": "音箱与插头",
+      "note": "13 / 13 · tap"
+    },
+    {
+      "id": "riff-b-1",
+      "t": 47.984,
+      "end": 48.124,
+      "mode": "回闪",
+      "art": [
+        "sticks"
+      ],
+      "detail": "鼓手抬起鼓棒",
+      "note": "1 / 6 · back"
+    },
+    {
+      "id": "riff-b-2",
+      "t": 48.124,
+      "end": 48.405,
+      "mode": "回闪",
+      "art": [
+        "pedal"
+      ],
+      "detail": "底鼓踏板",
+      "note": "2 / 6 · crescent"
+    },
+    {
+      "id": "riff-b-3",
+      "t": 48.405,
+      "end": 48.695,
+      "mode": "回闪",
+      "art": [
+        "cymbal"
+      ],
+      "detail": "鼓组",
+      "note": "3 / 6 · crack"
+    },
+    {
+      "id": "riff-b-4",
+      "t": 48.695,
+      "end": 48.985,
+      "mode": "回闪",
+      "art": [
+        "count"
+      ],
+      "detail": "律举手数拍",
+      "note": "4 / 6 · raise"
+    },
+    {
+      "id": "riff-b-5",
+      "t": 48.985,
+      "end": 49.125,
+      "mode": "回闪",
+      "art": [
+        "pedal"
+      ],
+      "detail": "底鼓踏板",
+      "note": "5 / 6 · twin"
+    },
+    {
+      "id": "riff-b-6",
+      "t": 49.125,
+      "end": 49.41,
+      "mode": "回闪",
+      "art": [
+        "mic"
+      ],
+      "detail": "话筒与空椅",
+      "note": "6 / 6 · snap"
+    },
+    {
+      "id": "c49410",
+      "t": 49.41,
+      "end": 51.12,
+      "mode": "定镜或推拉",
+      "art": [
+        "pickup"
+      ],
+      "detail": "返场数拍",
+      "note": "舞台浮尘"
+    },
+    {
+      "id": "c51120",
+      "t": 51.12,
+      "end": 51.41,
+      "mode": "印刷切片",
+      "art": [
+        "disconnect"
+      ],
+      "detail": "拔掉信号线",
+      "note": ""
+    },
+    {
+      "id": "c51410",
+      "t": 51.41,
+      "end": 51.56,
+      "mode": "印刷切片",
+      "art": [
+        "coil"
+      ],
+      "detail": "绕好的线",
+      "note": ""
+    },
+    {
+      "id": "roll-1",
+      "t": 51.56,
+      "end": 51.7,
+      "mode": "回闪",
+      "art": [
+        "mallet"
+      ],
+      "detail": "底鼓鼓槌",
+      "note": "1 / 8 · shard"
+    },
+    {
+      "id": "roll-2",
+      "t": 51.7,
+      "end": 51.845,
+      "mode": "回闪",
+      "art": [
+        "sticks"
+      ],
+      "detail": "鼓手抬起鼓棒",
+      "note": "2 / 8 · cross"
+    },
+    {
+      "id": "roll-3",
+      "t": 51.845,
+      "end": 51.985,
+      "mode": "回闪",
+      "art": [
+        "drive"
+      ],
+      "detail": "踏板链条",
+      "note": "3 / 8 · loop"
+    },
+    {
+      "id": "roll-4",
+      "t": 51.985,
+      "end": 52.105,
+      "mode": "回闪",
+      "art": [
+        "cymbal"
+      ],
+      "detail": "鼓组",
+      "note": "4 / 8 · iris"
+    },
+    {
+      "id": "roll-5",
+      "t": 52.105,
+      "end": 52.27,
+      "mode": "回闪",
+      "art": [
+        "pedal"
+      ],
+      "detail": "底鼓踏板",
+      "note": "5 / 8 · teeth"
+    },
+    {
+      "id": "roll-6",
+      "t": 52.27,
+      "end": 52.415,
+      "mode": "回闪",
+      "art": [
+        "sticks"
+      ],
+      "detail": "鼓手抬起鼓棒",
+      "note": "6 / 8 · crease"
+    },
+    {
+      "id": "roll-7",
+      "t": 52.415,
+      "end": 52.55,
+      "mode": "回闪",
+      "art": [
+        "drive"
+      ],
+      "detail": "踏板链条",
+      "note": "7 / 8 · orbit"
+    },
+    {
+      "id": "roll-8",
+      "t": 52.55,
+      "end": 52.7,
+      "mode": "回闪",
+      "art": [
+        "cymbal"
+      ],
+      "detail": "鼓组",
+      "note": "8 / 8 · wirecut"
+    },
+    {
+      "id": "c52700",
+      "t": 52.7,
+      "end": 53,
+      "mode": "印刷切片",
+      "art": [
+        "zip"
+      ],
+      "detail": "拉链",
+      "note": ""
+    },
+    {
+      "id": "shot-024",
+      "t": 53,
+      "end": 62.5,
+      "mode": "定点动作",
+      "art": [
+        "street-crowd"
+      ],
+      "detail": "雨夜街景",
+      "note": "walk_loop"
+    },
+    {
+      "id": "c62500",
+      "t": 62.5,
+      "end": 65.165,
+      "mode": "定镜或推拉",
+      "art": [
+        "distance"
+      ],
+      "detail": "器材包和未回的消息",
+      "note": ""
+    },
+    {
+      "id": "c65165",
+      "t": 65.165,
+      "end": 66.885,
+      "mode": "定镜或推拉",
+      "art": [
+        "held"
+      ],
+      "detail": "攥住裤料",
+      "note": ""
+    },
+    {
+      "id": "c66885",
+      "t": 66.885,
+      "end": 68.315,
+      "mode": "对峙",
+      "art": [
+        "dispute"
+      ],
+      "detail": "租约争执",
+      "note": ""
+    },
+    {
+      "id": "c68315",
+      "t": 68.315,
+      "end": 68.595,
+      "mode": "印刷切片",
+      "art": [
+        "knuckle"
+      ],
+      "detail": "攥紧的手",
+      "note": ""
+    },
+    {
+      "id": "c68595",
+      "t": 68.595,
+      "end": 69.17,
+      "mode": "印刷切片",
+      "art": [
+        "demand"
+      ],
+      "detail": "律俯身争辩",
+      "note": "反色"
+    },
+    {
+      "id": "c69170",
+      "t": 69.17,
+      "end": 71.985,
+      "mode": "定镜或推拉",
+      "art": [
+        "cry"
+      ],
+      "detail": "仰头喊出声",
+      "note": ""
+    },
+    {
+      "id": "c71985",
+      "t": 71.985,
+      "end": 72.565,
+      "mode": "印刷切片",
+      "art": [
+        "left"
+      ],
+      "detail": "悠提箱",
+      "note": "hinge"
+    },
+    {
+      "id": "c72565",
+      "t": 72.565,
+      "end": 73.17,
+      "mode": "印刷切片",
+      "art": [
+        "right"
+      ],
+      "detail": "律提箱",
+      "note": "counter"
+    },
+    {
+      "id": "c73170",
+      "t": 73.17,
+      "end": 74.32,
+      "mode": "印刷切片",
+      "art": [
+        "tape"
+      ],
+      "detail": "蓝色胶带",
+      "note": "tide"
+    },
+    {
+      "id": "c74320",
+      "t": 74.32,
+      "end": 78.04,
+      "mode": "定镜或推拉",
+      "art": [
+        "anger"
+      ],
+      "detail": "悠伸手阻拦",
+      "note": ""
+    },
+    {
+      "id": "c78040",
+      "t": 78.04,
+      "end": 81.41,
+      "mode": "隔音玻璃",
+      "art": [
+        "glass",
+        "anger"
+      ],
+      "detail": "采访间 / 悠伸手阻拦",
+      "note": "反光 80.18 / 81.025"
+    },
+    {
+      "id": "c81410",
+      "t": 81.41,
+      "end": 81.775,
+      "mode": "手绘歌词",
+      "art": [
+        "undertow"
+      ],
+      "detail": "水中倒影",
+      "note": "SKIN / 透底 81.41"
+    },
+    {
+      "id": "c81775",
+      "t": 81.775,
+      "end": 82.92,
+      "mode": "手绘歌词",
+      "art": [
+        "undertow"
+      ],
+      "detail": "水中倒影",
+      "note": "NAME / 透底 82.455"
+    },
+    {
+      "id": "c82920",
+      "t": 82.92,
+      "end": 85.21,
+      "mode": "积水里的修理铺",
+      "art": [
+        "after"
+      ],
+      "detail": "律独坐器材箱",
+      "note": "84.045 / 84.635"
+    },
+    {
+      "id": "c85210",
+      "t": 85.21,
+      "end": 86.36,
+      "mode": "定镜或推拉",
+      "art": [
+        "rain"
+      ],
+      "detail": "门外的雨",
+      "note": ""
+    },
+    {
+      "id": "c86360",
+      "t": 86.36,
+      "end": 89.65,
+      "mode": "定镜或推拉",
+      "art": [
+        "rescue"
+      ],
+      "detail": "泵房",
+      "note": ""
+    },
+    {
+      "id": "c89650",
+      "t": 89.65,
+      "end": 91.94,
+      "mode": "定镜或推拉",
+      "art": [
+        "lift"
+      ],
+      "detail": "合抬器材箱",
+      "note": ""
+    },
+    {
+      "id": "c91940",
+      "t": 91.94,
+      "end": 92.97,
+      "mode": "定镜或推拉",
+      "art": [
+        "pool"
+      ],
+      "detail": "积水",
+      "note": ""
+    },
+    {
+      "id": "c92970",
+      "t": 92.97,
+      "end": 97.595,
+      "mode": "积水修理铺",
+      "art": [
+        "threshold"
+      ],
+      "detail": "空店门",
+      "note": ""
+    },
+    {
+      "id": "c97595",
+      "t": 97.595,
+      "end": 101.89,
+      "mode": "积水修理铺",
+      "art": [
+        "arrival"
+      ],
+      "detail": "悠带泵赶来",
+      "note": ""
+    },
+    {
+      "id": "c101890",
+      "t": 101.89,
+      "end": 110.625,
+      "mode": "定镜或推拉",
+      "art": [
+        "roof-dusk"
+      ],
+      "detail": "天台远景",
+      "note": ""
+    },
+    {
+      "id": "c110625",
+      "t": 110.625,
+      "end": 121.075,
+      "mode": "定镜或推拉",
+      "art": [
+        "wire"
+      ],
+      "detail": "天台背影",
+      "note": ""
+    },
+    {
+      "id": "main-flashback-1",
+      "t": 121.075,
+      "end": 121.215,
+      "mode": "回闪",
+      "art": [
+        "cymbal"
+      ],
+      "detail": "鼓组",
+      "note": "1 / 8 · null"
+    },
+    {
+      "id": "main-flashback-2",
+      "t": 121.215,
+      "end": 121.51,
+      "mode": "回闪",
+      "art": [
+        "sticks"
+      ],
+      "detail": "鼓手抬起鼓棒",
+      "note": "2 / 8 · sail"
+    },
+    {
+      "id": "main-flashback-3",
+      "t": 121.51,
+      "end": 121.8,
+      "mode": "回闪",
+      "art": [
+        "pedal"
+      ],
+      "detail": "底鼓踏板",
+      "note": "3 / 8 · skew"
+    },
+    {
+      "id": "main-flashback-4",
+      "t": 121.8,
+      "end": 122.095,
+      "mode": "回闪",
+      "art": [
+        "count"
+      ],
+      "detail": "律举手数拍",
+      "note": "4 / 8 · null"
+    },
+    {
+      "id": "main-flashback-5",
+      "t": 122.095,
+      "end": 122.235,
+      "mode": "回闪",
+      "art": [
+        "socket"
+      ],
+      "detail": "音箱与插头",
+      "note": "5 / 8 · jack"
+    },
+    {
+      "id": "main-flashback-6",
+      "t": 122.235,
+      "end": 122.525,
+      "mode": "回闪",
+      "art": [
+        "tape"
+      ],
+      "detail": "蓝色胶带",
+      "note": "6 / 8 · null"
+    },
+    {
+      "id": "main-flashback-7",
+      "t": 122.525,
+      "end": 122.82,
+      "mode": "回闪",
+      "art": [
+        "lift"
+      ],
+      "detail": "合抬器材箱",
+      "note": "7 / 8 · null"
+    },
+    {
+      "id": "main-flashback-8",
+      "t": 122.82,
+      "end": 123.11,
+      "mode": "回闪",
+      "art": [
+        "arrival"
+      ],
+      "detail": "悠带泵赶来",
+      "note": "8 / 8 · null"
+    },
+    {
+      "id": "main-fast-1",
+      "t": 123.11,
+      "end": 123.255,
+      "mode": "回闪",
+      "art": [
+        "dispute"
+      ],
+      "detail": "租约争执",
+      "note": "1 / 13 · null"
+    },
+    {
+      "id": "main-fast-2",
+      "t": 123.255,
+      "end": 123.4,
+      "mode": "回闪",
+      "art": [
+        "stop"
+      ],
+      "detail": "叫停的手",
+      "note": "2 / 13 · block"
+    },
+    {
+      "id": "main-fast-3",
+      "t": 123.4,
+      "end": 123.545,
+      "mode": "回闪",
+      "art": [
+        "held"
+      ],
+      "detail": "攥住裤料",
+      "note": "3 / 13 · null"
+    },
+    {
+      "id": "main-fast-4",
+      "t": 123.545,
+      "end": 123.69,
+      "mode": "回闪",
+      "art": [
+        "repair"
+      ],
+      "detail": "修音箱",
+      "note": "4 / 13 · iris"
+    },
+    {
+      "id": "main-fast-5",
+      "t": 123.69,
+      "end": 123.835,
+      "mode": "回闪",
+      "art": [
+        "wrist"
+      ],
+      "detail": "手腕",
+      "note": "5 / 13 · null"
+    },
+    {
+      "id": "main-fast-6",
+      "t": 123.835,
+      "end": 123.98,
+      "mode": "回闪",
+      "art": [
+        "watch"
+      ],
+      "detail": "腕表",
+      "note": "6 / 13 · twin"
+    },
+    {
+      "id": "main-fast-7",
+      "t": 123.98,
+      "end": 124.13,
+      "mode": "回闪",
+      "art": [
+        "mic"
+      ],
+      "detail": "话筒与空椅",
+      "note": "7 / 13 · echo"
+    },
+    {
+      "id": "main-fast-8",
+      "t": 124.13,
+      "end": 124.27,
+      "mode": "回闪",
+      "art": [
+        "answer"
+      ],
+      "detail": "悠转过身",
+      "note": "8 / 13 · null"
+    },
+    {
+      "id": "main-fast-9",
+      "t": 124.27,
+      "end": 124.415,
+      "mode": "回闪",
+      "art": [
+        "booth"
+      ],
+      "detail": "录音室侧脸",
+      "note": "9 / 13 · notch"
+    },
+    {
+      "id": "main-fast-10",
+      "t": 124.415,
+      "end": 124.55,
+      "mode": "回闪",
+      "art": [
+        "demand"
+      ],
+      "detail": "律俯身争辩",
+      "note": "10 / 13 · null"
+    },
+    {
+      "id": "main-fast-11",
+      "t": 124.55,
+      "end": 124.7,
+      "mode": "回闪",
+      "art": [
+        "sticks"
+      ],
+      "detail": "鼓手抬起鼓棒",
+      "note": "11 / 13 · shard"
+    },
+    {
+      "id": "main-fast-12",
+      "t": 124.7,
+      "end": 124.845,
+      "mode": "回闪",
+      "art": [
+        "pool"
+      ],
+      "detail": "积水",
+      "note": "12 / 13 · tide"
+    },
+    {
+      "id": "main-fast-13",
+      "t": 124.845,
+      "end": 124.995,
+      "mode": "回闪",
+      "art": [
+        "drown"
+      ],
+      "detail": "水里的白发",
+      "note": "13 / 13 · null"
+    },
+    {
+      "id": "c124995",
+      "t": 124.995,
+      "end": 125.435,
+      "mode": "定镜或推拉",
+      "art": [
+        "vacant"
+      ],
+      "detail": "空舞台",
+      "note": "drop"
+    },
+    {
+      "id": "c125435",
+      "t": 125.435,
+      "end": 130.07,
+      "mode": "舞台",
+      "art": [
+        "rafters"
+      ],
+      "detail": "舞台俯拍",
+      "note": "rafters"
+    },
+    {
+      "id": "c130070",
+      "t": 130.07,
+      "end": 132.36,
+      "mode": "舞台",
+      "art": [
+        "wall"
+      ],
+      "detail": "律和墙上的影子",
+      "note": "wall"
+    },
+    {
+      "id": "c132360",
+      "t": 132.36,
+      "end": 132.9,
+      "mode": "印刷切片",
+      "art": [
+        "stop"
+      ],
+      "detail": "叫停的手",
+      "note": "impact"
+    },
+    {
+      "id": "c132900",
+      "t": 132.9,
+      "end": 133.59,
+      "mode": "印刷切片",
+      "art": [
+        "mic"
+      ],
+      "detail": "话筒与空椅",
+      "note": "echo / answer"
+    },
+    {
+      "id": "c133590",
+      "t": 133.59,
+      "end": 134.58,
+      "mode": "印刷切片",
+      "art": [
+        "disconnect"
+      ],
+      "detail": "拔掉信号线",
+      "note": "silence"
+    },
+    {
+      "id": "c134580",
+      "t": 134.58,
+      "end": 139,
+      "mode": "舞台",
+      "art": [
+        "stalls"
+      ],
+      "detail": "空观众席",
+      "note": "stalls"
+    },
+    {
+      "id": "c139000",
+      "t": 139,
+      "end": 139.4,
+      "mode": "定镜或推拉",
+      "art": [
+        "rain"
+      ],
+      "detail": "门外的雨",
+      "note": "return"
+    },
+    {
+      "id": "c139400",
+      "t": 139.4,
+      "end": 140.28,
+      "mode": "定镜或推拉",
+      "art": [
+        "lift"
+      ],
+      "detail": "合抬器材箱",
+      "note": ""
+    },
+    {
+      "id": "c140280",
+      "t": 140.28,
+      "end": 140.72,
+      "mode": "印刷切片",
+      "art": [
+        "tape"
+      ],
+      "detail": "蓝色胶带",
+      "note": ""
+    },
+    {
+      "id": "c140720",
+      "t": 140.72,
+      "end": 141.16,
+      "mode": "印刷切片",
+      "art": [
+        "lead"
+      ],
+      "detail": "舞台线缆",
+      "note": ""
+    },
+    {
+      "id": "c141160",
+      "t": 141.16,
+      "end": 142.63,
+      "mode": "定镜或推拉",
+      "art": [
+        "mic"
+      ],
+      "detail": "话筒与空椅",
+      "note": "舞台浮尘"
+    },
+    {
+      "id": "c142630",
+      "t": 142.63,
+      "end": 143.225,
+      "mode": "定镜或推拉",
+      "art": [
+        "repair"
+      ],
+      "detail": "修音箱",
+      "note": ""
+    },
+    {
+      "id": "c143225",
+      "t": 143.225,
+      "end": 155,
+      "mode": "车灯",
+      "art": [
+        "lamp"
+      ],
+      "detail": "修好的车灯",
+      "note": "试亮 150.275 / 全亮 152.02"
+    },
+    {
+      "id": "c155000",
+      "t": 155,
+      "end": 156.09,
+      "mode": "黑场",
+      "art": [],
+      "detail": "黑场",
+      "note": ""
+    },
+    {
+      "id": "six-beat-1",
+      "t": 156.09,
+      "end": 156.235,
+      "mode": "回闪",
+      "art": [
+        "count"
+      ],
+      "detail": "律举手数拍",
+      "note": "1 / 6 · raise"
+    },
+    {
+      "id": "six-beat-2",
+      "t": 156.235,
+      "end": 156.37,
+      "mode": "回闪",
+      "art": [
+        "pedal"
+      ],
+      "detail": "底鼓踏板",
+      "note": "2 / 6 · null"
+    },
+    {
+      "id": "six-beat-3",
+      "t": 156.37,
+      "end": 156.53,
+      "mode": "回闪",
+      "art": [
+        "sticks"
+      ],
+      "detail": "鼓手抬起鼓棒",
+      "note": "3 / 6 · split"
+    },
+    {
+      "id": "six-beat-4",
+      "t": 156.53,
+      "end": 156.655,
+      "mode": "回闪",
+      "art": [
+        "stop"
+      ],
+      "detail": "叫停的手",
+      "note": "4 / 6 · block"
+    },
+    {
+      "id": "six-beat-5",
+      "t": 156.655,
+      "end": 156.81,
+      "mode": "回闪",
+      "art": [
+        "wall"
+      ],
+      "detail": "律和墙上的影子",
+      "note": "5 / 6 · null"
+    },
+    {
+      "id": "six-beat-6",
+      "t": 156.81,
+      "end": 156.955,
+      "mode": "回闪",
+      "art": [
+        "mic"
+      ],
+      "detail": "话筒与空椅",
+      "note": "6 / 6 · echo"
+    },
+    {
+      "id": "c156955",
+      "t": 156.955,
+      "end": 163.68,
+      "mode": "卧室",
+      "art": [
+        "room-cage",
+        "cg-seated"
+      ],
+      "detail": "卧室 / 律蹲坐",
+      "note": "卧室缓慢拉远 / 律蹲坐"
+    },
+    {
+      "id": "twelve-beat-1",
+      "t": 163.68,
+      "end": 164.025,
+      "mode": "回闪",
+      "art": [
+        "queue"
+      ],
+      "detail": "后台入口的人群",
+      "note": "1 / 12 · null"
+    },
+    {
+      "id": "twelve-beat-2",
+      "t": 164.025,
+      "end": 164.16,
+      "mode": "回闪",
+      "art": [
+        "pickup"
+      ],
+      "detail": "返场数拍",
+      "note": "2 / 12 · null"
+    },
+    {
+      "id": "twelve-beat-3",
+      "t": 164.16,
+      "end": 164.445,
+      "mode": "回闪",
+      "art": [
+        "disconnect"
+      ],
+      "detail": "拔掉信号线",
+      "note": "3 / 12 · wirecut"
+    },
+    {
+      "id": "twelve-beat-4",
+      "t": 164.445,
+      "end": 164.735,
+      "mode": "回闪",
+      "art": [
+        "dispute"
+      ],
+      "detail": "租约争执",
+      "note": "4 / 12 · null"
+    },
+    {
+      "id": "twelve-beat-5",
+      "t": 164.735,
+      "end": 165.03,
+      "mode": "回闪",
+      "art": [
+        "threshold"
+      ],
+      "detail": "空店门",
+      "note": "5 / 12 · tide"
+    },
+    {
+      "id": "twelve-beat-6",
+      "t": 165.03,
+      "end": 165.185,
+      "mode": "回闪",
+      "art": [
+        "arrival"
+      ],
+      "detail": "悠带泵赶来",
+      "note": "6 / 12 · null"
+    },
+    {
+      "id": "twelve-beat-7",
+      "t": 165.185,
+      "end": 165.32,
+      "mode": "回闪",
+      "art": [
+        "lift"
+      ],
+      "detail": "合抬器材箱",
+      "note": "7 / 12 · hinge"
+    },
+    {
+      "id": "twelve-beat-8",
+      "t": 165.32,
+      "end": 165.47,
+      "mode": "回闪",
+      "art": [
+        "anger"
+      ],
+      "detail": "悠伸手阻拦",
+      "note": "8 / 12 · null"
+    },
+    {
+      "id": "twelve-beat-9",
+      "t": 165.47,
+      "end": 165.605,
+      "mode": "回闪",
+      "art": [
+        "held"
+      ],
+      "detail": "攥住裤料",
+      "note": "9 / 12 · null"
+    },
+    {
+      "id": "twelve-beat-10",
+      "t": 165.605,
+      "end": 165.75,
+      "mode": "回闪",
+      "art": [
+        "wall"
+      ],
+      "detail": "律和墙上的影子",
+      "note": "10 / 12 · sail"
+    },
+    {
+      "id": "twelve-beat-11",
+      "t": 165.75,
+      "end": 165.885,
+      "mode": "回闪",
+      "art": [
+        "stalls"
+      ],
+      "detail": "空观众席",
+      "note": "11 / 12 · null"
+    },
+    {
+      "id": "twelve-beat-12",
+      "t": 165.885,
+      "end": 166.02,
+      "mode": "回闪",
+      "art": [
+        "vacant"
+      ],
+      "detail": "空舞台",
+      "note": "12 / 12 · null"
+    },
+    {
+      "id": "coda-1",
+      "t": 166.02,
+      "end": 166.31,
+      "mode": "回闪",
+      "art": [
+        "mic"
+      ],
+      "detail": "话筒与空椅",
+      "note": "1 / 8 · echo"
+    },
+    {
+      "id": "coda-2",
+      "t": 166.31,
+      "end": 166.465,
+      "mode": "回闪",
+      "art": [
+        "count"
+      ],
+      "detail": "律举手数拍",
+      "note": "2 / 8 · crease"
+    },
+    {
+      "id": "coda-3",
+      "t": 166.465,
+      "end": 166.755,
+      "mode": "回闪",
+      "art": [
+        "pedal"
+      ],
+      "detail": "底鼓踏板",
+      "note": "3 / 8 · hammer"
+    },
+    {
+      "id": "coda-4",
+      "t": 166.755,
+      "end": 166.89,
+      "mode": "回闪",
+      "art": [
+        "sticks"
+      ],
+      "detail": "鼓手抬起鼓棒",
+      "note": "4 / 8 · spin"
+    },
+    {
+      "id": "coda-5",
+      "t": 166.89,
+      "end": 167.045,
+      "mode": "回闪",
+      "art": [
+        "drive"
+      ],
+      "detail": "踏板链条",
+      "note": "5 / 8 · teeth"
+    },
+    {
+      "id": "coda-6",
+      "t": 167.045,
+      "end": 167.175,
+      "mode": "回闪",
+      "art": [
+        "disconnect"
+      ],
+      "detail": "拔掉信号线",
+      "note": "6 / 8 · unplug"
+    },
+    {
+      "id": "coda-7",
+      "t": 167.175,
+      "end": 167.325,
+      "mode": "回闪",
+      "art": [
+        "cable"
+      ],
+      "detail": "台前的线",
+      "note": "7 / 8 · loop"
+    },
+    {
+      "id": "coda-8",
+      "t": 167.325,
+      "end": 167.46,
+      "mode": "回闪",
+      "art": [
+        "socket"
+      ],
+      "detail": "音箱与插头",
+      "note": "8 / 8 · jack"
+    },
+    {
+      "id": "c167460",
+      "t": 167.46,
+      "end": 168.225,
+      "mode": "车灯",
+      "art": [
+        "lamp"
+      ],
+      "detail": "修好的车灯",
+      "note": "固定机位，灯泡亮两下后熄灭"
+    },
+    {
+      "id": "c168225",
+      "t": 168.225,
+      "end": 169.919979,
+      "mode": "熄灯黑场",
+      "art": [],
+      "detail": "熄灯黑场",
+      "note": ""
+    }
+  ],
+  "prints": {
+    "repair": [
+      "care",
+      1.57,
+      0.85,
+      0.06
+    ],
+    "watch": [
+      "care",
+      2.14,
+      0.28,
+      1
+    ],
+    "coil": [
+      "care",
+      1.98,
+      0.96,
+      0.95
+    ],
+    "zip": [
+      "distance",
+      2.5,
+      0.135,
+      0.5
+    ],
+    "booth": [
+      "glass",
+      1.12,
+      0.86,
+      0.51
+    ],
+    "mic": [
+      "glass",
+      1.87,
+      0.04,
+      0.31
+    ],
+    "rain": [
+      "threshold",
+      1.85,
+      0.98,
+      0.91
+    ],
+    "tape": [
+      "threshold",
+      1.98,
+      0.02,
+      0.96
+    ],
+    "left": [
+      "lift",
+      2.34,
+      0.015,
+      0.65
+    ],
+    "right": [
+      "lift",
+      2.34,
+      0.998,
+      0.55
+    ],
+    "stop": [
+      "anger",
+      1.68,
+      0.06,
+      0.13
+    ],
+    "wrist": [
+      "anger",
+      1.52,
+      0.65,
+      0.96
+    ],
+    "pool": [
+      "rescue",
+      2.2,
+      0.47,
+      1
+    ],
+    "drown": [
+      "undertow",
+      1.45,
+      0.71,
+      0.63
+    ],
+    "socket": [
+      "vacant",
+      2.48,
+      0.1,
+      0.8
+    ],
+    "lead": [
+      "vacant",
+      2.35,
+      0.19,
+      1
+    ],
+    "cymbal": [
+      "vacant",
+      2.48,
+      0.013,
+      0.28
+    ],
+    "count": [
+      "pickup",
+      1.67,
+      0.95,
+      0
+    ],
+    "sticks": [
+      "pickup",
+      2.15,
+      0.156,
+      0.25
+    ],
+    "spare": [
+      "pickup",
+      1.91,
+      0,
+      0.41
+    ],
+    "cable": [
+      "pickup",
+      2.1,
+      0.46,
+      0.98
+    ],
+    "ampTop": [
+      "pickup",
+      2.48,
+      0.516,
+      0.65
+    ],
+    "drive": [
+      "pedal",
+      2.21,
+      0.381,
+      0.45
+    ],
+    "mallet": [
+      "pedal",
+      2.22,
+      0.015,
+      0.042
+    ],
+    "knuckle": [
+      "held",
+      1.53,
+      0.88,
+      0.46
+    ],
+    "chair": [
+      "glass",
+      1.963,
+      0.022,
+      0.71
+    ],
+    "strangers": [
+      "queue",
+      2.46,
+      0.01,
+      0.38
+    ],
+    "answer": [
+      "dispute",
+      2.57,
+      0,
+      0.32
+    ],
+    "demand": [
+      "dispute",
+      2.57,
+      0.93,
+      0.052
+    ]
+  }
+}

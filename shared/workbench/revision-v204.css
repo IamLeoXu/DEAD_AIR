@@ -1,0 +1,12 @@
+/* Keep the 2.0.0 footer, clipped buttons, lettering and surface treatment. */
+#buildButton{background:linear-gradient(130deg,#e1fc8b,#b8d54e);box-shadow:inset 0 1px #fff3,0 4px 0 #56662d!important}
+#rundownButton{background:linear-gradient(130deg,#f18a7b,#d95d61);border:0;color:#170e19;box-shadow:inset 0 1px #fff3,0 4px 0 #642a36!important}
+#rundownButton:disabled{opacity:1;cursor:not-allowed;background:linear-gradient(130deg,#77717c,#57515e);color:#c4bdc9!important;box-shadow:inset 0 1px #fff3,0 4px 0 #36313d!important}
+#rundownButton:disabled kbd{color:#c4bdc9;border-color:#8b828f}
+#rundownButton b{white-space:nowrap}
+#rundownCount{font:8px var(--mono);font-style:normal;letter-spacing:0;margin-left:5px}
+#broadcastStatus{font:9px var(--mono);letter-spacing:.4px;white-space:nowrap}
+#producerGuide[data-step^="workspace-"] #producerCopy{white-space:pre-line}
+@media(max-width:1250px) and (min-width:801px){.field-controls{gap:16px;padding-inline:23px}.field-actions{gap:12px}.location-nav button{gap:8px;padding-inline:11px}.assemble-button{min-width:210px;gap:12px;padding-inline:16px}.assemble-button b{font-size:12px}.assemble-button small{font-size:10px}.profile-button{padding-inline:12px;gap:9px}.file-button{gap:9px}.file-button b{font-size:8px}}
+@media(max-width:800px){.field-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.field-actions .assemble-button{min-width:0;max-width:none;width:100%;grid-column:auto}.field-actions .profile-button,.field-actions .file-button{justify-content:center}.field-actions .assemble-button b{font-size:12px}.field-actions .assemble-button{padding-inline:14px;gap:10px}#rundownCount{font-size:7px;margin-left:2px}#broadcastStatus{font-size:8px}}
+@media(max-width:480px){.field-actions .assemble-button b{font-size:11px;letter-spacing:.4px}.field-actions .assemble-button small{font-size:9px}.field-actions .assemble-button{padding-inline:13px;gap:8px}.field-actions .assemble-button i{font-size:19px}#rundownCount{font-size:6px}}

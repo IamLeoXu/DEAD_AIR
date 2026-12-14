@@ -1,0 +1,1377 @@
+{
+  "version": "1.5.0",
+  "duration": 169.919979,
+  "cuts": [
+    {
+      "id": "opening-four-1",
+      "t": 0,
+      "end": 0.375,
+      "mode": "回闪",
+      "art": [
+        "socket"
+      ],
+      "detail": "音箱与插头",
+      "note": "1 / 4"
+    },
+    {
+      "id": "opening-four-2",
+      "t": 0.375,
+      "end": 0.75,
+      "mode": "回闪",
+      "art": [
+        "zip"
+      ],
+      "detail": "拉链",
+      "note": "2 / 4"
+    },
+    {
+      "id": "opening-four-3",
+      "t": 0.75,
+      "end": 1.125,
+      "mode": "回闪",
+      "art": [
+        "rain"
+      ],
+      "detail": "门外的雨",
+      "note": "3 / 4"
+    },
+    {
+      "id": "opening-four-4",
+      "t": 1.125,
+      "end": 1.5,
+      "mode": "回闪",
+      "art": [
+        "mic"
+      ],
+      "detail": "话筒与空椅",
+      "note": "4 / 4"
+    },
+    {
+      "id": "shot-002",
+      "t": 1.5,
+      "end": 9,
+      "mode": "白场斜切",
+      "art": [
+        "cg-profile"
+      ],
+      "detail": "律捂脸",
+      "note": ""
+    },
+    {
+      "id": "shot-003",
+      "t": 9,
+      "end": 14,
+      "mode": "卧室",
+      "art": [
+        "room-cage"
+      ],
+      "detail": "卧室",
+      "note": ""
+    },
+    {
+      "id": "shot-004",
+      "t": 14,
+      "end": 18.5,
+      "mode": "人流",
+      "art": [
+        "crowd-night"
+      ],
+      "detail": "晚高峰",
+      "note": ""
+    },
+    {
+      "id": "shot-005",
+      "t": 18.5,
+      "end": 24,
+      "mode": "定点动作",
+      "art": [
+        "street-crowd"
+      ],
+      "detail": "雨夜街景",
+      "note": "start_walk → walk_loop"
+    },
+    {
+      "id": "shot-006",
+      "t": 24,
+      "end": 24.5,
+      "mode": "印刷切片",
+      "art": [
+        "zip"
+      ],
+      "detail": "拉链",
+      "note": ""
+    },
+    {
+      "id": "shot-007",
+      "t": 24.5,
+      "end": 25,
+      "mode": "印刷切片",
+      "art": [
+        "coil"
+      ],
+      "detail": "绕好的线",
+      "note": ""
+    },
+    {
+      "id": "shot-008",
+      "t": 25,
+      "end": 26,
+      "mode": "印刷切片",
+      "art": [
+        "repair"
+      ],
+      "detail": "修音箱",
+      "note": ""
+    },
+    {
+      "id": "shot-009",
+      "t": 26,
+      "end": 30,
+      "mode": "长镜头",
+      "art": [
+        "encore"
+      ],
+      "detail": "散场后",
+      "note": "沿光束切换"
+    },
+    {
+      "id": "shot-010",
+      "t": 30,
+      "end": 32.5,
+      "mode": "隔音玻璃",
+      "art": [
+        "glass",
+        "encore"
+      ],
+      "detail": "采访间 / 散场后",
+      "note": ""
+    },
+    {
+      "id": "shot-011",
+      "t": 32.5,
+      "end": 35,
+      "mode": "隔音玻璃",
+      "art": [
+        "glass",
+        "encore"
+      ],
+      "detail": "采访间 / 散场后",
+      "note": ""
+    },
+    {
+      "id": "cut-35",
+      "t": 35,
+      "end": 37.5,
+      "mode": "百叶",
+      "art": [
+        "encore",
+        "cg-restraint"
+      ],
+      "detail": "散场后 / 律低头",
+      "note": ""
+    },
+    {
+      "id": "shot-012",
+      "t": 37.5,
+      "end": 41.5,
+      "mode": "斜线分屏",
+      "art": [
+        "encore",
+        "vacant"
+      ],
+      "detail": "散场后 / 空舞台",
+      "note": "沿光束切换"
+    },
+    {
+      "id": "shot-013",
+      "t": 41.5,
+      "end": 45,
+      "mode": "长镜头",
+      "art": [
+        "vacant"
+      ],
+      "detail": "空舞台",
+      "note": "沿光束切换"
+    },
+    {
+      "id": "shot-014",
+      "t": 45,
+      "end": 45.75,
+      "mode": "印刷切片",
+      "art": [
+        "socket"
+      ],
+      "detail": "音箱与插头",
+      "note": ""
+    },
+    {
+      "id": "shot-015",
+      "t": 45.75,
+      "end": 46.5,
+      "mode": "印刷切片",
+      "art": [
+        "amp",
+        "repair"
+      ],
+      "detail": "拆开的音箱 / 修音箱",
+      "note": "diagonal"
+    },
+    {
+      "id": "shot-016",
+      "t": 46.5,
+      "end": 47.25,
+      "mode": "印刷切片",
+      "art": [
+        "cymbal",
+        "watch",
+        "coil"
+      ],
+      "detail": "鼓组 / 腕表 / 绕好的线",
+      "note": "triptych"
+    },
+    {
+      "id": "shot-017",
+      "t": 47.25,
+      "end": 48,
+      "mode": "印刷切片",
+      "art": [
+        "halo"
+      ],
+      "detail": "两人靠在一起",
+      "note": ""
+    },
+    {
+      "id": "riff-four-1",
+      "t": 48,
+      "end": 48.25,
+      "mode": "回闪",
+      "art": [
+        "repair",
+        "socket"
+      ],
+      "detail": "修音箱 / 音箱与插头",
+      "note": "1 / 4"
+    },
+    {
+      "id": "riff-four-2",
+      "t": 48.25,
+      "end": 48.5,
+      "mode": "回闪",
+      "art": [
+        "watch"
+      ],
+      "detail": "腕表",
+      "note": "2 / 4"
+    },
+    {
+      "id": "riff-four-3",
+      "t": 48.5,
+      "end": 48.75,
+      "mode": "回闪",
+      "art": [
+        "coil",
+        "lead"
+      ],
+      "detail": "绕好的线 / 舞台线缆",
+      "note": "3 / 4"
+    },
+    {
+      "id": "riff-four-4",
+      "t": 48.75,
+      "end": 49,
+      "mode": "回闪",
+      "art": [
+        "encore"
+      ],
+      "detail": "散场后",
+      "note": "4 / 4"
+    },
+    {
+      "id": "shot-019",
+      "t": 49,
+      "end": 49.75,
+      "mode": "印刷切片",
+      "art": [
+        "reach",
+        "zip"
+      ],
+      "detail": "手的影子 / 拉链",
+      "note": "diptych"
+    },
+    {
+      "id": "shot-020",
+      "t": 49.75,
+      "end": 50.5,
+      "mode": "印刷切片",
+      "art": [
+        "lead"
+      ],
+      "detail": "舞台线缆",
+      "note": ""
+    },
+    {
+      "id": "shot-021",
+      "t": 50.5,
+      "end": 51.25,
+      "mode": "印刷切片",
+      "art": [
+        "tape"
+      ],
+      "detail": "蓝色胶带",
+      "note": ""
+    },
+    {
+      "id": "shot-022",
+      "t": 51.25,
+      "end": 52.25,
+      "mode": "印刷切片",
+      "art": [
+        "drip",
+        "rain"
+      ],
+      "detail": "水面 / 门外的雨",
+      "note": "diptych"
+    },
+    {
+      "id": "shot-023",
+      "t": 52.25,
+      "end": 53,
+      "mode": "印刷切片",
+      "art": [
+        "street",
+        "rain",
+        "street"
+      ],
+      "detail": "街道剪影 / 门外的雨 / 街道剪影",
+      "note": "triptych"
+    },
+    {
+      "id": "shot-024",
+      "t": 53,
+      "end": 62.5,
+      "mode": "定点动作",
+      "art": [
+        "street-crowd"
+      ],
+      "detail": "雨夜街景",
+      "note": "walk_loop"
+    },
+    {
+      "id": "shot-025",
+      "t": 62.5,
+      "end": 67,
+      "mode": "长镜头",
+      "art": [
+        "distance"
+      ],
+      "detail": "器材包和未回的消息",
+      "note": ""
+    },
+    {
+      "id": "shot-026",
+      "t": 67,
+      "end": 69,
+      "mode": "人物切入",
+      "art": [
+        "reach",
+        "angry"
+      ],
+      "detail": "手的影子 / 律发怒",
+      "note": ""
+    },
+    {
+      "id": "shot-027",
+      "t": 69,
+      "end": 72,
+      "mode": "斜线分屏",
+      "art": [
+        "threshold",
+        "rescue"
+      ],
+      "detail": "空店门 / 泵房",
+      "note": ""
+    },
+    {
+      "id": "shot-028",
+      "t": 72,
+      "end": 72.5,
+      "mode": "印刷切片",
+      "art": [
+        "left"
+      ],
+      "detail": "悠提箱",
+      "note": ""
+    },
+    {
+      "id": "shot-029",
+      "t": 72.5,
+      "end": 73,
+      "mode": "印刷切片",
+      "art": [
+        "right"
+      ],
+      "detail": "律提箱",
+      "note": ""
+    },
+    {
+      "id": "shot-030",
+      "t": 73,
+      "end": 74,
+      "mode": "印刷切片",
+      "art": [
+        "stop"
+      ],
+      "detail": "叫停的手",
+      "note": ""
+    },
+    {
+      "id": "shot-031",
+      "t": 74,
+      "end": 78,
+      "mode": "长镜头",
+      "art": [
+        "anger"
+      ],
+      "detail": "悠伸手阻拦",
+      "note": ""
+    },
+    {
+      "id": "shot-032",
+      "t": 78,
+      "end": 80,
+      "mode": "隔音玻璃",
+      "art": [
+        "glass",
+        "anger"
+      ],
+      "detail": "采访间 / 悠伸手阻拦",
+      "note": ""
+    },
+    {
+      "id": "shot-033",
+      "t": 80,
+      "end": 83,
+      "mode": "隔音玻璃",
+      "art": [
+        "glass",
+        "anger"
+      ],
+      "detail": "采访间 / 悠伸手阻拦",
+      "note": ""
+    },
+    {
+      "id": "cut-83",
+      "t": 83,
+      "end": 85,
+      "mode": "百叶",
+      "art": [
+        "threshold",
+        "cg-restraint"
+      ],
+      "detail": "空店门 / 律低头",
+      "note": ""
+    },
+    {
+      "id": "shot-034",
+      "t": 85,
+      "end": 89.5,
+      "mode": "斜线分屏",
+      "art": [
+        "rescue",
+        "vacant"
+      ],
+      "detail": "泵房 / 空舞台",
+      "note": ""
+    },
+    {
+      "id": "shot-035",
+      "t": 89.5,
+      "end": 93,
+      "mode": "长镜头",
+      "art": [
+        "rescue"
+      ],
+      "detail": "泵房",
+      "note": ""
+    },
+    {
+      "id": "shot-036",
+      "t": 93,
+      "end": 98,
+      "mode": "水面与店门",
+      "art": [
+        "threshold"
+      ],
+      "detail": "空店门",
+      "note": ""
+    },
+    {
+      "id": "shot-037",
+      "t": 98,
+      "end": 101,
+      "mode": "水面与店门",
+      "art": [
+        "arrival"
+      ],
+      "detail": "悠带泵赶来",
+      "note": ""
+    },
+    {
+      "id": "shot-038",
+      "t": 101,
+      "end": 110.5,
+      "mode": "长镜头",
+      "art": [
+        "roof-dusk"
+      ],
+      "detail": "天台远景",
+      "note": ""
+    },
+    {
+      "id": "shot-039",
+      "t": 110.5,
+      "end": 115,
+      "mode": "长镜头",
+      "art": [
+        "ear"
+      ],
+      "detail": "天台背影近景",
+      "note": ""
+    },
+    {
+      "id": "shot-040",
+      "t": 115,
+      "end": 121,
+      "mode": "长镜头",
+      "art": [
+        "wire"
+      ],
+      "detail": "天台背影",
+      "note": ""
+    },
+    {
+      "id": "main-flashback-1",
+      "t": 121,
+      "end": 121.25,
+      "mode": "回闪",
+      "art": [
+        "halo"
+      ],
+      "detail": "两人靠在一起",
+      "note": "1 / 8"
+    },
+    {
+      "id": "main-flashback-2",
+      "t": 121.25,
+      "end": 121.5,
+      "mode": "回闪",
+      "art": [
+        "bare"
+      ],
+      "detail": "两人坐过的位置",
+      "note": "2 / 8"
+    },
+    {
+      "id": "main-flashback-3",
+      "t": 121.5,
+      "end": 121.75,
+      "mode": "回闪",
+      "art": [
+        "repair",
+        "amp"
+      ],
+      "detail": "修音箱 / 拆开的音箱",
+      "note": "3 / 8"
+    },
+    {
+      "id": "main-flashback-4",
+      "t": 121.75,
+      "end": 122,
+      "mode": "回闪",
+      "art": [
+        "bag"
+      ],
+      "detail": "器材包",
+      "note": "4 / 8"
+    },
+    {
+      "id": "main-flashback-5",
+      "t": 122,
+      "end": 122.25,
+      "mode": "回闪",
+      "art": [
+        "tape"
+      ],
+      "detail": "蓝色胶带",
+      "note": "5 / 8"
+    },
+    {
+      "id": "main-flashback-6",
+      "t": 122.25,
+      "end": 122.5,
+      "mode": "回闪",
+      "art": [
+        "arrival"
+      ],
+      "detail": "悠带泵赶来",
+      "note": "6 / 8"
+    },
+    {
+      "id": "main-flashback-7",
+      "t": 122.5,
+      "end": 122.75,
+      "mode": "回闪",
+      "art": [
+        "lift"
+      ],
+      "detail": "合抬器材箱",
+      "note": "7 / 8"
+    },
+    {
+      "id": "main-flashback-8",
+      "t": 122.75,
+      "end": 123,
+      "mode": "回闪",
+      "art": [
+        "stop"
+      ],
+      "detail": "叫停的手",
+      "note": "8 / 8"
+    },
+    {
+      "id": "main-fast-1",
+      "t": 123,
+      "end": 123.125,
+      "mode": "回闪",
+      "art": [
+        "socket"
+      ],
+      "detail": "音箱与插头",
+      "note": "1 / 16"
+    },
+    {
+      "id": "main-fast-2",
+      "t": 123.125,
+      "end": 123.25,
+      "mode": "回闪",
+      "art": [
+        "coil"
+      ],
+      "detail": "绕好的线",
+      "note": "2 / 16"
+    },
+    {
+      "id": "main-fast-3",
+      "t": 123.25,
+      "end": 123.375,
+      "mode": "回闪",
+      "art": [
+        "lead"
+      ],
+      "detail": "舞台线缆",
+      "note": "3 / 16"
+    },
+    {
+      "id": "main-fast-4",
+      "t": 123.375,
+      "end": 123.5,
+      "mode": "回闪",
+      "art": [
+        "rain"
+      ],
+      "detail": "门外的雨",
+      "note": "4 / 16"
+    },
+    {
+      "id": "main-fast-5",
+      "t": 123.5,
+      "end": 123.625,
+      "mode": "回闪",
+      "art": [
+        "left"
+      ],
+      "detail": "悠提箱",
+      "note": "5 / 16"
+    },
+    {
+      "id": "main-fast-6",
+      "t": 123.625,
+      "end": 123.75,
+      "mode": "回闪",
+      "art": [
+        "stop"
+      ],
+      "detail": "叫停的手",
+      "note": "6 / 16"
+    },
+    {
+      "id": "main-fast-7",
+      "t": 123.75,
+      "end": 123.875,
+      "mode": "回闪",
+      "art": [
+        "right"
+      ],
+      "detail": "律提箱",
+      "note": "7 / 16"
+    },
+    {
+      "id": "main-fast-8",
+      "t": 123.875,
+      "end": 124,
+      "mode": "回闪",
+      "art": [
+        "cuff"
+      ],
+      "detail": "蓝袖口",
+      "note": "8 / 16"
+    },
+    {
+      "id": "main-fast-9",
+      "t": 124,
+      "end": 124.125,
+      "mode": "回闪",
+      "art": [
+        "wrist"
+      ],
+      "detail": "手腕",
+      "note": "9 / 16"
+    },
+    {
+      "id": "main-fast-10",
+      "t": 124.125,
+      "end": 124.25,
+      "mode": "回闪",
+      "art": [
+        "watch"
+      ],
+      "detail": "腕表",
+      "note": "10 / 16"
+    },
+    {
+      "id": "main-fast-11",
+      "t": 124.25,
+      "end": 124.375,
+      "mode": "回闪",
+      "art": [
+        "pool"
+      ],
+      "detail": "积水",
+      "note": "11 / 16"
+    },
+    {
+      "id": "main-fast-12",
+      "t": 124.375,
+      "end": 124.5,
+      "mode": "回闪",
+      "art": [
+        "drown"
+      ],
+      "detail": "水里的白发",
+      "note": "12 / 16"
+    },
+    {
+      "id": "main-fast-13",
+      "t": 124.5,
+      "end": 124.625,
+      "mode": "回闪",
+      "art": [
+        "hair"
+      ],
+      "detail": "白发",
+      "note": "13 / 16"
+    },
+    {
+      "id": "main-fast-14",
+      "t": 124.625,
+      "end": 124.75,
+      "mode": "回闪",
+      "art": [
+        "ear"
+      ],
+      "detail": "天台背影近景",
+      "note": "14 / 16"
+    },
+    {
+      "id": "main-fast-15",
+      "t": 124.75,
+      "end": 124.875,
+      "mode": "回闪",
+      "art": [
+        "halo"
+      ],
+      "detail": "两人靠在一起",
+      "note": "15 / 16"
+    },
+    {
+      "id": "main-fast-16",
+      "t": 124.875,
+      "end": 125,
+      "mode": "回闪",
+      "art": [
+        "booth"
+      ],
+      "detail": "录音室侧脸",
+      "note": "16 / 16"
+    },
+    {
+      "id": "cut-125",
+      "t": 125,
+      "end": 127.5,
+      "mode": "百叶",
+      "art": [
+        "glass"
+      ],
+      "detail": "采访间",
+      "note": "cage"
+    },
+    {
+      "id": "cut-127.5",
+      "t": 127.5,
+      "end": 129,
+      "mode": "斜线分屏",
+      "art": [
+        "sill",
+        "drown"
+      ],
+      "detail": "泵房门槛 / 水里的白发",
+      "note": "tension"
+    },
+    {
+      "id": "cut-129",
+      "t": 129,
+      "end": 132,
+      "mode": "倒影断裂",
+      "art": [
+        "undertow",
+        "glass"
+      ],
+      "detail": "水中倒影 / 采访间",
+      "note": "fracture"
+    },
+    {
+      "id": "cut-132",
+      "t": 132,
+      "end": 132.5,
+      "mode": "印刷切片",
+      "art": [
+        "stop"
+      ],
+      "detail": "叫停的手",
+      "note": "impact"
+    },
+    {
+      "id": "cut-132.5",
+      "t": 132.5,
+      "end": 133.5,
+      "mode": "印刷切片",
+      "art": [
+        "left",
+        "stop"
+      ],
+      "detail": "悠提箱 / 叫停的手",
+      "note": "split / diptych"
+    },
+    {
+      "id": "cut-133.5",
+      "t": 133.5,
+      "end": 134.5,
+      "mode": "定点动作",
+      "art": [
+        "street-crowd"
+      ],
+      "detail": "雨夜街景",
+      "note": "cage / walk_loop → start_run → run_loop"
+    },
+    {
+      "id": "cut-134.5",
+      "t": 134.5,
+      "end": 139,
+      "mode": "定点动作",
+      "art": [
+        "street-crowd"
+      ],
+      "detail": "雨夜街景",
+      "note": "flare / walk_loop → start_run → run_loop"
+    },
+    {
+      "id": "cut-139",
+      "t": 139,
+      "end": 143,
+      "mode": "百叶撤去",
+      "art": [
+        "arrival"
+      ],
+      "detail": "悠带泵赶来",
+      "note": "release"
+    },
+    {
+      "id": "shot-044",
+      "t": 143,
+      "end": 145.5,
+      "mode": "长镜头",
+      "art": [
+        "wire"
+      ],
+      "detail": "天台背影",
+      "note": ""
+    },
+    {
+      "id": "cut-145.5",
+      "t": 145.5,
+      "end": 148,
+      "mode": "百叶",
+      "art": [
+        "vacant"
+      ],
+      "detail": "空舞台",
+      "note": ""
+    },
+    {
+      "id": "shot-045",
+      "t": 148,
+      "end": 152,
+      "mode": "斜线分屏",
+      "art": [
+        "vacant",
+        "encore"
+      ],
+      "detail": "空舞台 / 散场后",
+      "note": "沿光束切换"
+    },
+    {
+      "id": "shot-046",
+      "t": 152,
+      "end": 155,
+      "mode": "长镜头",
+      "art": [
+        "encore"
+      ],
+      "detail": "散场后",
+      "note": "沿光束切换"
+    },
+    {
+      "id": "shot-047",
+      "t": 155,
+      "end": 156,
+      "mode": "黑场",
+      "art": [],
+      "detail": "",
+      "note": ""
+    },
+    {
+      "id": "six-beat-1",
+      "t": 156,
+      "end": 156.166667,
+      "mode": "回闪",
+      "art": [
+        "halo"
+      ],
+      "detail": "两人靠在一起",
+      "note": "1 / 6"
+    },
+    {
+      "id": "six-beat-2",
+      "t": 156.166667,
+      "end": 156.333333,
+      "mode": "回闪",
+      "art": [
+        "mic"
+      ],
+      "detail": "话筒与空椅",
+      "note": "2 / 6"
+    },
+    {
+      "id": "six-beat-3",
+      "t": 156.333333,
+      "end": 156.5,
+      "mode": "回闪",
+      "art": [
+        "left"
+      ],
+      "detail": "悠提箱",
+      "note": "3 / 6"
+    },
+    {
+      "id": "six-beat-4",
+      "t": 156.5,
+      "end": 156.666667,
+      "mode": "回闪",
+      "art": [
+        "stop"
+      ],
+      "detail": "叫停的手",
+      "note": "4 / 6"
+    },
+    {
+      "id": "six-beat-5",
+      "t": 156.666667,
+      "end": 156.833333,
+      "mode": "回闪",
+      "art": [
+        "undertow"
+      ],
+      "detail": "水中倒影",
+      "note": "5 / 6"
+    },
+    {
+      "id": "six-beat-6",
+      "t": 156.833333,
+      "end": 157,
+      "mode": "回闪",
+      "art": [
+        "bed"
+      ],
+      "detail": "卧室一角",
+      "note": "6 / 6"
+    },
+    {
+      "id": "shot-049",
+      "t": 157,
+      "end": 164,
+      "mode": "卧室",
+      "art": [
+        "room-cage"
+      ],
+      "detail": "卧室",
+      "note": "卧室缓慢拉远"
+    },
+    {
+      "id": "twelve-beat-1",
+      "t": 164,
+      "end": 164.333333,
+      "mode": "回闪",
+      "art": [
+        "socket"
+      ],
+      "detail": "音箱与插头",
+      "note": "1 / 12"
+    },
+    {
+      "id": "twelve-beat-2",
+      "t": 164.333333,
+      "end": 164.666667,
+      "mode": "回闪",
+      "art": [
+        "repair"
+      ],
+      "detail": "修音箱",
+      "note": "2 / 12"
+    },
+    {
+      "id": "twelve-beat-3",
+      "t": 164.666667,
+      "end": 165,
+      "mode": "回闪",
+      "art": [
+        "encore"
+      ],
+      "detail": "散场后",
+      "note": "3 / 12"
+    },
+    {
+      "id": "twelve-beat-4",
+      "t": 165,
+      "end": 165.333333,
+      "mode": "回闪",
+      "art": [
+        "reach"
+      ],
+      "detail": "手的影子",
+      "note": "4 / 12"
+    },
+    {
+      "id": "twelve-beat-5",
+      "t": 165.333333,
+      "end": 165.666667,
+      "mode": "回闪",
+      "art": [
+        "threshold"
+      ],
+      "detail": "空店门",
+      "note": "5 / 12"
+    },
+    {
+      "id": "twelve-beat-6",
+      "t": 165.666667,
+      "end": 166,
+      "mode": "回闪",
+      "art": [
+        "arrival"
+      ],
+      "detail": "悠带泵赶来",
+      "note": "6 / 12"
+    },
+    {
+      "id": "twelve-beat-7",
+      "t": 166,
+      "end": 166.333333,
+      "mode": "回闪",
+      "art": [
+        "lift"
+      ],
+      "detail": "合抬器材箱",
+      "note": "7 / 12"
+    },
+    {
+      "id": "twelve-beat-8",
+      "t": 166.333333,
+      "end": 166.666667,
+      "mode": "回闪",
+      "art": [
+        "anger"
+      ],
+      "detail": "悠伸手阻拦",
+      "note": "8 / 12"
+    },
+    {
+      "id": "twelve-beat-9",
+      "t": 166.666667,
+      "end": 167,
+      "mode": "回闪",
+      "art": [
+        "rescue"
+      ],
+      "detail": "泵房",
+      "note": "9 / 12"
+    },
+    {
+      "id": "twelve-beat-10",
+      "t": 167,
+      "end": 167.333333,
+      "mode": "回闪",
+      "art": [
+        "glass"
+      ],
+      "detail": "采访间",
+      "note": "10 / 12"
+    },
+    {
+      "id": "twelve-beat-11",
+      "t": 167.333333,
+      "end": 167.666667,
+      "mode": "回闪",
+      "art": [
+        "wire"
+      ],
+      "detail": "天台背影",
+      "note": "11 / 12"
+    },
+    {
+      "id": "twelve-beat-12",
+      "t": 167.666667,
+      "end": 168,
+      "mode": "回闪",
+      "art": [
+        "vacant"
+      ],
+      "detail": "空舞台",
+      "note": "12 / 12"
+    },
+    {
+      "id": "shot-051",
+      "t": 168,
+      "end": 169.919979,
+      "mode": "卧室",
+      "art": [
+        "room-cage"
+      ],
+      "detail": "卧室",
+      "note": "卧室缓慢拉远"
+    }
+  ],
+  "prints": {
+    "socket": [
+      "encore",
+      2.68,
+      0.1,
+      0.82
+    ],
+    "lead": [
+      "encore",
+      2.25,
+      0.26,
+      1
+    ],
+    "cymbal": [
+      "encore",
+      2.12,
+      0.015,
+      0.3
+    ],
+    "amp": [
+      "care",
+      1.92,
+      0.16,
+      0.7
+    ],
+    "repair": [
+      "care",
+      1.57,
+      0.85,
+      0.06
+    ],
+    "watch": [
+      "care",
+      2.14,
+      0.28,
+      1
+    ],
+    "coil": [
+      "care",
+      1.98,
+      0.96,
+      0.95
+    ],
+    "bag": [
+      "distance",
+      1.63,
+      0.05,
+      0.44
+    ],
+    "reach": [
+      "distance",
+      1.88,
+      0.98,
+      0.635
+    ],
+    "zip": [
+      "distance",
+      2.5,
+      0.135,
+      0.5
+    ],
+    "halo": [
+      "encore",
+      1.58,
+      1,
+      0.12
+    ],
+    "bare": [
+      "vacant",
+      1.58,
+      1,
+      0.12
+    ],
+    "booth": [
+      "glass",
+      1.12,
+      0.86,
+      0.51
+    ],
+    "mic": [
+      "glass",
+      1.87,
+      0.04,
+      0.31
+    ],
+    "hair": [
+      "glass",
+      1.68,
+      0.99,
+      0
+    ],
+    "rain": [
+      "threshold",
+      1.85,
+      0.98,
+      0.91
+    ],
+    "tape": [
+      "threshold",
+      1.98,
+      0.02,
+      0.96
+    ],
+    "door": [
+      "arrival",
+      1.43,
+      0.99,
+      0.5
+    ],
+    "left": [
+      "lift",
+      1.85,
+      0.038,
+      0.65
+    ],
+    "right": [
+      "lift",
+      1.94,
+      1,
+      0.42
+    ],
+    "drip": [
+      "lift",
+      2.07,
+      0.77,
+      0.97
+    ],
+    "stop": [
+      "anger",
+      1.68,
+      0.06,
+      0.13
+    ],
+    "cuff": [
+      "anger",
+      1.5,
+      0.92,
+      0.24
+    ],
+    "wrist": [
+      "anger",
+      1.52,
+      0.65,
+      0.96
+    ],
+    "sill": [
+      "rescue",
+      1.87,
+      0.85,
+      0.77
+    ],
+    "pool": [
+      "rescue",
+      2.2,
+      0.47,
+      1
+    ],
+    "bulb": [
+      "rescue",
+      2.06,
+      0,
+      0.14
+    ],
+    "dusk": [
+      "roof-dusk",
+      1.68,
+      0.12,
+      0.66
+    ],
+    "ear": [
+      "wire",
+      1.74,
+      0.955,
+      0.398
+    ],
+    "drown": [
+      "undertow",
+      1.45,
+      0.71,
+      0.63
+    ],
+    "street": [
+      "street-crowd",
+      1.36,
+      0.38,
+      0.5
+    ],
+    "bed": [
+      "room-cage",
+      1.45,
+      0.09,
+      0.68
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-14",
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "name": "held",
+      "references": [
+        "v160/held.png"
+      ],
+      "prompt": "Edit this exact original DEAD AIR anime illustration. Single very local anatomy correction, maintaining the wide 2:1 image. Keep the entire composition and crop fixed, table, cable, jacket and cuff, fabric folds gathered tightly in the hand, ink blue black shadows and warm ivory cel lighting. The seated young man is anxiously bunching the navy trouser fabric over his knee under the table. Correct the little finger against the cloth: in the original there is a very distracting isolated little rectangular nail drawn on the last visible finger of a clenched hand, which ought to be hidden by the curl. Remove that entire rectangle including outline and tiny nearby detached marks. Curl this last fingertip inward into the cloth like its neighbors, nail turned completely out of view. Keep the natural four visible bent knuckles of one hand seen from above with the thumb correctly concealed behind the folded fabric. No visible fingernail outlines on any of these knuckles or the fingers. Clean confident smooth anime lines, subtle cel shadows, normal accurate anatomy. The viewer should see a completely natural tense grip. No extra fingers, jewelry, words, marks, graphic symbols or other changes. No added skin texture. Preserve 2:1 very wide horizontal layout and identical position of the hand.",
+      "sha256": "305421a2afb6e620778d9a8f4f52bf0ecbc0807b6f843fc5ad43cce4340a04d8"
+    }
+  ]
+}

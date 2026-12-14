@@ -1,0 +1,34 @@
+{
+  "base": "CHAPTER01 2.1.1",
+  "date": "2026-12-11",
+  "radioFunctions": [
+    "segmentFacts",
+    "segmentReady",
+    "segmentText",
+    "ordered",
+    "segments",
+    "makeIdent",
+    "fingerprint",
+    "hasSelected",
+    "showScene",
+    "hideScene",
+    "openScript",
+    "airScript",
+    "renderTransmission"
+  ],
+  "chapterFunctions": [
+    "prepareEnding",
+    "renderEndingResult"
+  ],
+  "sources": [
+    {
+      "file": "radio.js",
+      "sha256": "cbc5329b38d302249c09d3bdb5637319281e218985f405dd22134727ffedf460"
+    },
+    {
+      "file": "chapter.js",
+      "sha256": "22b2c379b342431d650a4d4fed43343bc2b429c632db72a05056a09227e508e6"
+    }
+  ],
+  "adaptation": "Chapter data, male pronoun, record number, cassette label and lifecycle callbacks only."
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13121b">
+<title>DEAD AIR · AFTER HOURS</title>
+<link rel="icon" href="shared/icon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="shared/workbench/assets/studio.png">
+<link rel="stylesheet" href="shared/station.css">
+<link rel="stylesheet" href="shared/room.css">
+<script defer src="config/lineup.js"></script>
+<script defer src="scenes/station.js"></script>
+<script defer src="core/ledger.js"></script>
+<script defer src="core/vault.js"></script>
+<script defer src="chapters/koharu/execution/cassette.js"></script>
+<script defer src="core/tapes.js"></script>
+<script defer src="chapters/ritsu/cassette.js"></script>
+<script defer src="scenes/shift.js"></script>
+<script defer src="scenes/props.js"></script>
+<script defer src="config/demo.js"></script>
+<script defer src="core/route.js"></script>
+<script defer src="config/receiver.js"></script>
+<script defer src="config/levels.js"></script>
+<script defer src="core/sound.js"></script>
+<script defer src="scenes/traffic.js"></script>
+<script defer src="scenes/room.js"></script>
+<script defer src="core/station.js"></script>
+</head>
+<body>
+<div id="room" aria-hidden="true"></div>
+<header id="mast"></header>
+<main id="screen" tabindex="-1"><div class="tuning">FM 107.9　·　正在接通录音室</div></main>
+<footer id="foot"></footer>
+<div id="player" hidden></div>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<input type="file" id="import" accept=".json,application/json" hidden>
+<div id="notice" role="status" hidden></div>
+<div id="warning" role="alert" hidden>当前进度仅保留在本页，退出前请在存档中导出。</div>
+<noscript>请打开浏览器的 JavaScript 功能。</noscript>
+</body></html>

@@ -1,0 +1,37 @@
+/* The room moves behind a stationary menu and the original colour grade. */
+body[data-page=home] #room{overflow:hidden;background:#100d1b}
+.studio-camera{position:absolute;inset:0;background:url(workbench/assets/studio.png) var(--scene-x) var(--scene-y)/var(--studio-w) var(--studio-h) no-repeat;pointer-events:none}
+.studio-camera,body[data-page=home] .memories{transform:translate3d(0,0,0) scale(1.014);transform-origin:center;transition:transform .82s cubic-bezier(.19,.7,.32,1)}
+.studio-plane{position:absolute;left:var(--scene-x);top:var(--scene-y);width:var(--studio-w);height:var(--studio-h);pointer-events:none}
+.studio-plane>svg,.view-port{position:absolute;display:block;pointer-events:none;overflow:hidden}
+.street-light,.beacon-spill{mix-blend-mode:screen}
+.street-light{opacity:0}
+.sky-offset,.night-view,.night-view>svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.sky-offset{transition:transform 1.12s cubic-bezier(.2,.68,.32,1)}
+/* Crop the same illustration at (1050,120) for the view through the glass. */
+.night-view{background:url(workbench/assets/studio.png) 83.333333% 17.142857% / 290.909091% 284.210526% no-repeat;animation:city-sway 18s ease-in-out infinite alternate}
+@keyframes city-sway{from{transform:translate(-.26%,.14%)}to{transform:translate(.26%,-.14%)}}
+.tower-beacon,.beacon-glint{animation:beacon 3.8s ease-in-out infinite}
+@keyframes beacon{0%,41%,100%{opacity:.05}11%,16%{opacity:.98}23%{opacity:.37}}
+.flats{animation:windows 22s linear infinite;opacity:0}
+.flats.west{animation-duration:39s;animation-delay:-17s}
+.flats.late{animation-duration:30s;animation-delay:-25s}
+@keyframes windows{0%,18%,51%,100%{opacity:0}18.6%,50.5%{opacity:.54}}
+.night-flight{animation:night-flight 38s linear -9s infinite}
+@keyframes night-flight{0%{transform:translate(0,0);opacity:0}7%,62%{opacity:.77}72%,100%{transform:translate(566px,-76px);opacity:0}}
+.wing-light{animation:wing-light 1.4s steps(1) infinite}
+@keyframes wing-light{0%,14%{opacity:1}6%,22%{opacity:0}}
+.lamp-breathe{animation:lamplight 6.8s ease-in-out -1s infinite alternate}
+@keyframes lamplight{0%{opacity:.16}36%{opacity:.42}59%{opacity:.31}100%{opacity:.74}}
+.dust{fill:#ffe8b7;animation:dust-rise 9s ease-in-out infinite}
+@keyframes dust-rise{0%{opacity:0}28%{opacity:.63;transform:translate(11px,-18px)}69%{opacity:.47;transform:translate(5px,-44px)}100%{opacity:0;transform:translate(20px,-72px)}}
+.platter{transform-box:fill-box;transform-origin:center;animation:vinyl-spin 1.8s linear infinite paused}
+.spinning .platter{animation-play-state:running}
+@keyframes vinyl-spin{to{transform:rotate(360deg)}}
+.vu-hand{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(var(--swing,-38deg));transition:transform var(--lag) ease-out}
+.reduce :is(.studio-camera,.memories){transform:none!important;transition:none!important}
+.reduce .studio-plane{display:none}
+@media(prefers-reduced-motion:reduce){
+ .studio-camera,body[data-page=home] .memories{transform:none!important;transition:none!important}
+ .studio-plane{display:none}
+}

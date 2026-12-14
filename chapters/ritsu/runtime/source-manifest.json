@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-11",
+  "base": "DEAD_AIR_CHAPTER_01 2.1.1",
+  "components": {
+    "workbench": [
+      "objectArt",
+      "render",
+      "collect",
+      "documentVisual",
+      "openViewer",
+      "renderBuilder",
+      "selectMaterial",
+      "renderConversation",
+      "openNotebook"
+    ],
+    "radio": [
+      "cutPicker",
+      "renderRundown",
+      "renderPortraitReading"
+    ],
+    "portrait": "life.js + portrait-engine.js + life-engine.js",
+    "inquiry": "inquiry.js",
+    "programme": "programme-engine.js"
+  },
+  "css": [
+    {
+      "file": "chapter.css",
+      "sha256": "0da1e6ec7c9c48d0ff122bac13a2c43186510c042fd3ee760cb55746a9260aa6"
+    },
+    {
+      "file": "edition.css",
+      "sha256": "bd1a7a96bf598b8905876ecbaea942a126a3a9f46099ade79f42ed2d49464f64"
+    },
+    {
+      "file": "guide.css",
+      "sha256": "c304bc92ab5db19f8273db45574c087041636728a931e55dcb67831f5b3acedb"
+    },
+    {
+      "file": "inquiry.css",
+      "sha256": "4f378dc0c13d32314840596868719372b8b1853d3481da32a3c0591ef23ec371"
+    },
+    {
+      "file": "journey.css",
+      "sha256": "b437ed2492d99f104b6bf8485cab93753a7788b3fb8e6e73b648926fefc5a098"
+    },
+    {
+      "file": "life.css",
+      "sha256": "6461c66dd1aa872b6d8da262afbceccdeef21b06341992d4fc008ddf12f75234"
+    },
+    {
+      "file": "onboarding.css",
+      "sha256": "6979162d3244202480746acd232ffd6a1ec83c7a06d9feb814471cf171047683"
+    },
+    {
+      "file": "portrait.css",
+      "sha256": "e685da67427c94a54c288032c4c7fb94bd3716ec7de2078a8e9206a90b8aa5cb"
+    },
+    {
+      "file": "programme.css",
+      "sha256": "7d3082a1151843fdc0300b46713ef8219b4133647ba4c970c4ddd6edb7fde2f0"
+    },
+    {
+      "file": "radio.css",
+      "sha256": "5102d2bfeb75d58d10bbf0db5a1ac4db7152264e4f26745acf27b3117eff691f"
+    },
+    {
+      "file": "release-v200.css",
+      "sha256": "59fae2dae2c682e33a3af7bf5792c3379d8b56d3cd06f4179dde357d19e6f33a"
+    },
+    {
+      "file": "revision-v0110.css",
+      "sha256": "82fec882004a4115d84aa86c4adaf609c6b67e37a5cbbf36e310111945e61769"
+    },
+    {
+      "file": "revision-v0120.css",
+      "sha256": "845648c29a40f41a69d7628e4eb0b3898464333191ff1f2c0038b517cda30f7c"
+    },
+    {
+      "file": "revision-v201.css",
+      "sha256": "b7c73dbc79e4a7c9282bc8e392e4c696a2273418cf28b46a3a7afda074262ead"
+    },
+    {
+      "file": "revision-v202.css",
+      "sha256": "38ecb894ae4c997d03c8e382a9211e4b7c6cab02c0b6e44aa653d9130de3e3d0"
+    },
+    {
+      "file": "revision-v203.css",
+      "sha256": "0b0d053cb2882b32a11724f26dfac1a9c7e916861973a135fa92a32ec1478334"
+    },
+    {
+      "file": "revision-v204.css",
+      "sha256": "28baa8bdbefb153fba3dfc61f841acb8e6a32fdca937b47d562e220a55b87666"
+    },
+    {
+      "file": "revision.css",
+      "sha256": "f9e8bb940f62c9b3097b579c6b63d745ba1c8de93f1410415c62ca0277bc441c"
+    },
+    {
+      "file": "style.css",
+      "sha256": "15e08e30c7d25d0771815343cc1068b9c5be397adbab655798fa8c8cc8bef222"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-12",
+  "slowFlashTimes": [
+    125,
+    127.5,
+    129,
+    132,
+    132.5,
+    133.5,
+    134.5,
+    139
+  ],
+  "sixBeat": {
+    "start": 156,
+    "end": 157,
+    "count": 6
+  },
+  "twelveBeat": {
+    "start": 164,
+    "end": 168,
+    "count": 12
+  },
+  "phraseEnds": [
+    {
+      "start": 43.5,
+      "end": 45
+    },
+    {
+      "start": 92,
+      "end": 93
+    },
+    {
+      "start": 155,
+      "end": 156
+    }
+  ],
+  "visibleShots": 102,
+  "automaticOnsetSnapping": false
+}

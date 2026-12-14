@@ -1,0 +1,30 @@
+{
+  "source": "execution/sources/glass-in-my-teeth-user-timing.txt",
+  "sourceSHA256": "06d73864e3e7888fdab840912723d7644b174bb276e6c20ecd678f5073b87d95",
+  "corrections": [
+    {
+      "source": "05.5",
+      "resolved": 65.5,
+      "reason": "Same minute as the preceding 1:05 cue."
+    },
+    {
+      "source": "2:35-2:49 solo",
+      "resolvedStart": 157,
+      "reason": "User clarified: solo begins at 2:37."
+    }
+  ],
+  "inferredEnds": {
+    "chorus1": 46.5,
+    "chorus2": 95,
+    "reason": "The source gives lyric starts and un-timed solo headings; final lyric capped at three seconds instead of extending through the instrumental."
+  },
+  "duration": 169.919979,
+  "lyricCount": 60,
+  "openingClearAt": 1.5,
+  "outroTransition": [
+    168.919979,
+    169.919979
+  ],
+  "postSongSnowSeconds": 1,
+  "crtCollapseSeconds": 0.52
+}

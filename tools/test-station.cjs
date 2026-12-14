@@ -1,0 +1,85 @@
+const path=require('node:path'),assert=require('node:assert/strict'),fs=require('node:fs'),{pathToFileURL}=require('node:url');
+const {chromium}=require(process.env.PW_PATH||path.resolve(__dirname,'../../assets_all/workspace_history/work/v14-node/node_modules/playwright'));
+process.chdir(path.resolve(__dirname,'..'));
+const root=path.resolve(process.argv[2]||'.');
+const load=f=>JSON.parse(fs.readFileSync('validation/'+f+'.json','utf8'));
+const errors=[],checks=[],write=(f,s)=>fs.writeFileSync('validation/'+f+'.json',JSON.stringify(s,null,2));
+(async()=>{
+ const b=await chromium.launch({downloadsPath:path.resolve('validation/downloads'),channel:'chrome',headless:true}),p=await b.newPage({acceptDownloads:true,viewport:{width:1440,height:900}});
+ const ok=(v,name)=>{assert(v,name);checks.push(name);console.log(name)};
+ const action=a=>p.locator('[data-action="'+a+'"]').last().click();
+ const current=()=>p.evaluate(()=>Vault.current());
+ const frame=async id=>{await p.locator('#loading[hidden]').waitFor({state:'attached'});return p.frames().find(f=>f.url().includes('/'+id+'/index.html'))};
+ const snap=async name=>{await p.waitForTimeout(440);await p.screenshot({path:'validation/'+name+'.jpg',quality:83})};
+ const ready=()=>p.waitForSelector('#sync:has-text("已保存")');
+ const importSave=async data=>{await action('slots');await p.locator('#import').setInputFiles({name:'air.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});await action('confirm')};
+ p.setDefaultTimeout(7500);
+ p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
+ p.on('requestfailed',r=>{if(!r.failure()?.errorText.includes('ABORTED'))errors.push(r.url()+' '+r.failure()?.errorText)});
+ try{
+   await p.goto(pathToFileURL(path.join(root,'index.html')).href);
+   await action('new');await action('advance');await p.locator('#dial').press('Home');for(let i=0;i<39;i++)await p.locator('#dial').press('ArrowRight');
+   ok(await p.locator('#mhz').innerText()==='107.9','调频键盘锁定');
+   for(let i=0;i<2;i++)await action('advance');await action('sign:read');await action('advance');await action('home');await action('board');
+   ok(await p.locator('.guest-list button:disabled').count()===5,'只有第一封信，其他章节锁定');
+   await action('openLetter');await action('accept');let f=await frame('koharu');await ready();
+   await f.locator('#radioSceneSkip').click();await f.locator('#conversationNext').click();
+   const line=await f.locator('#conversationText').textContent();await ready();
+   await action('leave');
+   await action('select:koharu');await action('play');f=await frame('koharu');
+   ok((await f.locator('#conversationText').textContent())===line&&await f.locator('#conversation').isVisible(),'第一章来访对话按页恢复');
+   for(let i=0;i<25&&await f.locator('#conversation').isVisible();i++)await f.locator('#conversationNext').click();
+   ok(await f.locator('#viewer').isVisible(),'恢复后原件按剧情交付');
+   await f.locator('#viewer [data-close="viewer"]').first().click();await snap('desk1');
+   await f.locator('#brandHome').click();ok(await p.locator('[data-action="select:ritsu"]').isDisabled(),'未播出不能接听第二位来信');
+   await p.evaluate(k=>{const s=Vault.current();Ledger.accept(s,'koharu',k,AirConfig.legacyTitles.koharu);Route.finish(s,Ledger.latest(s,'koharu'));return Vault.store()},load('koharu/objective'));await action('home');await action('new');await action('unfold');await action('accept');let r=await frame('ritsu');await ready();
+   ok(await r.evaluate(()=>Chapter02Game.getState().guide.home),'跨章共用教学标记');
+   await r.locator('#radioStoryNext').click();await ready();await action('leave');await action('play');r=await frame('ritsu');
+   ok(await r.evaluate(()=>Chapter02Game.getState().intro===1),'切回第二章仍在原页');
+   await action('leave');await action('home');await action('slots');await action('slot:1');
+   ok(!await p.locator('[data-action="continue"]').count(),'第二个存档与第一个隔离');
+   await importSave(load('koharu/objective'));await action('board');await action('select:koharu');await action('play');f=await frame('koharu');await ready();
+   ok(await f.locator('#endingPlay').isVisible(),'独立章节完整存档可恢复结尾');
+   await action('leave');await action('home');
+   const s=await current(),second=load('ritsu/objective').slot;
+   s.states.ritsu=second.states.ritsu;s.titles.ritsu=second.titles.ritsu;s.logs.push(...second.logs);s.last='ritsu';
+   write('names',s.titles);await importSave({format:'dead-air-station',slot:s});
+   ok(await p.locator('.tape-progress .character-tape').count()===2,'菜单出现两盘磁带');
+   await snap('collection-home');await action('archive');await snap('records');
+   await p.locator('.transcript details').nth(2).locator('summary').click();
+   ok(await p.locator('.transcript details').nth(2).locator('li').count()===21,'第二章档案包含全部21项采用内容');
+   await p.locator('.record:has-text("积隅")').first().click();await snap('records-k');
+   await action('home');await action('continue');r=await frame('ritsu');await ready();
+   ok(await r.locator('#endingPlay').isVisible(),'第二章结尾可继续');
+   await action('leave');await snap('mail');
+   ok(await p.locator('#modal .post').isVisible(),'听众来信在离开访谈后送达');await action('dismiss');
+   await action('restart');await action('confirm');r=await frame('ritsu');await ready();
+   const restarted=await current();
+   ok(restarted.states.ritsu.facts.length===0&&restarted.states.koharu.facts.length>0&&restarted.logs.length===s.logs.length,'单期重录只清调查，保留历史及另一章');
+   await action('leave');await action('home');await action('tapes');await snap('library');
+   for(const id of ['koharu','ritsu']){
+     await action('listen:'+id);
+     const cg=p.frameLocator('#player iframe');
+     await cg.locator('#enter').waitFor();
+     ok(await cg.locator('#audio').evaluate(a=>a.paused),id+' 磁带等待手动播放');
+     await cg.locator('#enter').click();await cg.locator('#opening').waitFor({state:'hidden',timeout:22000});
+     const d=await cg.locator('#audio').evaluate(a=>a.duration);
+     ok(id==='koharu'?d>213&&d<215:d>169&&d<171,id+' 音源和时长正确');
+     await snap('music-'+id);
+     await cg.locator('#seek').evaluate((e,end)=>{e.value=String(end-.6);e.dispatchEvent(new Event('input',{bubbles:true}))},d);
+     await p.waitForFunction(c=>Vault.current().watched.includes(c),id,{timeout:15500});
+     await p.locator('#returnToLibrary').waitFor();ok(await p.locator('#returnToLibrary').evaluate(el=>{const b=el.getBoundingClientRect();return Math.abs(b.top+b.height/2-innerHeight/2)<2&&Math.abs(b.left+b.width/2-innerWidth/2)<2}),id+' 收藏播放结束在正中');await p.locator('#returnToLibrary [data-action="leave"]').click();ok(p.frames().length===1,id+' 播完回写并卸载播放器');
+   }
+   await action('home');await action('slots');await action('export');const saved=JSON.parse(await p.locator('#transfer').inputValue());await action('slots');
+   await action('erase');await action('dismiss');ok((await current()).logs.length===s.logs.length,'清空确认可取消');
+   await action('slots');await action('erase');await action('confirm');ok((await current()).logs.length===0,'仅清空当前存档');
+   await action('slots');await action('import');await p.locator('#transfer').fill(JSON.stringify(saved));await action('paste');await action('confirm');await p.reload();await p.locator('[data-action="continue"]').waitFor();
+   ok((await current()).watched.length===2,'导出、导入、刷新均保留观看记录');
+   await action('slots');await action('slot:0');
+   ok((await current()).states.ritsu.intro===1,'切换存档后原档可用');
+   ok(errors.length===0,'没有脚本或资源错误');
+   write('integration',{pass:true,checks,errors});
+ }catch(e){console.log(e.stack);await snap('issue');write('integration',{pass:false,checks,errors,exception:String(e)});process.exitCode=1}
+ finally{await b.close()}
+})();
+

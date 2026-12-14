@@ -1,0 +1,16 @@
+/* Chapter02 background photography and blue wash. The common UI palette is inherited unchanged. */
+.app[data-scene=studio] .stage-backdrop{filter:saturate(.68) hue-rotate(315deg) brightness(.55)}
+.app[data-scene=lobby] .stage-backdrop{background-image:url('assets/backgrounds/v111/line-desk.png');filter:saturate(.72) brightness(.62)}
+.app[data-scene=archive] .stage-backdrop{background-image:url('assets/backgrounds/v111/records-desk.png');filter:saturate(.68) brightness(.56)}
+.stage-shade{background:linear-gradient(90deg,#101728ed 0%,#12233d8c 40%,#19395d20 75%),linear-gradient(0deg,#101624e6,transparent 38%,#1833534d)}
+.app:not([data-scene=studio]) .stage-shade{background:linear-gradient(0deg,#101827e8,transparent 40%),linear-gradient(90deg,#17335985,#19385d30)}
+.portrait-halo{background:radial-gradient(ellipse,#4d8dce40 0%,transparent 65%)}
+.title-backdrop{background-image:linear-gradient(90deg,#101725f5,#162744bb 58%,#173153a6),url('assets/backgrounds/v111/ritsu-workshop.png')}
+/* The shared name tag is filled. Keep the speaker legible on both the plum and the verified lime tag. */
+.conversation-dialog .speaker-tag{color:var(--ink)}
+.conversation-art,.ending-art{background:linear-gradient(155deg,#243b5b,#141f32)}
+.ending-art:before{background-image:url('assets/backgrounds/v111/ritsu-workshop.png')}
+.radio-scene-backdrop{filter:saturate(.65) hue-rotate(315deg) brightness(.52)}
+#guideDialog h2,#guideDialog #guideBody,#guideDialog #guideNext{margin:24px 30px}#guideBody p{font-size:15px;line-height:1.9}
+
+:root{--air-exterior:url('../../chapters/ritsu/assets/backgrounds/v111/ritsu-workshop.png');--air-residence:url('../../chapters/ritsu/assets/backgrounds/v111/line-desk.png');--air-shelf:url('../../chapters/ritsu/assets/backgrounds/v111/records-desk.png')}

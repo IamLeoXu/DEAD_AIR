@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-12",
+  "cadenza": 125,
+  "cadenzaCuts": [
+    {
+      "t": 125,
+      "end": 127.5,
+      "variant": "cage"
+    },
+    {
+      "t": 127.5,
+      "end": 129,
+      "variant": "tension"
+    },
+    {
+      "t": 129,
+      "end": 132,
+      "variant": "fracture"
+    },
+    {
+      "t": 132,
+      "end": 132.5,
+      "variant": "impact"
+    },
+    {
+      "t": 132.5,
+      "end": 133.5,
+      "variant": "split"
+    },
+    {
+      "t": 133.5,
+      "end": 134.5,
+      "variant": "cage"
+    },
+    {
+      "t": 134.5,
+      "end": 139,
+      "variant": "flare"
+    },
+    {
+      "t": 139,
+      "end": 143,
+      "variant": "release"
+    }
+  ],
+  "cage": [
+    35,
+    83,
+    145.5
+  ],
+  "tracking": 0.75,
+  "pullback": {
+    "start": 157,
+    "end": 169.919979,
+    "from": 1.075,
+    "to": 1.015
+  },
+  "visibleShots": 105
+}
