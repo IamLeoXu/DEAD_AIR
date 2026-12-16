@@ -5,7 +5,7 @@
    {dial:1048,name:'沿江路况',file:1},{dial:1064,name:'夜航音乐',file:2},
    {dial:1079,name:'AFTER HOURS',file:0},{dial:1092,name:'午夜剧场',file:3}
  ];
- const level=()=>Math.max(0,Math.min(1,Number(Vault.pref.volume??42)/100));
+ const level=()=>Vault.pref.muted?0:Math.max(0,Math.min(1,Number(Vault.pref.volume??42)/100));
  const music=[0,.62,.42,.45,.34,.56],banks=new Map();
  const age=()=>performance.now()/1000;
  const offsets=channels.map(()=>.17+Math.random()*.62),origin=age();
@@ -40,7 +40,7 @@
    source.connect(analyser);
  }
  function localRMS(a){
-   const key=(a.currentSrc||a.src).split('/').slice(-3).join('/');
+   const key=a.dataset.score||(a.currentSrc||a.src).split('/').slice(-3).join('/');
    const table=window.StationLevels,row=mapFor(a,key);
    if(!row)return 0;
    if(!curves.has(key))curves.set(key,atob(row.values));
@@ -74,7 +74,7 @@
    if(changed)strip.dataset.level=String(n);
    if(listener){
      const a=banks.get(target)?.audio;
-     const playing=!!(a&&!a.paused&&a.volume>0&&!a.ended&&a.readyState>=2);
+     const playing=!!(a&&!a.paused&&!a.muted&&a.volume>0&&!a.ended&&a.readyState>=2);
      if(changed||rolling!==playing){rolling=playing;listener(n,playing)}
    }
  }
@@ -119,28 +119,78 @@
  }
  // One monotonic clock, with bar one anchored on the first playback of each BGM.
  // Off-screen tracks are paused. No background decoders or timeupdate polling.
- function align(row){
+ function align(row,margin=.055){
    const a=row.audio,d=a.duration;
    if(!Number.isFinite(d)||!d||(!row.live&&row.epoch===null))return;
    const elapsed=row.live?offsets[row.id]*d+age()-origin:age()-row.epoch;
    const at=((elapsed%d)+d)%d;
    // Avoid clicks from unnecessary seeks when changing pages within one cue.
-   if(Math.abs(at-a.currentTime)>.055)a.currentTime=at;
+   const distance=Math.abs(at-a.currentTime);
+   if(Math.min(distance,d-distance)>margin){a.currentTime=at;return true}
+   return false;
  }
  function play(row){
    const a=row.audio;
    if(row!==banks.get(target)||row.wait||row.failed||!a.paused)return;
    row.sync=a.readyState<1;
+   row.catching=true;row.correcting=false;a.muted=true;
    if(!row.sync)align(row);
    a.play().catch(()=>{});
+ }
+ // Keep each required HTTP score in the station document, never in the CG transport.
+ // The three optional FM programmes still stream on demand.
+ const prepared=new Map(),pending=new Map();
+ async function prepare(n){
+   if(location.protocol==='file:')return;
+   const key='bgm/'+n,src='audio/'+key+'.mp3';
+   if(prepared.has(key)||banks.has(key))return;
+   if(pending.has(key))return pending.get(key);
+   const task=(async()=>{
+     let blobUrl;
+     try{
+       const response=await fetch(src);
+       if(!response.ok||response.status===206)throw Error();
+       const data=await response.blob();
+       blobUrl=URL.createObjectURL(data);
+       const a=new Audio();
+       a.dataset.score=src;a.preload='auto';
+       await new Promise((ok,no)=>{
+         a.addEventListener('canplay',ok,{once:true});a.addEventListener('error',no,{once:true});
+         a.src=blobUrl;
+       });
+       if(!Number.isFinite(a.duration)||a.duration<=0)throw Error();
+       prepared.set(key,a);
+     }catch{
+       if(blobUrl)URL.revokeObjectURL(blobUrl);
+       throw Error(src);
+     }finally{pending.delete(key)}
+   })();
+   pending.set(key,task);return task;
  }
  function media(key){
    if(banks.has(key))return banks.get(key);
    const id=key.startsWith('radio/')?Number(key.slice(6)):0,src='audio/'+key+'.mp3';
-   const a=new Audio(),row={id,audio:a,live:!!id,wait:false,failed:false,sync:false,epoch:null};
+   const a=prepared.get(key)||new Audio(),row={id,audio:a,live:!!id,wait:false,failed:false,sync:false,epoch:null};
    banks.set(key,row);
+   // A range request on Pages can take seconds between metadata and the first
+   // audible sample. Only the selected station track may synchronise, never a tape.
+   a.addEventListener('waiting',()=>{
+     if(row!==banks.get(target)||a.paused||row.correcting||a.seeking||a.playbackRate!==1)return;
+     row.catching=true;a.muted=true;
+   });
    a.addEventListener('playing',()=>{
+     if(row!==banks.get(target)||a.paused)return;
      if(!row.live&&row.epoch===null)row.epoch=age()-a.currentTime;
+     if(row.catching&&!row.correcting){
+       row.catching=false;
+       if(align(row,.13)){row.correcting=true;return}
+     }
+     row.correcting=false;a.muted=false;
+   });
+   a.addEventListener('seeked',()=>{
+     if(row===banks.get(target)&&row.correcting&&!a.paused&&a.readyState>=3){
+       row.correcting=false;a.muted=false;
+     }
    });
    a.preload='none';a.loop=true;a.volume=0;
    a.onerror=()=>{
@@ -156,7 +206,7 @@
          row.rendered=true;a.src='shared/receiver/'+id+'.ogg';
        }
        play(row);
-     }else if(row.sync){align(row);row.sync=false}
+      }else if(row.sync&&row===banks.get(target)){align(row);row.sync=false}
    });
    if(id&&location.protocol==='file:'&&window.ReceiverMixes?.[id]&&a.canPlayType('audio/ogg; codecs=opus')){
      row.wait=true;a.preload='metadata';
@@ -169,7 +219,7 @@
        }
      }catch{ /* Keep native playback available when Web Audio is unavailable. */ }
    }
-   a.src=src;
+   if(!a.src)a.src=src;
    return row;
  }
  // Crossfade scores. The monitor dips more quickly, before the radio takes over.
@@ -190,7 +240,11 @@
  }
  function mix(hard=false,ms=420){
    target=!awake||!level()?'':air?(air.file?'radio/'+air.file:'bgm/5'):mode?'bgm/'+mode:'';
-   if(target)play(media(target));
+   if(target){
+     const active=media(target);
+     if(active.audio.paused)play(active);
+     else if(active.audio.readyState>=3&&!active.audio.seeking)active.audio.muted=false;
+   }
    for(const [key,row] of banks){
      const a=row.audio,active=key===target;
      const goal=active?level()*(air?.file ? .82 : music[air?5:mode]||0):0;
@@ -250,5 +304,5 @@
    if(ctx?.state==='suspended')ctx.resume().catch(()=>{});
  }
  addEventListener('pointerdown',wake,true);addEventListener('keydown',wake,true);
- window.Mixer={channels,bgm,dip,band,meter,refresh(){mix(!level(),105);hiss(noiseAmount)},silence(){bgm(0)}};
+ window.Mixer={channels,prepare,bgm,dip,band,meter,refresh(){mix(!level(),105);hiss(noiseAmount)},silence(){bgm(0)}};
 })();

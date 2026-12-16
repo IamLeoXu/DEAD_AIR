@@ -118,5 +118,19 @@
     if(!Object.keys(r.cuts||{}).length&&previous)r.cuts=allCuts(previous);
     s.ending=null;s.emotion='thoughtful';r.phase='off-air';r.airedEnding=null;r.editorialSnapshot=null;r.airScript=null;r.transmitIndex=0;r.previewed='';return true;
   }
-  window.Programme={tracks,sets,title,proof,adopted,library,choices,keys,selected,setKeys,toggle,connect,useRelation,allCuts,active,usedFacts,usedEvents,usedLinks,fullPortraitReady,allAdopted,portraitSide,setPortraitSide,reading,allReadings,setReading,adoptComplete,body,bodyBoth,acceptPortrait,freeze,archive,newDraft};
+  // Use only the facts in this broadcast. Once on air, the pages live in the saved script.
+  function editorialPages(s,choice){
+    const p=D.broadcastPresentation||{},review=p.reviews?.[choice],pages=[];
+    if(review){
+      const facts=new Set(usedFacts(s));
+      const [,comment]=review.leads.find(([id])=>!id||facts.has(id));
+      pages.push({id:'editorial',title:'',body:[p.closing,comment].filter(Boolean).join('\n\n')},
+        {id:'editorial',title:'',body:review.next});
+    }
+    const title=review?'':choice==='zero'?'材料不足 / 本期摘要':choice==='objective'?'完整客观播报 / 两面都保留':'本期结论 / 由你署名';
+    const body=[!review&&p.closing,p.editorial?.[choice]||D.judgmentEditorial[choice],p.outro?.[choice]].filter(Boolean).join('\n\n');
+    pages.push({id:'editorial',title,body});
+    return pages;
+  }
+  window.Programme={editorialPages,tracks,sets,title,proof,adopted,library,choices,keys,selected,setKeys,toggle,connect,useRelation,allCuts,active,usedFacts,usedEvents,usedLinks,fullPortraitReady,allAdopted,portraitSide,setPortraitSide,reading,allReadings,setReading,adoptComplete,body,bodyBoth,acceptPortrait,freeze,archive,newDraft};
 })();

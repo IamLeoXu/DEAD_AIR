@@ -8,7 +8,7 @@
   const busy=()=>!$('radioScene').hidden;
   const firstFacts=()=>['afterCall','oldKeys','freeExit'].filter(id=>state().facts.includes(id));
   function sound(kind){
-    if(!state().audio)return;
+    if(window.Station?.muted||!state().audio)return;
     try{
       if(!audioContext)audioContext=new (window.AudioContext||window.webkitAudioContext)();audioContext.resume().catch(()=>{});
       const t=audioContext.currentTime,notes=kind==='ring'?[659.25,880,659.25]:kind==='air'?[392,523.25,784]:[174.61,261.63,349.23];
@@ -57,7 +57,7 @@
     const [task,note,cue]=goal();$('broadcastTask').textContent=task;$('broadcastNote').textContent=note;
     const entryReady=canOpenRundown();$('rundownButton').disabled=!entryReady;$('rundownButton').setAttribute('aria-disabled',String(!entryReady));$('rundownEntryHint').textContent=rs().phase==='archived'?'查看本期记录 / 重新编排':entryReady?'整理本期素材 · 准备播出':'先核实一项最初指控';$('rundownButton').title=$('rundownEntryHint').textContent;
     $('rundownCount').textContent=segments().length+' TRACKS';$('radioCueAction').hidden=!cue||cue==='rundown';
-    $('radioCueAction').textContent={log:'调取报警记录 →',argument:'打开编辑台 →',inquiry:'接着问 →',life:'人物侧写 →',rundown:'打开播出单 / R →'}[cue]||'';
+    $('radioCueAction').textContent={log:'调取报警记录 →',argument:'打开编辑台 →',inquiry:'看看提示 →',life:'人物侧写 →',rundown:'打开播出单 / R →'}[cue]||'';
     $('radioCueAction').onclick=()=>{if(cue==='log'){window.ChapterExtension.setLayer('keys');document.querySelector('[data-location="archive"]').click();}if(cue==='argument')G.openBuilder();if(cue==='inquiry')window.InquiryUI.open();if(cue==='life')window.LifeUI.open();if(cue==='rundown')openRundown();};
     const lamp=document.querySelector('.header-actions .off-air');lamp.innerHTML='<i></i>'+label;
     document.querySelectorAll('[data-radio-guide]').forEach(node=>node.removeAttribute('data-radio-guide'));
@@ -97,7 +97,7 @@
     arrival();
   }
   function arrival(){
-    G.playConversation(D.intro,{resumeKey:'arrival',label:'STUDIO A / 来访',portrait:'keys',endText:'看看她带来的通话 →',after:()=>{if(!state().collected.includes('call'))G.openViewer('call');}});
+    G.playConversation(D.intro,{resumeKey:'arrival',label:'STUDIO A / 来访',portrait:'keys',endText:'回到录音室 →',after:()=>G.render()});
   }
   function start(){
     if(rs().phase==='on-air'&&state().ending){transmit(state().ending,true);return true;}
@@ -184,19 +184,70 @@
   }
   function openScript(){
     previewMode='rundown';previewStamp=fingerprint();const locked=archived(),items=locked&&rs().airScript?.length?rs().airScript:[makeIdent(),...segments()],presentation=D.broadcastPresentation||{};
-    $('radioScriptBody').innerHTML=items.map((item,i)=>'<article><span>'+String(i+1).padStart(2,'0')+' / '+esc(item.title)+'</span><p>'+esc(item.body)+'</p></article>').join('')+(!locked?'<article><span>节目收束</span><p>'+esc(presentation.closing||'')+'</p></article><p class="radio-script-last">最后一句尚未选择。检查页可以返回继续核实，也可选择定性或完整客观播报。</p>':'')+(!locked&&window.InquiryEngine.verdictStatus(state()).objective.ready?'<article class="objective-preview"><h3>完整客观播报预览 / 自动保留人物两面</h3><p>'+esc(P.bodyBoth(state()))+'</p><p>'+esc(presentation.editorial?.objective||D.judgmentEditorial.objective)+'</p><p>'+esc(presentation.outro?.objective||'')+'</p></article>':'');
+    $('radioScriptBody').innerHTML=items.map((item,i)=>'<article>'+(item.title?'<span>'+String(i+1).padStart(2,'0')+' / '+esc(item.title)+'</span>':'')+'<p>'+esc(item.body)+'</p></article>').join('')+(!locked?'<article><span>节目收束</span><p>'+esc(presentation.closing||'')+'</p></article><p class="radio-script-last">最后一句尚未选择。检查页可以返回继续核实，也可选择定性或完整客观播报。</p>':'')+(!locked&&window.InquiryEngine.verdictStatus(state()).objective.ready?'<article class="objective-preview"><h3>完整客观播报预览 / 自动保留人物两面</h3><p>'+esc(P.bodyBoth(state()))+'</p><p>'+esc(presentation.editorial?.objective||D.judgmentEditorial.objective)+'</p><p>'+esc(presentation.outro?.objective||'')+'</p></article>':'');
     $('radioScriptConfirm').textContent=locked?'返回本期记录 →':'确认这份编排 / 返回播出单 →';G.openDialog('radioScript');sound('cue');
   }
   function confirmScript(){if(previewMode==='edit'){if(previewStamp===editFingerprint())editPreview=previewStamp;G.closeDialog('radioScript');G.renderBuilder();return;}if(hasSelected()&&!archived()&&previewStamp===fingerprint())rs().previewed=previewStamp;G.save();G.closeDialog('radioScript');renderRundown();}
   function guardEnding(){if(ready())return true;openRundown();return false;}
+  D.broadcastPresentation.reviews={
+  "good": {
+    "leads": [
+      [
+        "rescueAct",
+        "小春进楼到抱出澪，用了两分二十三秒。她进去之前，楼上又响了一声，门口已经开始往下掉灰。她很清楚再进去有多危险。"
+      ],
+      [
+        "afterCall",
+        "安置站接起电话时，离报警已经过去了六分钟。一人送医，三人无处过夜。小春在电话里反复跟值班员核对的，正是这三个人的去处。"
+      ],
+      [
+        "oldKeys",
+        "退住簿上有四个签名。钥匙交回来的时候，那四个人已经各自找到了去处。小春把她们的名字和离开的日期都留着。"
+      ],
+      [
+        "freeExit",
+        "十点零七分，奈央用自己的钥匙开门出去了。她没有找小春，也没等谁来开门。住在那栋楼里，她一直有这份自由。"
+      ],
+      [
+        "rescueContext",
+        "接线员叫她在外面等。小春答应了。楼上又传来一声响，她就进去了。留在门外，她原本一句话也不必向人解释。"
+      ],
+      [
+        "",
+        "小春来的时候带了几颗糖。她把两颗完整的推给我，碎的那颗一直攥在自己手里。她没有留意我在看。"
+      ]
+    ],
+    "next": "我看一个人，往往只看她在没人要求她做什么的时候，先想到了谁。小春在这件事上，倒很少需要考虑。"
+  },
+  "bad": {
+    "leads": [
+      [
+        "misuse",
+        "一万八的安置款，房东拿到一万二，工头拿到四千八。轮到那四个住客，账上还剩一千二。谁的事可以往后放，小春心里有个次序。"
+      ],
+      [
+        "withheld",
+        "小春记得很清楚。那张报告一贴出去，当晚就会有人收拾行李。她知道住客看完会怎么选。报告后来留在了她的文件袋里。"
+      ],
+      [
+        "noticeGap",
+        "报告上要求立即停宿。到了小春写的告示上，搬走的日期往后推了三天。住客连这三天是怎么来的都不知道。"
+      ],
+      [
+        "",
+        "每次问起住客，小春都能很快说出谁缺钱，谁没地方去，谁再等几天就能安顿下来。说到谁想走，她倒要想一会儿。"
+      ]
+    ],
+    "next": "我相信她是舍不得那些人走。只是我听到最后，觉得她更舍不得的，是每天早上一下楼，就有一屋子人等她拿主意。"
+  }
+};
   function airScript(choice){
-    const presentation=D.broadcastPresentation||{},body=[presentation.closing,presentation.editorial?.[choice]||D.judgmentEditorial[choice],presentation.outro?.[choice]].filter(Boolean).join('\n\n');
-    return [makeIdent(),...segments(choice),{id:'editorial',title:choice==='zero'?'材料不足 / 本期摘要':choice==='objective'?'完整客观播报 / 两面都保留':'本期结论 / 由你署名',body}];
+    return [makeIdent(),...segments(choice),...P.editorialPages(state(),choice)];
   }
   function renderTransmission(){
     const r=rs(),script=r.airScript,index=Math.min(r.transmitIndex,script.length-1),item=script[index];$('radioScene').dataset.kind='broadcast';$('radioSceneStatus').textContent='ON AIR / 本期播出转录';$('radioSceneSkip').hidden=true;
-    $('radioStoryTime').textContent='01:00';$('radioStoryTag').textContent=index===script.length-1?'THE LAST SENTENCE / YOUR SIGNATURE':'PROGRAMME / '+(r.order==='life-first'?'先人后事':'先事后人');$('radioStoryTitle').textContent=item.title;$('radioStoryBody').innerHTML='<p class="radio-on-air-copy">'+esc(item.body)+'</p>';$('radioStoryActions').innerHTML='';$('radioStoryFeedback').textContent="导播：红灯已亮。这一版的口播稿与引用原件将同步锁入档案。";$('radioStoryCount').textContent=String(index+1).padStart(2,'0')+' / '+String(script.length).padStart(2,'0');$('radioStoryNext').disabled=false;$('radioStoryNext').textContent=index===script.length-1?'播出结束 / 切回录音室 →':'播出下一段 →';
-    $('radioStoryArt').innerHTML='<div class="radio-air-sign"><i></i><span>ON AIR</span><b>AFTER HOURS</b><small>FM 107.9 / RECORD 001</small></div><div class="radio-air-progress">'+script.map((part,i)=>'<span class="'+(i<=index?'played':'')+'">'+esc(part.id==='life'?'B':part.id==='editorial'?'END':part.id==='ident'?'ID':D.radioSegments.find(segment=>segment.id===part.id).code)+'</span>').join('')+'</div>';
+    $('radioStoryTime').textContent='01:00';$('radioStoryTag').textContent=!item.title?'':index===script.length-1?'THE LAST SENTENCE / YOUR SIGNATURE':'PROGRAMME / '+(r.order==='life-first'?'先人后事':'先事后人');$('radioStoryTitle').textContent=item.title;$('radioStoryBody').innerHTML='<p class="radio-on-air-copy">'+esc(item.body)+'</p>';$('radioStoryActions').innerHTML='';$('radioStoryFeedback').textContent="导播：红灯已亮。这一版的口播稿与引用原件将同步锁入档案。";$('radioStoryCount').textContent=String(index+1).padStart(2,'0')+' / '+String(script.length).padStart(2,'0');$('radioStoryNext').disabled=false;$('radioStoryNext').textContent=index===script.length-1?'播出结束 / 切回录音室 →':'播出下一段 →';
+    $('radioStoryArt').innerHTML='<div class="radio-air-sign"><i></i><span>ON AIR</span><b>AFTER HOURS</b><small>FM 107.9 / RECORD 001</small></div><div class="radio-air-progress">'+script.map((part,i)=>'<span class="'+(i<=index?'played':'')+'">'+esc(part.id==='life'?'B':part.id==='editorial'?(i===script.length-1?'END':'MIC'):part.id==='ident'?'ID':D.radioSegments.find(segment=>segment.id===part.id).code)+'</span>').join('')+'</div>';
     $('radioStoryNext').onclick=()=>{if(r.transmitIndex<script.length-1){r.transmitIndex++;G.save();renderTransmission();}else finishTransmission();};
     $('radioStoryNext').focus({preventScroll:true});window.Onboarding?.refresh();
   }

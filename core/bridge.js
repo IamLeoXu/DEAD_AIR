@@ -39,16 +39,20 @@
     const reel=!$('cgScreen').hidden,radio=!$('radioScene').hidden;
     const up=id=>$(id)?.open;
     const live=!reel&&radio&&$('radioScene').dataset.kind==='broadcast';
-    const n=reel?0:live||up('radioScript')||up('rundownDialog')||up('ending')&&!$('endingOptions').hidden?4:
-      up('ending')||up('conversation')&&$('conversation').dataset.module==='ending'?5:
-      !up('conversation')&&(up('builder')||up('profileDialog'))?3:2;
+    const talking=up('conversation'),scene=talking?$('conversation').dataset.module:'';
+    const review=['viewer','builder','notebook','profileDialog','hintDialog'].some(up);
+    let n=2;
+    if(reel)n=0;
+    else if(live||up('radioScript')||up('rundownDialog')||(up('ending')&&!$('endingOptions').hidden))n=4;
+    else if(up('ending')||up('recordDialog')||scene==='ending')n=5;
+    else if(scene==='portrait'||(!talking&&review))n=3;
     // The monitor muted the rundown. Signal the live transition even when both use track 4.
     const cue=live?'live':n;
     if(beat!==cue){beat=cue;send('music',{n})}
   }
   function connectMixer(){
     const observer=new MutationObserver(music);
-    for(const el of document.querySelectorAll('dialog,#cgScreen,#radioScene'))observer.observe(el,{attributes:true,attributeFilter:['open','hidden','data-kind','data-module']});
+    for(const el of document.querySelectorAll('dialog,#cgScreen,#radioScene,#endingOptions'))observer.observe(el,{attributes:true,attributeFilter:['open','hidden','data-kind','data-module']});
     music();
   }
   function fastForward(){
@@ -85,11 +89,20 @@
     cg.append(panel);
     $('tapeEnd').onclick=leave;
     $('tapeRecord').onclick=()=>{$('exitCG').click();$('stationEnd')?.focus()};
+    const frame=$('cgFrame'),cover=document.createElement('div');
+    cg.append(cover);
+    const gate=ReceiverLoad.panel(cover,'校对磁带与画面',()=>{frame.src=frame.src;gate.show()});
+    gate.hide();
     new MutationObserver(()=>{
+      if(cg.hidden)gate.hide();else{frame.inert=true;gate.show()}
       panel.hidden=true;send('transport',{visible:!cg.hidden});
     }).observe(cg,{attributes:true,attributeFilter:['hidden']});
     addEventListener('message',ev=>{
       if(cg.hidden||ev.source!==$('cgFrame').contentWindow||ev.data?.channel!=='dead-air-chapter')return;
+      if(ev.data.event==='progress')gate.progress(ev.data.n,ev.data.total);
+      if(ev.data.event==='error')gate.fail(ev.data.message);
+      if(ev.data.event==='masterMute'&&typeof ev.data.muted==='boolean')send('masterMute',{muted:ev.data.muted});
+      if(ev.data.event==='ready'){muteTape();gate.hide();frame.inert=false}
       if(['ready','resumed'].includes(ev.data.event))panel.hidden=true;
       if(ev.data.event!=='complete')return;
       const active=game.getState().radio?.phase==='archived';
@@ -116,7 +129,14 @@
     if(!m.go){btn.focus();return}
     committing=true;try{btn.click()}finally{committing=false}
   });
-  window.Station={read:()=>opts.state,save,prepare};
+  function muteTape(){
+    $('cgFrame')?.contentWindow?.postMessage({channel:'dead-air-chapter',action:'mute',muted:!!opts?.muted,mutePromptSeen:!!opts?.mutePromptSeen},'*');
+  }
+  addEventListener('message',e=>{
+    if(!opts||e.source!==parent||e.data?.channel!=='air3'||e.data.token!==token||e.data.event!=='mute')return;
+    opts.muted=!!e.data.muted;opts.mutePromptSeen=!!e.data.mutePromptSeen;muteTape();
+  });
+  window.Station={get muted(){return !!opts?.muted},read:()=>opts.state,save,prepare};
   document.addEventListener('click',e=>{
     const btn=e.target.closest('#brandHome,#confirmRestart');
     if(!btn)return;
@@ -131,10 +151,10 @@
     try{
       const paths=JSON.parse($('chapterScripts').textContent);
       // Defer-like classic scripts, including on file:// where fetch of neighbouring JS is blocked.
-      await Promise.all(paths.map(src=>new Promise((resolve,reject)=>{
+      await Promise.all([ReceiverLoad.studio(opts.id,(n,total)=>send('progress',{n,total})),...paths.map(src=>new Promise((resolve,reject)=>{
         const el=document.createElement('script');el.async=false;el.src=src;
         el.onload=resolve;el.onerror=()=>reject(Error(src));document.head.appendChild(el);
-      })));
+      }))]);
       const game=window.Chapter02Game||window.ChapterGame;
       if(!game||!$('startButton'))throw Error('章节初始化失败');
       if(opts.state?.started&&!game.getState().started)throw Error('原存档无法恢复，已保留原记录');

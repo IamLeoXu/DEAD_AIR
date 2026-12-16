@@ -1,5 +1,33 @@
 # DEAD AIR 项目日志
 
+## 2026-12-16　3.7.2　采访指引与定性播报
+
+* 修改前备份并校验 [3.7.1 的 662 个文件](validation/backup-3.7.1/baseline.json)。仅改整合版。复核三个独立工程的 [4,979 个原文件](validation/integrity.json)，无改动或缺失。
+* 两章共用[场景指引](shared/workbench/case-desk.js)和[提示栏样式](shared/workbench/case-desk.css)。「下一句问什么」和「已收到，尚未阅读」只标出目标。由玩家切卷、切地点，点场景里的话筒、电话或查档物件继续，采访结束后亲手查阅原件。补齐签收附页、感谢词、标注图等入口。小春各卷按核实数量显示进度，解锁与提前播出条件沿用原版。[实机指引](validation/v372/keys.jpg)　[跨卷核对](validation/v372/guide-checks.json)
+* [两章定性播报](../outputs/dead-air-372/两章定性播报_3.7.2.md)各有正反两版。首段按采用的材料选择，主持人从一个细节推到对人的判断。三页正文都去掉小标题。客观、摘要和原有播出记录保持原样。[小春现场](validation/v372/koharu-live.json)　[律的正面播报](validation/ritsu/on-air-good.json)　[律的负面播报](validation/ritsu/on-air-bad.json)
+* 章节重玩入口回到来信簿，节目档案保留旧稿和重温收台。静音确认在相同浏览器和访问地址只出现一次，取消或按 Esc 也记为已提示。节目台、返听、章节和磁带收藏共用设置。[静音和重玩等 21 项](validation/v372/station-result.json)
+* [3.7.2 离线包](release/DEAD_AIR_v3.7.2.zip)内 608 个文件，解压逐一核对。通过[第一章常规流程](validation/v37/ordinary/result.json)、[第二章 116 项](validation/ritsu/browser.json)、存档升级、节目记录、慢加载与资源重试。仅本地打包，未发布至 GitHub。
+
+## 2026-12-16　3.7.1　重录与收尾
+
+* 修改前备份 [3.7.0 的 659 个文件](validation/backup-3.7.0/baseline.json)，另复核 [3.6.2 的 640 个文件](validation/backup-3.6.2/baseline.json)。仅改整合版。三个独立工程的 [4,979 个原文件](validation/integrity.json)未改动。
+* 以 3.6.2 为文案底稿。上版改写的 255 条中，230 条逐字还原，15 条沿用，10 条局部重写。另保留四页新增日常和交班时间，撤下上一版新增的一句连线对白。保留 3.7.0 的加载、配乐、CG 和存档改进。[三版文案对照](../outputs/dead-air-371/DEAD_AIR_3.7.1_三版文案对照.xlsx)共 289 行，含分支备选、开场、教学、一处备用稿和本次新增。相同台词在攻略和速通资料中的重复引用合并计数。[核对结果](validation/v371/audit.json)
+* 小春和律的实际播报使用同一个[收尾方法](shared/workbench/programme-engine.js)。主观定性在现场依次播出材料、评论、结论三页，首段只查本次选入的事实。保留客观和摘要各自的一页。已播出的旧稿不重写。[小春现场](validation/v371/koharu-live.json)　[律的正面播报](validation/ritsu/on-air-good.json)　[律的负面播报](validation/ritsu/on-air-bad.json)
+* 《临界》保留五页来访和录音约定，删除开场排序。两章均在播出单同时入选 A、B 两面后调整次序。律带原录音来替悠澄清，冰水、伤情和纠纷按指定范围调整，去掉按纸情节。[接头人与律的编剧备忘](../outputs/dead-air-371/临界_接头人与律_编剧备忘.md)仅供编剧使用。
+* 顶栏、设置、返听和 CG 播放器可静音。先提示、确认后写入全局设置，一键恢复。主音量和操作音效偏好保留。节目档案可以从所选章节的来访开场重玩，保留历次记录、其他章节、纪念品和磁带。来信簿负责拆信和续录。
+* 现有“下一句问什么”、ABC 和三个工作台的调查逻辑保留。[离线交互试演](../outputs/dead-air-371/积隅_下一句问什么_交互试演.html)与[方案](../outputs/dead-air-371/调查界面_交互提案.md)独立存放，不随游戏发布。
+* [发布包](release/DEAD_AIR_v3.7.1.zip)内 606 个文件，解压后逐一比对。通过[整合流程 101 项](validation/v37/result.json)、[静音和重玩等 18 项](validation/v371/station-result.json)、[第二章 106 项](validation/ritsu/browser.json)、[第一章常规流程](validation/v37/ordinary/result.json)、[节目台与收藏](validation/integration.json)、存档升级、音频时钟和模拟网页慢加载与重试。仅本地交付。
+
+## 2026-12-16　3.7.0　撤下那八秒
+
+* 只改整合工程。改前已备份并复核 [3.6.2 的 640 个文件](validation/backup-3.6.2/baseline.json)。[三个独立工程的 4,979 个文件](validation/integrity.json)均与原校验记录相同。原有存档与已归档播出稿保留。
+* [接收界面](shared/receiver-load.js)按主页、录音室、所选磁带分批加载。主页和章节先接收各自需要的配乐和图片。磁带校验音源、画面、人物和动画帧，完成之前禁止插带和空格播放。缺件时有错误文件名和重试入口。[加载实机截图](validation/v37/loading.jpg)。
+* [节目台混音](core/sound.js)在配乐开始出声及缓冲恢复时检查进度。网页端预收完整配乐，副台按需调入。两章统一原件、笔记、人物侧写、预听、开麦和收台等场景。CG 只使用自身歌曲的播放位置，章节内与收藏回放分别验证。
+* 《积隅》好人和坏人收尾各三页，第一段从播出单选中的事实取材，后两段让主持人替别人原谅或拒绝小春。播后回应接上主持人的话。完整客观和摘要仍然各自收尾。章间补入话筒报修、值夜班分吃鱼丸、授权截取短片以及律和悠试车灯。
+* 《临界》从重播前的撤片请求开场。悠因为片子挨了质问，律带来原录音。冰水、三明治和修话筒留在来访里。接头人两次手术后右手三指仍无法正常活动，双方还在处理纠纷。更新原件、推论、采访、播报、攻略与速通资料。
+* [逐项文案对照](../outputs/dead-air-370/DEAD_AIR_3.7.0_文案对照.xlsx)列出 255 项改写和 18 项新增。核对了原稿、现稿、筛选范围和冻结表头。[人物关系网](../outputs/dead-air-370/DEAD_AIR_3.7.0_两章人物关系网.html)可按章节和人物筛选。A、B、C 与三个工作台的分工写在[调查与引导提案](../outputs/dead-air-370/DEAD_AIR_3.7.0_调查与引导提案.md)，本版保留原教学和操作逻辑。
+* [发布包](release/DEAD_AIR_v3.7.0.zip)共 605 个文件，解压逐个比对一致。离线验证包括[整合流程 101 项](validation/v37/result.json)、[第一章常规流程](validation/v37/ordinary/result.json)、第二章 92 项、[节目台与回放 27 项](validation/integration.json)、存档升级 18 项和跨章条件 12 项。另核验[两章 34 个配乐状态](validation/v37/scene-audio.json)、[配乐时钟](validation/v37/clock.json)和[电平表](validation/v37/meter.json)。网页测试由独立无头 Chrome 拦截请求，模拟静态站子目录、资源延迟、404 和重试。未发布到线上。
+
 ## 2026-12-15　3.6.2　窗下的散光
 
 * [8 秒固定视角实录](release/DEAD_AIR_v3.6.2_home.mp4)中，窗下的光晕约在第 3 秒最亮。移除两点头灯与尾灯，光心始终低于窗台，玻璃上只留一团渐变光晕。去掉逐个物件扫亮的效果，仅保留窗沿和调音台的微弱反光。塔灯的红色反射保持独立。

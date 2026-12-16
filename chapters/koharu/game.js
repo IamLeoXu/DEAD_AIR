@@ -70,7 +70,7 @@
   }
 
   function sound(type='click') {
-    if(!state.audio) return;
+    if(window.Station?.muted||!state.audio) return;
     const now=performance.now(); if(now-lastSound<38 && type==='click') return; lastSound=now;
     try {
       if(!audioContext) audioContext=new (window.AudioContext||window.webkitAudioContext)();
@@ -114,10 +114,8 @@
     $('portrait').src=window.ChapterExtension?.portrait(state)||'execution/assets/character/details/held-letter.png';
     $('portrait').alt='小春的角色剪影';
     const sceneItems=window.ChapterExtension?.sceneItems(state,scene)||scene.items.filter(item=>D.caseLayers.find(layer=>layer.id===state.caseLayer).materials.includes(item.id));
-    $('hotspots').innerHTML=sceneItems.map(item=>'<button class="hotspot '+(known(item.id)?'seen':'')+'" data-evidence="'+item.id+'" style="--x:'+item.x+'%;--y:'+item.y+'%" aria-label="'+esc(item.hint)+'"><span class="hotspot-art '+item.art+'">'+objectArt(item.art,item)+'</span><span class="hotspot-name"><i>'+D.evidence[item.id].code+'</i>'+item.label+'</span><span class="hotspot-hint">'+esc(item.hint)+'</span></button>').join('');
-    $('hotspots').querySelectorAll('[data-evidence]').forEach(button=>button.addEventListener('click',()=>openViewer(button.dataset.evidence)));
+    window.CaseDesk.renderItems(sceneItems,known,objectArt,openViewer);
     document.querySelectorAll('[data-location]').forEach(button=>{const active=button.dataset.location===state.scene;button.classList.toggle('active',active);if(active)button.setAttribute('aria-current','location');else button.removeAttribute('aria-current');});
-    $('sceneCount').textContent='THIS FILE / '+sceneItems.filter(item=>known(item.id)).length+' / '+sceneItems.length;
     $('noteCount').textContent=state.facts.length+' FACT'+(state.facts.length===1?'':'S');
     $('audioToggle').textContent=state.audio?'SOUND ON':'SOUND OFF';$('audioToggle').setAttribute('aria-pressed',String(state.audio));
     $('resumeButton').hidden=!state.started;
@@ -328,7 +326,7 @@
     const lines=['DEAD AIR / 积隅','播出结论：'+(state.ending==='good'?'正面定性':state.ending==='bad'?'负面定性':state.ending==='objective'?'全收集 / 完整客观播报':state.ending==='zero'?'材料不足 / 只有摘要':'尚未选择'),'','当前已知事实（可能含播出后的补查）：'];
     state.facts.forEach(id=>{const attempt=state.attempts.find(a=>a.fact===id&&a.result==='supported');lines.push('· '+D.facts[id].title,D.facts[id].body);if(attempt)lines.push('依据：'+attempt.materials.filter(id=>D.evidence[id]||D.facts[id]).map(materialTitle).join(' ＋ '));lines.push('');});
     lines.push('人物经历：',...D.lifeEpisodes.filter(event=>state.lifeSolved.includes(event.id)).map(event=>'· '+event.age+'岁 / '+event.name+'：'+event.options.find(option=>option[0]===event.answer)[1]),'','人生关系：',...D.lifeConnections.filter(link=>state.lifeLinks.includes(link.id)).map(link=>'· '+link.title+' '+link.note),'');
-    if(state.radio.airScript?.length){lines.push('实际播出记录：','编排：'+(state.radio.order==='life-first'?'先人后事':'先事后人'));state.radio.airScript.forEach(part=>lines.push('· '+part.title,part.body,''));}
+    if(state.radio.airScript?.length){lines.push('实际播出记录：','编排：'+(state.radio.order==='life-first'?'先人后事':'先事后人'));state.radio.airScript.forEach(part=>lines.push(...(part.title?['· '+part.title]:[]),part.body,''));}
     if(state.radio.editorialSnapshot){const snap=state.radio.editorialSnapshot;lines.push('播出时封存的取材范围：',JSON.stringify(snap,null,2),'');}
     lines.push('仍待核查：',...unresolvedQuestions().map(text=>'· '+text),'','提出过的说法：');
     state.attempts.forEach((attempt,index)=>{lines.push(String(index+1)+'. '+allClaims.find(c=>c.id===attempt.claim).text,'依据：'+attempt.materials.filter(id=>D.evidence[id]||D.facts[id]).map(materialTitle).join(' ＋ '),'反馈：'+(attempt.note||''),'');});

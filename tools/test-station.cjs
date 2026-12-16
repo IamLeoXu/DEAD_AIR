@@ -29,7 +29,7 @@ const errors=[],checks=[],write=(f,s)=>fs.writeFileSync('validation/'+f+'.json',
    await action('select:koharu');await action('play');f=await frame('koharu');
    ok((await f.locator('#conversationText').textContent())===line&&await f.locator('#conversation').isVisible(),'第一章来访对话按页恢复');
    for(let i=0;i<25&&await f.locator('#conversation').isVisible();i++)await f.locator('#conversationNext').click();
-   ok(await f.locator('#viewer').isVisible(),'恢复后原件按剧情交付');
+   ok(await f.locator('#viewer').isHidden(),'恢复后原件等待玩家查阅');await f.locator('[data-evidence="call"]').click();
    await f.locator('#viewer [data-close="viewer"]').first().click();await snap('desk1');
    await f.locator('#brandHome').click();ok(await p.locator('[data-action="select:ritsu"]').isDisabled(),'未播出不能接听第二位来信');
    await p.evaluate(k=>{const s=Vault.current();Ledger.accept(s,'koharu',k,AirConfig.legacyTitles.koharu);Route.finish(s,Ledger.latest(s,'koharu'));return Vault.store()},load('koharu/objective'));await action('home');await action('new');await action('unfold');await action('accept');let r=await frame('ritsu');await ready();
@@ -53,7 +53,7 @@ const errors=[],checks=[],write=(f,s)=>fs.writeFileSync('validation/'+f+'.json',
    ok(await r.locator('#endingPlay').isVisible(),'第二章结尾可继续');
    await action('leave');await snap('mail');
    ok(await p.locator('#modal .post').isVisible(),'听众来信在离开访谈后送达');await action('dismiss');
-   await action('restart');await action('confirm');r=await frame('ritsu');await ready();
+   await action('select:ritsu');await action('restart');await action('confirm');r=await frame('ritsu');await ready();
    const restarted=await current();
    ok(restarted.states.ritsu.facts.length===0&&restarted.states.koharu.facts.length>0&&restarted.logs.length===s.logs.length,'单期重录只清调查，保留历史及另一章');
    await action('leave');await action('home');await action('tapes');await snap('library');

@@ -16,10 +16,11 @@
     if(open('viewer')&&viewer==='call'&&!c.alarmClosed)return closeViewer('case-arrival-call','她带来的通话是 22:19。读完返回采访桌，问奈央当时何时报的警。');
     if(open('builder')&&!c.alarmClosed)return step('case-return-interview',footerClose('builder'),'先补上缺的时间来源','先返回采访桌，问奈央并读她发来的受理回执，再来比较。');
     if(!s.collected.includes('call'))return open('viewer')?closeViewer('case-first-call','这是小春带来的完整通话。记下受话人和 22:19，再问奈央事故何时已经发生。'):step('case-open-call','[data-evidence="call"]','先看她拿来的完整通话','先读原话，再找另一份能核对时间的材料。');
-    if(!window.InvestigationEngine.canAccess(s,'rescue'))return step('case-ask-alarm','[data-inquiry-step="alarm"]','问奈央当时几点报的警','电话里只有通话时间。问问在场的人，她会把保存的受理回执发来。');
+    if(!window.InvestigationEngine.canAccess(s,'rescue')&&s.scene!=='lobby')return step('case-go-line','[data-location="lobby"]','去 02 连线台','当晚报过警的是奈央。先去连线台，看看她那边还留着什么。');
+    if(!window.InvestigationEngine.canAccess(s,'rescue'))return step('case-ask-alarm','[data-inquiry-step="alarm"]','问奈央当时几点报的警','点场景里标着「问奈央 · 报警时间」的电话。');
     if(!c.alarmClosed){
       if(open('viewer'))return closeViewer('case-alarm-read','报警记录是 22:13。这给“事故前后”一个外部时间坐标。读完后，点击这里保存并返回。');
-      if(s.scene!=='archive')return step('case-go-archive','[data-location="archive"]','第一步 / 找到时间坐标','原通话在 22:19。先点这里的“台内档案”，调取另一份能独立确认时间的记录。');
+      if(s.scene!=='archive')return step('case-go-archive','[data-location="archive"]','第一步 / 找到时间坐标','奈央发来了受理短信。去 03 核对台，找她刚发来的原件。');
       return step('case-open-alarm','[data-evidence="rescue"]','第二步 / 打开首次报警记录','点击这个档案。接下来不是马上下结论，而是看它记下了什么时刻。');
     }
     if(!open('builder'))return step('case-open-builder','#buildButton','下一步 / 比较原件','线索已保存。现在点击右下方“比较原件”，把两份记录放到同一张编辑台上核对。');
@@ -79,9 +80,9 @@
   function contextual(){
     const s=state(),viewer=G.viewerId(),seen=t().seen;
     if(open('conversation'))return null;
-    if(open('ending')&&!s.ending&&!seen.includes('ending-returned'))return step('ending-first-return','#returnToMaterials','先返回材料，继续核实','这里已经能收尾，但不代表调查完成。现在请点 RETURN TO MATERIALS 回去；等素材整理好、想正式播出时，再回来选择结论。');
+    if(open('ending')&&!s.ending&&!seen.includes('ending-returned'))return step('ending-first-return','#returnToMaterials','先返回材料，继续核实','先点 RETURN TO MATERIALS 回去继续核实。等你整理好素材，准备正式播出时，再回来选结论。');
     if(!document.querySelector('dialog[open]')&&seen.includes('ending-returned')&&!seen.includes('ending-return-explained'))return step('ending-return-explained','#rundownButton','继续查，准备播出时再收尾','你可以继续询问、读原件和拼图。整理完成后再进 R、CUE 检查稿件，最后选择播出。材料不足的摘要会结束本期，不是完整客观结局。',{ack:'继续核实',seen:['ending-return-explained','rundown']});
-    if(!document.querySelector('dialog[open]')&&!s.collected.includes('photo'))return step('source-shared-image','[data-inquiry-read="photo"]','来稿里还有这张照片','点击这里查看转发照片。它是最初指控的来源，读过后就能沿钥匙来历继续问。');
+    if(!document.querySelector('dialog[open]')&&!s.collected.includes('photo')&&s.scene==='studio'&&s.caseLayer==='keys')return step('source-shared-image','[data-evidence="photo"]','来稿里还有这张照片','点击这里查看转发照片。它是最初指控的来源，读过后就能沿钥匙来历继续问。');
     if(open('viewer')&&viewer==='report'&&!seen.includes('signed-page'))return step('source-signed-page','#companionButton','第一次遇到 / 签收附页','报告写了什么，与她何时拿到这个版本，需要两份来源。点 TURN PAGE，查看对应版本的签收页。');
     if(open('viewer')&&viewer==='receipt'&&!seen.includes('signed-page'))return step('source-receipt-close',footerClose('viewer'),'核对版本与签收人','这里证明的是她收到了什么，不是住客已经知道什么。读完后返回，再与住客实际看到的告示比较。');
     if(open('profileDialog')&&document.querySelector('.life-connections')&&!seen.includes('relations')){
@@ -125,8 +126,8 @@
     }
     if(!document.querySelector('dialog[open]')&&t().seen.includes('ending-returned')&&!t().seen.includes('ending-return-explained'))return contextual();
     if(!document.querySelector('dialog[open]')&&G.progress().first){
-      if(!t().seen.includes('workspace-people'))return step('workspace-people','#inquiryDesk','主页 / 接下来可以去哪里','“下一句问什么”：继续追问案件，向相关的人取得新原件。\n“和小春谈谈”：录音间隙聊聊她的生活。\n刚才核实的只是其中一件事。接下来由你决定先问什么，不必挨个点开。',{ack:'看看底栏的工具',seen:['workspace-people']});
-      if(!t().seen.includes('workspace-tools'))return step('workspace-tools','.field-controls','主页 / 这些工具随时能用','1 / 2 / 3：切换访谈、前台与档案地点。\nB 比较原件：继续组合来源、提出推论。\nP 人物侧写：核对经历、拼回年代与关系。\nN 调查笔记：回看已知结论与待查问题。\nR 播出单：选择本期素材，预听后再准备播出。\nH 看当前提示；右上角 ? 可补看操作说明。\n这里只介绍入口，不需要现在逐个打开。',{ack:'继续调查',seen:['workspace-tools']});
+      if(!t().seen.includes('workspace-people'))return step('workspace-people','#inquiryDesk','主页 / 接下来可以去哪里','点“下一句问什么”或未读提示，顺着亮起的卷宗和地点找物件。点场景里的电话或话筒，才能采访。\n“和小春谈谈”：录音间隙聊聊她的生活。\n刚才核实的只是其中一件事。接下来由你决定先问什么，不必挨个点开。',{ack:'看看底栏的工具',seen:['workspace-people']});
+      if(!t().seen.includes('workspace-tools'))return step('workspace-tools','.field-controls','主页 / 这些工具随时能用','1 / 2 / 3 切换录音室、连线台和核对台。\nB 比较原件：继续组合来源、提出推论。\nP 人物侧写：核对经历、拼回年代与关系。\nN 调查笔记：回看已知结论与待查问题。\nR 播出单：选择本期素材，预听后再准备播出。\nH 看当前提示；右上角 ? 可补看操作说明。\n这里只介绍入口，不需要现在逐个打开。',{ack:'继续调查',seen:['workspace-tools']});
     }
     return contextual();
   }

@@ -7,30 +7,33 @@
 <title>DEAD AIR · AFTER HOURS</title>
 <link rel="icon" href="shared/icon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="shared/workbench/assets/studio.png">
-<link rel="stylesheet" href="shared/station.css">
+<link rel="stylesheet" href="shared/receiver-load.css?v=3.7.2">
+<script src="shared/receiver-load.js?v=3.7.2"></script>
+<script src="shared/master-mute.js?v=3.7.2"></script>
+<link rel="stylesheet" href="shared/station.css?v=3.7.2">
 <link rel="stylesheet" href="shared/room.css">
-<script defer src="config/lineup.js"></script>
-<script defer src="scenes/station.js"></script>
+<script defer src="config/lineup.js?v=3.7.2"></script>
+<script defer src="scenes/station.js?v=3.7.2"></script>
 <script defer src="core/ledger.js"></script>
-<script defer src="core/vault.js"></script>
+<script defer src="core/vault.js?v=3.7.2"></script>
 <script defer src="chapters/koharu/execution/cassette.js"></script>
 <script defer src="core/tapes.js"></script>
 <script defer src="chapters/ritsu/cassette.js"></script>
-<script defer src="scenes/shift.js"></script>
+<script defer src="scenes/shift.js?v=3.7.2"></script>
 <script defer src="scenes/props.js"></script>
-<script defer src="config/demo.js"></script>
+<script defer src="config/demo.js?v=3.7.2"></script>
 <script defer src="core/route.js"></script>
 <script defer src="config/receiver.js"></script>
 <script defer src="config/levels.js"></script>
-<script defer src="core/sound.js"></script>
+<script defer src="core/sound.js?v=3.7.2"></script>
 <script defer src="scenes/traffic.js"></script>
 <script defer src="scenes/room.js"></script>
-<script defer src="core/station.js"></script>
+<script defer src="core/station.js?v=3.7.2"></script>
 </head>
 <body>
 <div id="room" aria-hidden="true"></div>
 <header id="mast"></header>
-<main id="screen" tabindex="-1"><div class="tuning">FM 107.9　·　正在接通录音室</div></main>
+<main id="screen" tabindex="-1"><div id="stationLoad" class="signal-load"><span class="load-band">FM 107.9</span><div class="load-freq"></div>正在接通录音室</div></main>
 <footer id="foot"></footer>
 <div id="player" hidden></div>
 <dialog id="modal" aria-labelledby="modal-title"></dialog>

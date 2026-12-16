@@ -58,7 +58,7 @@
   const facts=s.draft.a.filter(id=>has(s.facts,id)).map(id=>({speaker:'你',text:D.facts[id].body}));
   const life=E.assessment(s).objective?[{speaker:'你',text:D.completeLife}]:s.draft.b?(s.draft.events||s.episodes).flatMap(id=>{const ep=D.episodes.find(e=>e.id===id);return [{speaker:'你',text:s.draft.b==='positive'?ep.positive:s.draft.b==='negative'?ep.negative:ep.both}];}):[];
   if(s.draft.order==='life-first'){lines.push({speaker:'你',text:'我们先陪律聊几句家常。'},...life,{speaker:'你',text:'现在，把录音倒回他们交赎金的那一晚。'},...facts);}else{lines.push({speaker:'你',text:'先核对那一晚发生了什么，再听他怎样生活到今天。'},...facts);if(life.length)lines.push({speaker:'你',text:'换带子的时候，我们也聊了些别的。'},...life);}
-  lines.push({speaker:'你',text:'接下来这句话，算我自己的。'});return lines;
+  lines.push({speaker:'你',text:'明晚要重播的那条短片，我已经从节目单上划掉了。'});return lines;
  };
  E.canSeal=(s,kind)=>!!E.assessment(s)[kind]&&s.draft.cue===E.signature(s);
  E.endingText={good:'在这些事实之后，我仍认定久世律是个好人。',bad:'在这些事实之后，我认定久世律是个坏人。',objective:'悠说谢谢的时候，我相信他是真心的。至于那天换一种做法，孩子还回不回得来，我不知道。',summary:'本期只播出已经选入的摘要。它没有完整呈现这次调查，我们不把它当作一份完整的结论。'};

@@ -365,3 +365,8 @@ body[data-page=handover] #room:after{background:linear-gradient(90deg,#100d19f7,
  #modal:has(.air-check) .actions{gap:8px}
  #modal:has(.air-check) .actions button{padding:11px 9px;font-size:13px}
 }
+
+.master-mute{display:inline-flex;align-items:center;gap:.38em;white-space:nowrap}
+.master-mute svg{width:18px;height:18px}
+.master-mute[aria-pressed=true]{color:#f9b697}
+@media(max-width:680px){.mast-right .master-mute span,.transport .master-mute span{display:none}.transport .master-mute{margin-left:auto}.transport .master-mute+.square{margin-left:0}}

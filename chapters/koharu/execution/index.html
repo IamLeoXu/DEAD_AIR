@@ -8,31 +8,35 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310151e'/%3E%3Cpath d='M8 5h7c14 0 14 22 0 22H8z' fill='%23d2f850'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets/props/city.webp">
   <link rel="preload" as="image" href="assets/ui/koharu-tape-decal.png">
-  <link rel="stylesheet" href="../../../shared/player/style.css?v=0.27">
+  <link rel="stylesheet" href="../../../shared/receiver-load.css?v=3.7.2">
+<script src="../../../shared/receiver-load.js?v=3.7.2"></script>
+<script src="../../../shared/master-mute.js?v=3.7.2"></script>
+<link rel="stylesheet" href="../../../shared/player/style.css?v=0.27">
   <link rel="stylesheet" href="../../../shared/player/receiver.css?v=2.1.0">
   <link rel="stylesheet" href="../../../shared/player/wear.css?v=0.27">
   <link rel="stylesheet" href="../../../shared/player/crt-power.css?v=0.4">
   <script defer src="timeline.js?v=0.28.1"></script>
   <script defer src="assets/audio-analysis.js?v=0.27"></script>
-  <script defer src="audio.js?v=0.27"></script>
+  <script defer src="audio.js?v=3.7.2"></script>
   <script defer src="../../../shared/player/tone.js?v=0.27"></script>
   <script defer src="signal.js?v=0.27"></script>
   <script defer src="../../../shared/player/meters.js?v=0.27"></script>
-  <script defer src="film.js?v=0.28-memory"></script>
+  <script defer src="film.js?v=3.7.2"></script>
   <script defer src="cassette.js?v=0.27"></script>
   <script defer src="../../../shared/player/opening.js?v=2.1.0"></script>
   <script defer src="crt-power.js?v=0.4"></script>
-  <script defer src="app.js?v=chapter-0.4"></script>
-  <script defer src="chapter-bridge.js?v=0.4"></script>
+  <script defer src="app.js?v=3.7.2"></script>
+  <script defer src="chapter-bridge.js?v=3.7.2"></script>
 </head>
 <body>
-  <div id="viewport">
+  <div id="tapeLoad" class="signal-load"><div class="load-freq"></div>正在接收磁带</div>
+  <div id="viewport" inert>
     <div id="workbenchWorld" class="workbench-world">
       <div class="workbench-surface" aria-hidden="true"><div class="bench-mat"></div><div class="bench-edge"></div><div class="archive-case"><span>AFTER HOURS</span><b>MEMORY ARCHIVE</b><i></i></div><div class="bench-pencil"></div><div class="bench-inventory"><span>DA / 107.9</span><i></i><small>ARCHIVE WORKSTATION</small></div></div>
     <section id="opening" class="bench-intro" data-step="ready" aria-label="Insert Koharu’s cassette">
       <div id="loadScene" class="loading-scene">
         <div class="loading-title"><span>DEAD AIR / AFTER HOURS</span><h1>FALLING<br>FLOWERS</h1><p>MEMORY ARCHIVE · SIDE A</p></div>
-        <button id="enter" class="loading-tape" aria-label="Insert the cassette and start the memory record"><span id="handCassette" class="loading-tape-art"></span><span class="loading-tape-caption">SELECT TAPE / INSERT</span></button>
+        <button id="enter" disabled class="loading-tape" aria-label="Insert the cassette and start the memory record"><span id="handCassette" class="loading-tape-art"></span><span class="loading-tape-caption">SELECT TAPE / INSERT</span></button>
         <p id="loadStatus" class="loading-status" role="status">INSERT TAPE</p>
         <span class="loading-duration">03:33 / THE THINGS SHE KEPT</span>
       </div>
@@ -154,7 +158,7 @@
         </section>
       </footer>
       <button id="exitCinema" class="exit-cinema" title="Return to deck (C)" aria-label="Return to deck">DECK</button>
-      <audio id="audio" preload="auto" src="assets/bgm.mp3"></audio>
+      <audio id="audio" preload="none" src="assets/bgm.mp3"></audio>
     </main>
     </div>
   </div>

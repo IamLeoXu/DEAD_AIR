@@ -1,7 +1,7 @@
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.PW_PATH||path.resolve(__dirname,'../../assets_all/workspace_history/work/v14-node/node_modules/playwright'));
 process.chdir(path.resolve(__dirname,'..'));
-const root=path.resolve(process.argv[2]||'.'),out='validation/v36/ordinary/';
+const root=path.resolve(process.argv[2]||'.'),out='validation/v37/ordinary/';
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const b=await chromium.launch({channel:'chrome',headless:true}),p=await b.newPage({viewport:{width:1366,height:768}});
@@ -43,8 +43,18 @@ fs.mkdirSync(out,{recursive:true});
      step(limit>0,'dialogue loop');
    }
    function close(){if($('viewer').open)G.closeDialog('viewer')}
-   function study(id){G.openViewer(id);close()}
-   function ask(id){InquiryUI.ask(id);step($('conversation').open,'conversation '+id);talk();close()}
+
+function visit(id,ask=false){
+  const desk=window.CaseDesk,r=(ask?desk.interviews(s()):desk.unread(s())).find(i=>i.id===id);
+  if(!r)throw Error('missing direction '+id+' '+JSON.stringify([s().scene,s().caseLayer,s().facts]));
+  if(s().caseLayer!==r.layer)q('[data-layer="'+r.layer+'"]').click();
+  if(s().scene!==r.place)q('[data-location="'+r.place+'"]').click();
+  const b=q('['+(ask?'data-inquiry-step':'data-evidence')+'="'+id+'"]');
+  if(!b)throw Error('item not in room '+id);
+  b.click();
+}
+   function study(id){if(!s().collected.includes(id))visit(id);close()}
+   function ask(id){visit(id,true);step($('conversation').open,'conversation '+id);talk();step(!$('viewer').open,'no auto read');study(D.inquirySteps.find(x=>x.id===id).gives[0])}
    function infer(id,materials){
      G.openBuilder();G.debugInfer(id,materials);step(s().facts.includes(id),'deduction '+id);
      talk();G.closeDialog('builder');
@@ -75,7 +85,7 @@ fs.mkdirSync(out,{recursive:true});
  await inner.locator('#seek').evaluate(e=>{e.value=String(document.getElementById('audio').duration-.9);e.dispatchEvent(new Event('input',{bubbles:true}))});
  await f.locator('#tapeEnd').waitFor({timeout:16000});await shot('end');await f.locator('#tapeEnd').click();await p.locator('body[data-page=after]').waitFor();
  ok((await s()).route.scene.i===0,'natural route can leave CG into farewell');await a('advance');await shot('flower');
- for(let i=0;i<2;i++)await a('advance');await a('unfold');ok(await pg()==='letter'&&(await s()).route.done.join()==='koharu','next letter appears after farewell');
+ for(let i=0;i<5;i++)await a('advance');await a('unfold');ok(await pg()==='letter'&&(await s()).route.done.join()==='koharu','next letter appears after farewell');
  ok(!errors.length,'no browser errors');
  }catch(err){console.log(err.stack);errors.push(String(err));await shot('issue');process.exitCode=1}
  finally{fs.writeFileSync(out+'result.json',JSON.stringify({results,errors},null,2));await b.close()}

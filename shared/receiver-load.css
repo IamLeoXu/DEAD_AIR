@@ -1,0 +1,25 @@
+.signal-load {position:fixed;inset:0;z-index:1090;display:grid;place-content:center;justify-items:center;gap:16px;background:#100f18;color:#e4dfd4;font:600 13px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:.09em;text-align:center}
+.signal-load[hidden]{display:none!important}
+#player #loading.signal-load{z-index:3;background:#100f18;color:#e4dfd4;place-content:center}
+.cg-screen .signal-load{position:absolute;top:43px}
+.signal-load .load-band{font:700 11px/1.4 Consolas,monospace;letter-spacing:.16em;color:#cde87d}
+.signal-load .load-freq{height:28px;width:min(264px,70vw);position:relative;background:repeating-linear-gradient(90deg,#696073 0 1px,transparent 1px 8px) center/100% 9px no-repeat,repeating-linear-gradient(90deg,#938598 0 1px,transparent 1px 40px) center/100% 19px no-repeat}
+.signal-load .load-freq:after{content:"";position:absolute;left:0;top:0;width:3px;height:28px;background:#e6fa99;box-shadow:0 0 9px #c7e96a88;animation:seek-station 1.9s ease-in-out infinite alternate}
+.signal-load .load-label{max-width:78vw;overflow-wrap:anywhere;white-space:normal}
+.signal-load .load-count{font:12px Consolas,monospace;color:#bab2c6;min-height:16px}
+.signal-load .load-retry{background:#d7ee8c;color:#15121e;font:700 14px/1.6 sans-serif;padding:7px 21px;border:0;cursor:pointer}
+.signal-load .load-retry[hidden]{display:none}
+.signal-load.failed .load-freq:after{animation:none;background:#ff806f}
+@keyframes seek-station{0%{transform:translateX(0)}60%{transform:translateX(min(155px,41vw))}72%{transform:translateX(min(145px,38vw))}100%{transform:translateX(min(260px,69vw))}}
+@media(prefers-reduced-motion:reduce){.signal-load .load-freq:after{animation:none;left:63%}}
+.reduce .signal-load .load-freq:after,.low-motion .signal-load .load-freq:after{animation:none;left:63%}
+
+#muteConfirm{box-sizing:border-box;margin:auto;position:fixed;inset:0;width:min(400px,91vw);height:fit-content;max-height:94vh;background:#18171e;color:#f5efe7;border:1px solid #766966;border-radius:5px;padding:clamp(18px,4vw,28px);text-align:left;font:15px/1.7 "Microsoft YaHei",sans-serif;box-shadow:0 22px 65px #0009;letter-spacing:normal}
+#muteConfirm::backdrop{background:#090812b8}
+#muteConfirm .mute-label{font:12px monospace;letter-spacing:.15em;color:#f0baa0}
+#muteConfirm h2{font-size:22px;line-height:1.5;color:inherit;margin:10px 0}
+#muteConfirm p{font-size:14px;line-height:1.85;color:#dad2cb;margin:0 0 22px}
+#muteConfirm form{display:flex;justify-content:flex-end;gap:12px}
+#muteConfirm button{cursor:pointer;border:1px solid #9a8c80;border-radius:3px;background:transparent;color:inherit;font:inherit;padding:7px 14px;width:auto;height:auto;position:static}
+#muteConfirm button:first-child{color:#17151c;background:#f3d7bd}
+#muteConfirm button:is(:hover,:focus-visible){outline:2px solid #eccdb5;outline-offset:3px}

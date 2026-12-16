@@ -2,7 +2,7 @@
   'use strict';
   const dbName='DEAD_AIR_STATION_3', prefKey=dbName+'_settings', localKey=n=>dbName+'_slot_'+n;
   let db=null,mode='memory';
-  const pref={slot:0,sfx:true,volume:42,lowMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,guide:true};
+  const pref={slot:0,muted:false,mutePromptSeen:false,sfx:true,volume:42,lowMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,guide:true};
   const slots=Array.from({length:3},Ledger.empty), legacy=[];
   function prefs(){try{localStorage.setItem(prefKey,JSON.stringify(pref))}catch{}}
   function offline(){dispatchEvent(new Event('savefailure'))}
@@ -18,6 +18,7 @@
     try{
       const p=JSON.parse(localStorage.getItem(prefKey));
       if(p&&[0,1,2].includes(p.slot))Object.assign(pref,p);
+      if(pref.muted)pref.mutePromptSeen=true;
       localStorage.setItem(prefKey,JSON.stringify(pref));mode='local';
       // Optional manual import, only if a browser already exposes these keys at this origin.
       for(const ch of AirConfig.episodes.filter(c=>c.legacy)){

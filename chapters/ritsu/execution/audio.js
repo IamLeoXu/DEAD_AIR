@@ -29,12 +29,11 @@
         this.audio.volume=1;const now=this.context.currentTime;
         this.gain.gain.setTargetAtTime(gain,now,.012);
         this.analysisGain?.gain.setTargetAtTime(this.running?gain:0,now,.012);
-        // Physical switches remain audible when the programme MUTE switch is engaged.
-        this.sfxMaster?.gain.setTargetAtTime(this.volume*.38,now,.008);
+        this.sfxMaster?.gain.setTargetAtTime(gain*.38,now,.008);
       }
       else this.audio.volume=gain;
     }
-    setMuted(v){this.muted=!!v;this.setVolume(this.volume);}
+    setMuted(v){this.muted=!!v;this.audio.muted=this.muted;this.setVolume(this.volume);}
     setTone(band,value){
       if(!Object.prototype.hasOwnProperty.call(this.tone,band))return;
       this.tone[band]=Math.max(-12,Math.min(12,Number(value)||0));

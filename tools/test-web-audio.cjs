@@ -53,6 +53,6 @@ const root=path.resolve(process.argv[2]||'.');
      await page.waitForFunction(()=>+document.querySelector('#strip').dataset.level===0);
    }
    assert.deepEqual(errors,[]);console.log(data,'filtered channels play, mute works');
-   fs.writeFileSync('validation/v36/web-audio.json',JSON.stringify({data,errors,pass:true},null,2));
+   fs.writeFileSync('validation/v37/web-audio.json',JSON.stringify({data,errors,pass:true},null,2));
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

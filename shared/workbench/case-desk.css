@@ -1,0 +1,46 @@
+/* One strip for optional directions. It never sits on top of the scene. */
+#inquiryDesk{--mark:var(--lime,#dcfb52);box-sizing:border-box;display:flex;align-items:center;gap:9px;min-height:51px;padding:7px 3.2%;background:#1c1926;border-block:1px solid #4d4155}
+#inquiryDesk button{display:inline-flex;flex:none;align-items:center;gap:10px;min-height:33px;padding:5px 11px;color:#dad4e1;border:1px solid #64556f;background:#272130;font-size:12px;font-weight:600;white-space:nowrap}
+#inquiryDesk button b{font:12px var(--mono);color:var(--mark)}
+#inquiryDesk button:disabled{opacity:.46}
+#inquiryDesk button:is(:hover,:focus-visible,[aria-pressed=true]):enabled{color:var(--mark);border-color:var(--mark);background:#302e2a}
+#inquiryDesk .where{flex:1;padding:0 5px;font-size:13px;line-height:1.45;color:#e0d9e6;overflow-wrap:anywhere}
+#inquiryDesk .other-leads{display:flex;align-items:center;gap:7px;color:#c9bed1;font:13px var(--mono)}
+#inquiryDesk .other-leads button{font:22px/1 var(--mono);padding:0 9px}
+#caseLayerTabs button,.location-nav button{position:relative}
+#app .desk-news::after{content:'';position:absolute;top:4px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--lime,#dcfb52);box-shadow:0 0 5px #dafa52aa;pointer-events:none}
+#app button.desk-target:not(.hotspot){outline:2px solid var(--lime,#dcfb52);outline-offset:2px}
+#app .hotspot.desk-target .hotspot-name{color:#14111b;background:var(--lime,#dcfb52);border-color:#101017;box-shadow:0 0 0 2px #dbf765,3px 5px #0c0a12}
+#app .hotspot.desk-target .hotspot-name i{color:#201629}
+#app .hotspot.desk-target .hotspot-art{filter:drop-shadow(0 0 8px #e8ff9699)}
+#app .hotspot.contact .hotspot-name{font-size:11px;letter-spacing:0;gap:6px;line-height:1.4;padding:6px 9px;white-space:nowrap}
+#app .hotspot.contact:not(.desk-target) .hotspot-name{border-color:#c4a7f1}
+#app .hotspot.contact:not(.desk-target) .hotspot-name i{color:#d0acff}
+#app .contact-prop{height:84%;max-width:86%;color:var(--lime,#dcfb52);transform:rotate(-5deg)}
+#app .hotspot:focus-visible{z-index:4}
+#app .hotspot-hint{max-width:16em;line-height:1.45;white-space:normal;min-width:10em}
+#radioScene[data-kind="broadcast"] #radioStoryTitle:empty,#radioScene[data-kind="broadcast"] #radioStoryTag:empty{display:none}
+@media(min-width:801px){
+ #app .hotspots[data-items="5"] .hotspot{width:min(145px,18vw)}
+ #app[data-scene=studio] .hotspots[data-items="4"] .hotspot{width:min(142px,16.5vw)}
+ #app .hotspot .hotspot-name{max-width:110%;text-align:left}
+}
+@media(max-width:930px){
+ #inquiryDesk{flex-wrap:wrap;gap:6px;min-height:46px}
+ #inquiryDesk .where{min-width:190px;font-size:12px}
+ #inquiryDesk button{font-size:11px;padding-inline:8px}
+}
+@media(max-width:800px){
+ #app .stage:has(.hotspots[data-items="5"]){min-height:565px}
+ #app .hotspots[data-items="5"]{align-content:start}
+ #app .hotspot.contact .hotspot-name{font-size:10px;padding:5px}
+}
+@media(max-width:620px){
+ #inquiryDesk .where{order:4;flex:1 0 100%;min-width:0}
+ #inquiryDesk .where:empty{display:none}
+ #inquiryDesk .other-leads{margin-left:auto;gap:3px}
+ #inquiryDesk .other-leads button{padding:0 6px}
+ #inquiryDesk button{gap:4px;padding-inline:6px}
+}
+#app .hotspot[data-evidence]:not(.seen) .hotspot-name{position:relative}
+#app .hotspot[data-evidence]:not(.seen) .hotspot-name::before{content:'';position:absolute;right:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--lime,#dcfb52);box-shadow:0 0 0 2px #19151f,0 0 6px #dbff84;pointer-events:none}

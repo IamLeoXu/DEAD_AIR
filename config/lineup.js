@@ -1,6 +1,6 @@
 // id is permanent. Order, episode number and display copy can change without breaking saves.
 window.AirConfig = {
-  version:'3.6.2', demo:true, frequency:'107.9',
+  version:'3.7.2', demo:true, frequency:'107.9',
   episodes:[
     {id:'koharu',title:'积隅',guest:'天音小春',label:'KOHARU',color:'#ff9cae',
       portrait:'execution/assets/character/shadows/stand-reaching-profile.png',
@@ -9,8 +9,8 @@ window.AirConfig = {
       track:'Falling Flowers',legacy:['dead-air-chapter01-v03','dead-air-chapter01-v02']},
     {id:'ritsu',title:'临界',guest:'久世律',label:'RITSU',color:'#77bbff',
       portrait:'assets/character/v110/stand-front.png',
-      subject:'你们上回用的那段，能把音乐关了吗？',
-      note:'上周的募款短片里，律只说了八秒钟的话。他想让你再听一遍。',
+      subject:'明晚重播，能先撤掉那八秒吗？',
+      note:'有人拿着那条短片，问孩子的舅舅当时躲在哪儿。律带来了原录音。',
       track:'Glass in My Teeth',legacy:['dead-air-chapter02-v1']},
     ...['chapter03','chapter04','chapter05','chapter06'].map(id=>({id,offline:true}))
   ].map((e,i)=>({...e,no:String(i+1).padStart(2,'0'),path:'chapters/'+e.id+'/'})),
@@ -101,7 +101,7 @@ AirConfig.legacyTitles = {
     "full": "录音笔里的那一段",
     "holdNote": "悠当晚发出的消息",
     "phoneLog": "电话里说的“三分钟”",
-    "injuryBill": "交给律的医疗费用页",
+    "injuryBill": "接头人的复诊记录",
     "ransom": "22:06的通话转录",
     "messageStamp": "通话接收与转发时间",
     "dispatch": "澄的联络台记录",

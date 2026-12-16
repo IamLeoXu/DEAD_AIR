@@ -15,15 +15,10 @@
     return art+'details/calm-empty-hands.png?v=0.8.1';
   }
   function layerUnlocked(s,id){const p=window.InquiryEngine.milestones(s.facts);return id==='keys'||id==='notice'&&(s.inquiry?.done.includes('notice')||['knowledge','noticeGap','withheld','misuse'].some(fact=>s.facts.includes(fact)))||id==='rescue'&&(s.inquiry?.done.includes('return')||p.rescue||s.facts.includes('rescueAct'));}
-  function sceneItems(s,scene){
-    const layer=D.caseLayers.find(item=>item.id===s.caseLayer)||D.caseLayers[0];
-    const items=scene.items.filter(item=>layer.materials.includes(item.id)&&window.InvestigationEngine.canAccess(s,item.id));
-    return items.map((item,i)=>({...item,x:items.length>3?14+i*24:items.length===1?36:items.length===2?22+i*42:13+i*32,y:48}));
-  }
+  const sceneItems=window.CaseDesk.items;
   function setLayer(id){
     const s=state();if(!layerUnlocked(s,id)){G.notify('先核实上一层，再打开下一卷。人物侧写随时可以调查。');return;}
     s.caseLayer=id;s.builder={topic:id,claim:null,selected:[],source:'evidence'};
-    if(!sceneItems(s,D.scenes[s.scene]).length)s.scene=Object.keys(D.scenes).find(key=>sceneItems(s,D.scenes[key]).length)||'studio';
     G.save();G.render();
   }
   function render(s){
@@ -33,8 +28,9 @@
     $('phaseHint').textContent=layer.caption;
     $('app').dataset.emotion=s.emotion;$('app').dataset.caseLayer=layer.id;
     $('emotionTag').textContent={neutral:'LISTENING / OFF AIR',thoughtful:'UNSETTLED / THINKING',angry:'DEFENSIVE / CHALLENGED',cry:'SHATTERED / RECORDED'}[s.ending==='bad'?'cry':s.emotion]||'LISTENING / OFF AIR';
-    const completed={keys:p.first,notice:p.warning,rescue:p.rescue&&p.causation};
-    $('caseLayerTabs').innerHTML=D.caseLayers.map(item=>'<button data-layer="'+item.id+'" class="'+(item.id===layer.id?'active ':'')+(completed[item.id]?'done':'')+'" '+(!layerUnlocked(s,item.id)?'disabled':'')+' aria-pressed="'+(item.id===layer.id)+'"><b>'+String.fromCharCode(65+D.caseLayers.indexOf(item))+'</b><span>'+item.title+'<small>'+item.short+'</small></span><i>'+(completed[item.id]?'✓':layerUnlocked(s,item.id)?'↗':'—')+'</i></button>').join('');
+    const verified=item=>item.facts.filter(id=>s.facts.includes(id)).length;
+    const completed=Object.fromEntries(D.caseLayers.map(item=>[item.id,verified(item)===item.facts.length]));
+    $('caseLayerTabs').innerHTML=D.caseLayers.map(item=>'<button data-layer="'+item.id+'" class="'+(item.id===layer.id?'active ':'')+(completed[item.id]?'done':'')+'" '+(!layerUnlocked(s,item.id)?'disabled':'')+' aria-pressed="'+(item.id===layer.id)+'"><b>'+String.fromCharCode(65+D.caseLayers.indexOf(item))+'</b><span>'+item.title+'<small>'+item.short+'</small></span><i>'+(completed[item.id]?'✓':layerUnlocked(s,item.id)?verified(item)+'/'+item.facts.length:'—')+'</i></button>').join('');
     $('caseLayerTabs').querySelectorAll('[data-layer]').forEach(button=>button.onclick=()=>setLayer(button.dataset.layer));
     $('caseProgress').textContent=Object.values(completed).filter(Boolean).length+' / 3 卷';
     $('lifeQuickStatus').textContent=s.lifeSolved.length+' / 6 经历 · '+window.Programme.adopted(s).length+' / 6 拼图片段';
@@ -45,7 +41,7 @@
     if(!items.length){const places=Object.keys(D.scenes).filter(key=>sceneItems(s,D.scenes[key]).length);$('sceneEmpty').innerHTML='<span>THIS FILE / '+layer.number+'</span><h3>这里没有这一卷的材料。</h3><p>其他卷宗暂时收起。换一个地点继续核对。</p>'+places.map(key=>'<button data-jump="'+key+'">'+esc(D.scenes[key].title)+' →</button>').join('');$('sceneEmpty').querySelectorAll('[data-jump]').forEach(button=>button.onclick=()=>document.querySelector('[data-location="'+button.dataset.jump+'"]').click());}
     document.querySelectorAll('[data-location]').forEach(button=>{const count=sceneItems(s,D.scenes[button.dataset.location]).length;button.classList.toggle('no-materials',!count);button.title=count?'本卷 '+count+' 件材料':'本卷无材料';});
     $('roundOne').textContent='CASE / '+Object.values(completed).filter(Boolean).length+' OF 3';$('roundTwo').textContent='LIFE / '+D.lifePieces(s).length+' CUTS';
-    $('roundOne').className=p.causation?'done':'current';$('roundTwo').className=p.profile?'done':'current';
+    $('roundOne').className=Object.values(completed).every(Boolean)?'done':'current';$('roundTwo').className=p.profile?'done':'current';
     window.LifeUI?.refresh();$('previewCG').hidden=!window.InquiryEngine.cgUnlocked(s);
   }
   function onResult(s,result){
@@ -56,9 +52,8 @@
   function onConversationEnd(s){s.emotion=defaultEmotion(s);G.save();window.LifeUI?.refresh();}
   function hintSpec(){
     if(hintScope==='life')return window.LifeUI.hint();
-    const s=state(),steps=window.InvestigationEngine.availableSteps(s),unread=Object.keys(s.inquiry.received).filter(id=>!s.collected.includes(id));
-    if(unread.length)return ['收到的材料还没有读完',['先打开“'+D.evidence[unread[0]].title+'”。','材料在采访桌“刚交来的材料”中，也能在对应物件或收件夹重看。','读过以后才会出现在推理的来源库里。']];
-    if(steps.length)return ['现在可以追问',['采访桌上可以继续问：“'+steps[0].question+'”','点击“'+steps[0].title+'”。对方会在这段采访里交出相关材料。','收到后对照原件，再到 B 提出推断。也可用一键推理查看当前可用的组合。']];
+    const s=state(),desk=window.CaseDesk,items=[...desk.unread(s),...desk.interviews(s)];
+    if(items.length){const item=items[0];return [item.contact?'现在可以追问':'尚未阅读的原件',[item.question,'打开 '+desk.letter(item.layer)+' 卷，去 '+desk.locationName(item.place)+'。','点场景中的「'+item.label+'」。']];}
     const available=window.InferenceAssistant?.solutions(s,s.caseLayer).filter(item=>!item.known)||[];
     if(available.length){const solution=available[0];return ['比较已有来源',['你已经有足够材料核对“'+D.facts[solution.claim].title+'”。','到 B，选择这句说法。','采用：'+solution.sources.map(id=>(D.evidence[id]||D.facts[id]).title).join(' ＋ ')+'。']];}
     return ['整理本期判断',['N 可回看已经核实的结果；P 可继续人物取材与拼图。','R 勾选本期采用的推论与人物侧写，再 CUE 读一遍稿件。','最后的定性只采用本期选入的内容。B 轨整体正反面可以切换，A 轨按实际采用的案件材料形成依据。']];

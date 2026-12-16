@@ -17,9 +17,28 @@
  const meter='<i></i>'.repeat(20);
  const countTapes=()=>episodes.filter(e=>Ledger.tape(slot(),e.id)).length;
  let page='home',selected=episodes[0].id,historyIndex=0,actionOnOK,toastTimer,session,replaying=false;
+ const speaker=()=>ico('<path d="M3 9h4l5-4v14l-5-4H3z"/>'+(prefs.muted?'<path d="M16 9l6 6m0-6-6 6"/>':'<path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>'))+'<span>'+(prefs.muted?'恢复声音':'静音')+'</span>';
+ const soundLabel=()=>prefs.muted?'恢复游戏声音':'静音';
+ const muteButton=()=>button('masterMute',speaker(),'plain master-mute','aria-pressed="'+!!prefs.muted+'" aria-label="'+soundLabel()+'" title="'+soundLabel()+'"');
+ function sendMute(x){
+   x?.frame.contentWindow?.postMessage(x.music?{channel:'dead-air-chapter',action:'mute',muted:prefs.muted,mutePromptSeen:prefs.mutePromptSeen}:{channel:'air3',token:x.token,event:'mute',muted:prefs.muted,mutePromptSeen:prefs.mutePromptSeen},'*');
+ }
+ function setMuted(muted){
+   if(typeof muted!=='boolean')return;
+   prefs.mutePromptSeen=true;
+   const changed=prefs.muted!==muted;
+   prefs.muted=muted;v.prefs();if(changed)Mixer.refresh();sendMute(session);
+   document.querySelectorAll('.master-mute').forEach(b=>{
+     b.innerHTML=speaker();b.setAttribute('aria-pressed',String(muted));b.title=soundLabel();b.setAttribute('aria-label',soundLabel());
+   });
+ }
+ async function toggleMasterMute(){
+   if(prefs.muted)setMuted(false);
+   else if(!MasterMute.open)setMuted(prefs.mutePromptSeen||await MasterMute.confirmMute());
+ }
  let audio;
  function sound(quiet=false){
-   if(!prefs.sfx||(!audio&&quiet))return;
+   if(prefs.muted||!prefs.sfx||(!audio&&quiet))return;
    try{
      audio ||=new AudioContext();
      if(audio.state==='suspended')audio.resume();
@@ -56,7 +75,7 @@
    const leading=home?'<b>'+signal+'</b><strong>AFTER HOURS</strong>':button('home',back+' 节目台','plain');
    const slotControl=button('slots',box+' 存档 '+pad(prefs.slot+1),'plain');
    $('mast').innerHTML='<div class="station-id">'+leading+button('tuner','FM 107.9','dial-link','title="打开收音机"')+'</div><div class="mast-right">'+
-     (scene?button('skip',(page==='intro'?'跳过开场':'跳过收台')+' '+arrow,'plain'):slotControl)+button('fullscreen',expand,'plain square','aria-label="切换全屏" title="切换全屏"')+'</div>';
+     (scene?button('skip',(page==='intro'?'跳过开场':'跳过收台')+' '+arrow,'plain'):slotControl)+muteButton()+button('fullscreen',expand,'plain square','aria-label="切换全屏" title="切换全屏"')+'</div>';
    $('foot').innerHTML='<div class="off"><i></i>'+(live?' ON AIR':' OFF AIR')+'</div><div class="meter" aria-hidden="true">'+meter+'</div><span class="footcopy">'+(home?'STUDIO A　 /　 LATE NIGHT RADIO':'FM 107.9　 /　 AFTER HOURS')+'</span><small>'+(home?'V '+cfg.version:'ESC　返回')+'</small>';
    Mixer.meter($('foot').querySelector('.meter'),home?StationRoom.level:null);
    screen.innerHTML=({home:homeView,board:boardView,archive:archiveView,tapes:tapesView,intro:sceneView,after:sceneView,handover:handoverView,letter:letterView,souvenir:souvenirView,tuner:tunerView})[page]();
@@ -118,7 +137,7 @@
    return '<section class="board" style="--ink:'+e.color+'"><div class="episodes">'+heading('INCOMING MAIL','来信簿')+
     '<div class="guest-list">'+list+'</div>'+(s.route.scene?button('new','继续收台 '+arrow,'plain resume-link'):'')+'</div>'+
     '<div class="guest-art" aria-hidden="true"><em>'+e.no+'</em>'+(locked?'':('<img src="'+e.path+e.portrait+'" alt="">'))+'</div><div class="guest-copy"><div class="kicker">'+mail+' 来信　/　'+(locked?'节目邮箱':e.guest)+'</div><h2>'+(locked?'有一封新来信':'“'+e.subject+'”')+'</h2><p>'+(locked?'还没有拆开。':e.note)+'</p><div class="actions">'+act+
-    (locked?'':button('openLetter','重读来信','line'))+(progress?button('restart','重录','line'):'')+(last?button('read:'+s.logs.indexOf(last),'档案','line'):'')+'</div></div></section>';
+    (locked?'':button('openLetter','重读来信','line'))+(!locked&&(progress||last)?button('restart',last?'从头重玩':'重新开始','line'):'')+(last?button('read:'+s.logs.indexOf(last),'查看节目档案','line'):'')+'</div></div></section>';
  }
  let step=0,frequency=106.3,replayLog=null,replaySign='',viewGift='',sceneIndex=0;
  const recent=()=>replayLog||slot().logs.find(r=>r.id===slot().route.scene?.key);
@@ -222,7 +241,7 @@
     '<article class="transcript" style="--ink:'+e.color+'"><div class="kicker">'+e.no+'　'+e.guest+'　 /　'+(Ledger.latest(s,e.id)===r?'最近一次播出':'往期节目')+'</div><h2>'+cfg.choices[r.kind]+'</h2>'+
     (note?'<details><summary>听众来信　/　'+note[0]+'</summary><p>'+note[1]+'</p></details>':'')+
     materials('读过的原件',r.read)+materials('实际采用',r.used)+materials('已核实，未播出',r.omitted)+
-    button('revisit:'+s.logs.indexOf(r),'重温收台','line')+(s.route.gifts.includes(r.guest)?button('gift:'+r.guest,'查看纪念品','line'):'')+'<h3>播出稿　/　'+(r.order==='life-first'?'B → A':'A → B')+'</h3>'+r.script.map(p=>'<h4>'+esc(p.head)+'</h4><p>'+esc(p.body)+'</p>').join('')+'</article></section>';
+    button('revisit:'+s.logs.indexOf(r),'重温收台','line')+(s.route.gifts.includes(r.guest)?button('gift:'+r.guest,'查看纪念品','line'):'')+'<h3>播出稿　/　'+(r.order==='life-first'?'B → A':'A → B')+'</h3>'+r.script.map(p=>(p.head?'<h4>'+esc(p.head)+'</h4>':'')+'<p>'+esc(p.body)+'</p>').join('')+'</article></section>';
  }
  function emptyView(k,t,strong,desc){
    return '<section class="empty">'+heading(k,t)+'<h2>'+strong+'</h2><p>'+desc+'</p>'+button('new','查看预约 '+arrow,'solid')+'</section>';
@@ -253,7 +272,7 @@
  function settings(){
    const toggle=(k,label,desc)=>button('toggle:'+k,'<span><strong>'+label+'</strong><small>'+desc+'</small><i>'+(prefs[k]?'开':'关')+'</i>','option','aria-pressed="'+prefs[k]+'"');
    dialog('设置',toggle('sfx','操作音效','节目台和两章工作台共用。磁带音量由播放器控制。')+toggle('lowMotion','减少动态效果','减少菜单和工作台的动效，保留原版演出。')+toggle('guide','新手引导','学过的操作不重复讲解，访谈开场仍然保留。')+
-    '<label class="volume">背景音乐与电台 <input id="volume" type="range" min="0" max="100" value="'+prefs.volume+'"><output id="vol">'+prefs.volume+'%</output></label><div class="actions">'+button('replay','重听开场','line')+button('slots','管理存档','line')+button('dismiss','完成','solid')+'</div>');
+    '<label class="volume">背景音乐与电台 <input id="volume" type="range" min="0" max="100" value="'+prefs.volume+'"><output id="vol">'+prefs.volume+'%</output></label><div class="actions">'+muteButton()+button('replay','重听开场','line')+button('slots','管理存档','line')+button('dismiss','完成','solid')+'</div>');
  }
  function slotsPanel(){
    dialog('管理存档',v.slots.map((s,i)=>{
@@ -322,19 +341,26 @@
    const token=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');
    player.hidden=false;document.body.dataset.page='player';
    player.innerHTML='<div class="transport" style="--ink:'+e.color+'">'+button('leave',back+(music?' 磁带收藏':' 节目台'),'plain','id="stationExit"')+
-   '<b>'+e.no+'　/　'+(music?e.track:e.title+'　'+e.guest)+'</b>'+(cfg.demo&&!music?button(shortcut?'undoQuick':'finish',shortcut?'撤回速通':'章节速通','quick-finish','hidden title="'+(shortcut?'恢复速通前的本章进度':'补齐本章调查与推理，停在定性选择。写入当前存档。')+'"'):'')+'<span id="sync">'+(music?'LOCAL PLAYBACK':'接入中')+'</span>'+button('fullscreen',expand,'plain square','aria-label="切换全屏"')+'</div><div id="loading">正在接入　·　'+e.title+'</div>';
+   '<b>'+e.no+'　/　'+(music?e.track:e.title+'　'+e.guest)+'</b>'+(cfg.demo&&!music?button(shortcut?'undoQuick':'finish',shortcut?'撤回速通':'章节速通','quick-finish','hidden title="'+(shortcut?'恢复速通前的本章进度':'补齐本章调查与推理，停在定性选择。写入当前存档。')+'"'):'')+'<span id="sync">'+(music?'接收磁带':'接入中')+'</span>'+muteButton()+button('fullscreen',expand,'plain square','aria-label="切换全屏"')+'</div><div id="loading">正在接入　·　'+e.title+'</div>';
    const frame=document.createElement('iframe');frame.title=e.title+(music?' · '+e.track:' · '+e.guest);
    frame.allow='autoplay';frame.allowFullscreen=true;
-   const timer=setTimeout(()=>{if(session?.token===token&&!$('loading').hidden)$('loading').textContent='录音室暂未接通，请返回并重新打开。'},15000);
-   session={id,frame,token,music,timer,seq:0,fast:!!shortcut&&!shortcut.edit,state:shortcut?.state,undo:shortcut?.undo};
-   if(music)frame.onload=()=>{if(session?.token===token)$('loading').hidden=true};
+   const gate=ReceiverLoad.panel($('loading'),(music?'校对磁带与画面　':'接入录音室　')+e.title,()=>{
+     if(session?.token===token)launch(id,music,shortcut);
+   });
+   session={id,frame,token,music,gate,seq:0,fast:!!shortcut&&!shortcut.edit,state:shortcut?.state,undo:shortcut?.undo};
+   // Loading a chapter is a separate boundary. Its music is ready before the guest starts speaking.
+   if(!music)session.score=Promise.all([2,3,4].map(Mixer.prepare)).then(()=>true,err=>{
+     if(session?.token===token)gate.fail(err.message);
+     return false;
+   });
+   frame.inert=true;
    frame.src=e.path+(music?'execution/index.html?ending='+tape.kind:'index.html#'+token);
    player.append(frame);
    document.title=e.title+' · '+(music?e.track:'DEAD AIR');
  }
  function unmount(){
    if(!session)return;
-   clearTimeout(session.timer);session.frame.remove();session=null;player.hidden=true;player.replaceChildren();
+   session.gate.hide();session.frame.remove();session=null;player.hidden=true;player.replaceChildren();
    document.title='DEAD AIR · AFTER HOURS';
  }
  const recentPending=id=>slot().logs.some(r=>r.id===slot().route.scene?.key&&r.guest===id);
@@ -350,7 +376,7 @@
    pendingAir={session:x,choice};
    Mixer.dip();
    dialog('播出前　/　返听', '<div class="air-check" style="--channel:'+chapter(x.id).color+'"><div class="air-label"><b>《'+chapter(x.id).title+'》</b><span>'+esc(title)+'</span></div>'+
-     dialHTML(initial)+'<div class="actions">'+button('cancelAir','返回选择','line')+button('goLive','请调至 107.9','solid','id="goLive" disabled')+'</div></div>',true);
+     dialHTML(initial)+'<div class="actions">'+muteButton()+button('cancelAir','返回选择','line')+button('goLive','请调至 107.9','solid','id="goLive" disabled')+'</div></div>',true);
    tune(initial);$('dial').focus();
  }
  function resolveMonitor(go){
@@ -382,14 +408,21 @@
    if(!x||ev.source!==x.frame.contentWindow||!m)return;
    const s=slot(),id=x.id;
    if(x.music){
+     if(m.channel!=='dead-air-chapter')return;
+     if(m.event==='progress')x.gate.progress(m.n,m.total);
+     if(m.event==='error')x.gate.fail(m.message);
+     if(m.event==='masterMute')setMuted(m.muted);
+     if(m.event==='ready'){sendMute(x);x.gate.hide();x.frame.inert=false;x.ready=true;$('sync').textContent='磁带就绪'}
      if(m.channel==='dead-air-chapter'&&m.event==='resumed')$('returnToLibrary')?.remove();
      if(m.channel==='dead-air-chapter'&&m.event==='complete'){Ledger.watched(s,id);v.store();$('sync').textContent='已完整播放';playbackEnd(x)}
      return;
    }
    if(m.channel!=='air3'||m.token!==x.token)return;
+   if(m.event==='masterMute'){setMuted(m.muted);return}
    if(m.event==='hello'){
+     if(!await x.score||x!==session)return;
      const learned=Object.keys(s.guides).some(other=>other!==id&&s.guides[other]);
-     ev.source.postMessage({channel:'air3',token:x.token,event:'boot',id,state:x.state||s.states[id],fast:x.fast,finished:s.route.done.includes(id),guided:x.fast||!prefs.guide||learned,sfx:prefs.sfx,lowMotion:prefs.lowMotion},'*');
+     ev.source.postMessage({channel:'air3',token:x.token,event:'boot',id,state:x.state||s.states[id],fast:x.fast,finished:s.route.done.includes(id),guided:x.fast||!prefs.guide||learned,sfx:prefs.sfx,muted:!!prefs.muted,mutePromptSeen:!!prefs.mutePromptSeen,lowMotion:prefs.lowMotion},'*');
    }else if(m.event==='save'){
      const snapshot=JSON.parse(m.snapshot);const before=s.logs.length;
      if(x.undo&&!s.route.fast[id])s.route.fast[id]={undo:x.undo,learned:!!s.guides[id],choosing:true};
@@ -409,11 +442,12 @@
      $('sync').textContent='保存中';const seq=++x.seq;
      const ok=await v.store();if(x===session&&seq===x.seq)$('sync').textContent=ok?'存档 '+pad(prefs.slot+1)+'　·　已保存':'未能保存';
    }else if(m.event==='monitor')monitor(x,m.choice);
-   else if(m.event==='music'){if(Number.isInteger(m.n)&&m.n>=0&&m.n<=5){x.bus=m.n;if(!pendingAir)Mixer.bgm(m.n)}}
-   else if(m.event==='ready'){x.ready=true;x.state=null;$('loading').hidden=true;shortcutVisibility(x);x.frame.focus()}
+   else if(m.event==='music'){if(Number.isInteger(m.n)&&m.n>=0&&m.n<=5){x.bus=m.n;if(!pendingAir&&!x.inCG)Mixer.bgm(m.n)}}
+   else if(m.event==='progress')x.gate.progress(m.n,m.total);
+   else if(m.event==='ready'){x.ready=true;x.state=null;x.gate.hide();x.frame.inert=false;shortcutVisibility(x);x.frame.focus()}
    else if(m.event==='edit'&&s.route.fast[id]){s.route.fast[id].choosing=false;v.store()}
-   else if(m.event==='transport'){x.inCG=m.visible;shortcutVisibility(x)}
-   else if(m.event==='error'){$('loading').textContent=m.message}
+   else if(m.event==='transport'){x.inCG=m.visible;if(x.inCG)Mixer.silence();else if(!pendingAir)Mixer.bgm(x.bus||5);shortcutVisibility(x)}
+   else if(m.event==='error'){x.gate.fail(m.message)}
    else if(m.event==='leave')leave();
    else if(m.event==='restart')restart(id);
  });
@@ -421,6 +455,7 @@
    const b=ev.target.closest('[data-action]');if(!b||b.disabled)return;
    sound();
    const [a,k]=b.dataset.action.split(':');
+   if(a==='masterMute'){toggleMasterMute();return}
    if(modal.open&&!pendingAir&&!['toggle','legacy','export','import','copy','paste','chooseFile','download','erase','slots','settings','slot'].includes(a))modal.close();
    switch(a){
      case 'dismiss':if(pendingAir)resolveMonitor(false);break;
@@ -443,7 +478,11 @@
      case 'continue':launch(slot().last);break;
      case 'select':if(k!==selected&&Route.arrived(slot(),k)){selected=k;draw('board')}break;
      case 'play':launch(selected);break;
-     case 'restart':confirmBox('重新开始《'+chapter(selected).title+'》','本期将从来访开场重新录制。已经播出的节目、收藏的磁带和其他章节不受影响。','重新开始',()=>restart(selected));break;
+     case 'restart':{
+       const id=selected;
+       confirmBox('从头重玩《'+chapter(id).title+'》','将从本章来访开场重新开始，替换本章当前的调查进度。历次播出稿、磁带、纪念品和其他章节进度都会保留。','从头重玩',()=>restart(id));
+       break;
+     }
      case 'archive':historyIndex=slot().logs.length-1;draw('archive');break;
      case 'read':historyIndex=Number(k);draw('archive');break;
      case 'tapes':draw('tapes');break;
@@ -474,6 +513,7 @@
  });
  document.addEventListener('focusin',ev=>{if(ev.target.dataset.row)selectMenu(+ev.target.dataset.row)});
  document.addEventListener('keydown',e=>{
+   if(MasterMute.open)return;
    if(pendingAir&&e.key==='Enter'&&e.target.id==='dial'){e.preventDefault();if(!$('goLive').disabled)resolveMonitor(true);return}
    if(modal.open||e.altKey||e.ctrlKey||e.metaKey)return;
    if(session){if(e.key==='F2')leave();return}
@@ -494,5 +534,8 @@
    }
  });
  addEventListener('savefailure',()=>{$('warning').hidden=false});
- v.init().then(()=>{selected=slot().last||episodes[0].id;refresh()});
+ const gate=ReceiverLoad.panel($('stationLoad'),'正在接通录音室',()=>location.reload());
+ Promise.all([v.init(),ReceiverLoad.home(gate.progress)]).then(()=>{
+   selected=slot().last||episodes[0].id;gate.hide();refresh();
+ }).catch(err=>gate.fail(err.message));
 })();

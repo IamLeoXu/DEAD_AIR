@@ -2,7 +2,7 @@
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.PW_PATH||path.resolve(__dirname,'../../assets_all/workspace_history/work/v14-node/node_modules/playwright'));
 process.chdir(path.resolve(__dirname,'..'));
-const root=path.resolve(process.argv[2]||'.'),out='validation/v36/';
+const root=path.resolve(process.argv[2]||'.'),out='validation/v37/';
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const b=await chromium.launch({channel:'chrome',headless:true}),p=await b.newPage({viewport:{width:1366,height:768}});

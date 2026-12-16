@@ -71,26 +71,17 @@
         const frames=paths.map((src,index)=>({src,index,image:null,ready:false}));
         const clip={frames,fps:Math.max(.01,Number(config.fps)||24),loop:config.loop!==false,
           posterIndex:clamp(Math.floor(config.posterFrame||0),0,Math.max(0,frames.length-1))};
-        this.warmAnimation(clip,0);
         return [name,clip];
       }));
     }
 
     warmAnimation(clip,index) {
-      // Keep a small decoded window, rather than retaining hundreds of HD alpha frames.
-      const keep=new Set([clip.posterIndex,0]);
-      for(let i=Math.max(0,index-2);i<=Math.min(clip.frames.length-1,index+4);i++)keep.add(i);
-      for(const frame of clip.frames){
-        if(!keep.has(frame.index)&&frame.image){
-          frame.image.onload=frame.image.onerror=null;frame.image=null;frame.ready=false;
-        }
-      }
-      for(const i of keep){
-        const frame=clip.frames[i];if(!frame||frame.image)continue;
-        const image=new Image();frame.image=image;
-        image.onload=()=>{if(frame.image!==image)return;frame.ready=true;this.needsPaint=true;};
-        image.onerror=()=>{if(frame.image!==image)return;frame.failed=true;this.needsPaint=true;};
-        image.decoding='async';image.src=frame.src;
+      // Network loading is complete. Rewarm only the nearby decoded surfaces, never discard a source.
+      if(clip.warmed===index)return;
+      clip.warmed=index;
+      for(let i=index;i<=index+4;i++){
+        const image=clip.frames[i%clip.frames.length].image;
+        if(image?.decode)image.decode().catch(()=>{});
       }
     }
 

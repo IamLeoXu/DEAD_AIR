@@ -8,7 +8,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23d2f850' d='M0 0h40v40H0z'/%3E%3Cpath fill='%23111019' d='M9 6h9q16 0 16 14T18 34H9zm8 7v14h2q8 0 8-7t-8-7z'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets/character/v110/neutral.png?v=0.8.1">
   <link rel="preload" as="image" href="assets/studio.png">
-  <link rel="stylesheet" href="../../shared/workbench/style.css">
+  <link rel="stylesheet" href="../../shared/receiver-load.css?v=3.7.2">
+<script src="../../shared/receiver-load.js?v=3.7.2"></script>
+<link rel="stylesheet" href="../../shared/workbench/style.css">
   <link rel="stylesheet" href="../../shared/workbench/chapter.css">
   <link rel="stylesheet" href="../../shared/workbench/life.css">
   <link rel="stylesheet" href="../../shared/workbench/radio.css?v=0.8.1">
@@ -25,8 +27,9 @@
   <link rel="stylesheet" href="../../shared/workbench/revision-v201.css?v=1.10.0">
   <link rel="stylesheet" href="../../shared/workbench/revision-v204.css?v=1.10.0">
   <link rel="stylesheet" href="theme.css?v=1.10.0">
-<script id="chapterScripts" type="application/json">["chapter-data.js?v=1.10.0","chapter-engine.js?v=1.10.0","chapter-config.js?v=1.10.0","cassette.js?v=1.10.0","../../shared/workbench/programme-engine.js?v=1.10.0","../../shared/workbench/life-engine.js?v=1.10.0","../../shared/workbench/portrait-engine.js?v=1.10.0","runtime/workbench.js?v=1.10.0","runtime/state-adapter.js?v=1.10.0","runtime/radio-presentation.js?v=1.10.0","game.js?v=1.10.0","runtime/life-ui.js?v=1.10.0","runtime/inquiry-ui.js?v=1.10.0"]</script>
-  <script defer src="../../core/bridge.js"></script>
+<link rel="stylesheet" href="../../shared/workbench/case-desk.css?v=3.7.2">
+<script id="chapterScripts" type="application/json">["chapter-data.js?v=3.7.2","chapter-engine.js?v=3.7.2","chapter-config.js?v=3.7.2","cassette.js?v=1.10.0","../../shared/workbench/case-desk.js?v=3.7.2","../../shared/workbench/programme-engine.js?v=3.7.2","../../shared/workbench/life-engine.js?v=1.10.0","../../shared/workbench/portrait-engine.js?v=1.10.0","runtime/workbench.js?v=3.7.2","runtime/state-adapter.js?v=3.7.2","runtime/radio-presentation.js?v=3.7.2","game.js?v=3.7.2","runtime/life-ui.js?v=1.10.0","runtime/inquiry-ui.js?v=3.7.2"]</script>
+  <script defer src="../../core/bridge.js?v=3.7.2"></script>
   <style>html:not(.connected) body{visibility:hidden}html.low-motion *,html.low-motion *::before,html.low-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}</style>
 </head>
 <body>
@@ -49,8 +52,8 @@
       </section>
 
       <nav id="caseLayerTabs" class="case-layer-tabs" aria-label="案件卷宗分层"></nav>
-      <section id="inquiryDesk" class="inquiry-desk" aria-label="当前可追问的问题"></section>
-      <section id="receivedSources" class="received-sources" aria-label="收到的原件与提供来源" hidden></section>
+      <section id="inquiryDesk" class="inquiry-desk" aria-label="采访与未读原件指引"></section>
+
 
       <section class="stage" id="stage" aria-label="调查场景">
         <div class="stage-backdrop" aria-hidden="true"></div>

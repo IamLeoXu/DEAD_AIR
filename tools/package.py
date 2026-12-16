@@ -6,7 +6,7 @@ from hashlib import sha256
 base = Path(__file__).resolve().parents[1]
 out = base / 'release'
 out.mkdir(exist_ok=True)
-bundle = out / 'DEAD_AIR_v3.6.2.zip'
+bundle = out / 'DEAD_AIR_v3.7.2.zip'
 items = [base / x for x in ['index.html', '.nojekyll']]
 for part in ['chapters', 'config', 'core', 'scenes', 'shared', 'audio']:
     items += sorted(x for x in (base / part).rglob('*') if x.is_file() and (part!='audio' or x.suffix.lower()=='.mp3') and x.name!='midnight.png')

@@ -30,17 +30,64 @@ window.createChapterRadioPresentation=function(A){
   function hideScene(){ $('radioScene').hidden=true;$('app').inert=false;$('titleScreen').inert=false;document.body.classList.remove('radio-scene-open'); }
   function openScript(){
     previewMode='rundown';previewStamp=fingerprint();const locked=archived(),items=locked&&rs().airScript?.length?rs().airScript:[makeIdent(),...segments()],presentation=D.broadcastPresentation||{};
-    $('radioScriptBody').innerHTML=items.map((item,i)=>'<article><span>'+String(i+1).padStart(2,'0')+' / '+esc(item.title)+'</span><p>'+esc(item.body)+'</p></article>').join('')+(!locked?'<article><span>节目收束</span><p>'+esc(presentation.closing||'')+'</p></article><p class="radio-script-last">最后一句尚未选择。检查页可以返回继续核实，也可选择定性或完整客观播报。</p>':'')+(!locked&&window.InquiryEngine.verdictStatus(state()).objective.ready?'<article class="objective-preview"><h3>完整客观播报预览 / 自动保留人物两面</h3><p>'+esc(P.bodyBoth(state()))+'</p><p>'+esc(presentation.editorial?.objective||D.judgmentEditorial.objective)+'</p><p>'+esc(presentation.outro?.objective||'')+'</p></article>':'');
+    $('radioScriptBody').innerHTML=items.map((item,i)=>'<article>'+(item.title?'<span>'+String(i+1).padStart(2,'0')+' / '+esc(item.title)+'</span>':'')+'<p>'+esc(item.body)+'</p></article>').join('')+(!locked?'<article><span>节目收束</span><p>'+esc(presentation.closing||'')+'</p></article><p class="radio-script-last">最后一句尚未选择。检查页可以返回继续核实，也可选择定性或完整客观播报。</p>':'')+(!locked&&window.InquiryEngine.verdictStatus(state()).objective.ready?'<article class="objective-preview"><h3>完整客观播报预览 / 自动保留人物两面</h3><p>'+esc(P.bodyBoth(state()))+'</p><p>'+esc(presentation.editorial?.objective||D.judgmentEditorial.objective)+'</p><p>'+esc(presentation.outro?.objective||'')+'</p></article>':'');
     $('radioScriptConfirm').textContent=locked?'返回本期记录 →':'确认这份编排 / 返回播出单 →';G.openDialog('radioScript');sound('cue');
   }
+  D.broadcastPresentation.reviews={
+  "good": {
+    "leads": [
+      [
+        "usedLocation",
+        "救援队从南六的西侧检修门进去，找到了孩子。那扇门的位置，是律问出来的。从他说“我来问”，到对方开口，一分二十二秒。"
+      ],
+      [
+        "alive",
+        "悠在车里放了一段录音。孩子说，奶油的，不要草莓。直到今晚，律复述那句话的时候，连她在哪儿停了一下都记得。"
+      ],
+      [
+        "deadline",
+        "拍下那张照片的时候，水快漫到低台上了。两分钟以后，孩子才被抱出来。律当时并不知道那里的水有多深。"
+      ],
+      [
+        "",
+        "悠接到要他去交赎金的电话，找了久世律。那天晚上，律一直陪他到孩子被找到。"
+      ]
+    ],
+    "next": "律原本只要陪悠把钱送到。余下的事交给别人去办，即使孩子没能回来，也很难有人责怪他。这个退路，他一次也没给自己留。"
+  },
+  "bad": {
+    "leads": [
+      [
+        "motive",
+        "律说，对方终于不再顶嘴的时候，他有几秒钟觉得痛快。那几秒，地址还没问出来。孩子也还在原处。"
+      ],
+      [
+        "injury",
+        "右腕粉碎性骨折。两次手术以后，三根手指仍然动不了。律记得，刚拦住那个人的时候，他的两只手都还好好的。"
+      ],
+      [
+        "order",
+        "悠叫他停手。四秒以后，律回了一句“你倒是说句话啊”。我问过他。悠刚刚说的那句话，他听见了。"
+      ],
+      [
+        "restrained",
+        "十点十四分，人已经被按住了。十点十八分，律说“我来问”。这中间有四分钟。说他是一时失手，时间上讲不过去。"
+      ],
+      [
+        "",
+        "上星期我说，律一个人扛住了局面。把录音往前倒六秒，能听到悠还在说话。那时悠已经有了自己的主意。"
+      ]
+    ],
+    "next": "悠是孩子的舅舅。连他那声“停”都没有分量。律一旦认定自己有理由动手，什么时候停，就只剩他自己说了算。"
+  }
+};
   function airScript(choice){
-    const presentation=D.broadcastPresentation||{},body=[presentation.closing,presentation.editorial?.[choice]||D.judgmentEditorial[choice],presentation.outro?.[choice]].filter(Boolean).join('\n\n');
-    return [makeIdent(),...segments(choice),{id:'editorial',title:choice==='zero'?'材料不足 / 本期摘要':choice==='objective'?'完整客观播报 / 两面都保留':'本期结论 / 由你署名',body}];
+    return [makeIdent(),...segments(choice),...P.editorialPages(state(),choice)];
   }
   function renderTransmission(){
     const r=rs(),script=r.airScript,index=Math.min(r.transmitIndex,script.length-1),item=script[index];$('radioScene').dataset.kind='broadcast';$('radioSceneStatus').textContent='ON AIR / 本期播出转录';$('radioSceneSkip').hidden=true;
-    $('radioStoryTime').textContent='01:00';$('radioStoryTag').textContent=index===script.length-1?'THE LAST SENTENCE / YOUR SIGNATURE':'PROGRAMME / '+(r.order==='life-first'?'先人后事':'先事后人');$('radioStoryTitle').textContent=item.title;$('radioStoryBody').innerHTML='<p class="radio-on-air-copy">'+esc(item.body)+'</p>';$('radioStoryActions').innerHTML='';$('radioStoryFeedback').textContent="导播：红灯已亮。这一版的口播稿与引用原件将同步锁入档案。";$('radioStoryCount').textContent=String(index+1).padStart(2,'0')+' / '+String(script.length).padStart(2,'0');$('radioStoryNext').disabled=false;$('radioStoryNext').textContent=index===script.length-1?'播出结束 / 切回录音室 →':'播出下一段 →';
-    $('radioStoryArt').innerHTML='<div class="radio-air-sign"><i></i><span>ON AIR</span><b>AFTER HOURS</b><small>FM 107.9 / RECORD 002</small></div><div class="radio-air-progress">'+script.map((part,i)=>'<span class="'+(i<=index?'played':'')+'">'+esc(part.id==='life'?'B':part.id==='editorial'?'END':part.id==='ident'?'ID':D.radioSegments.find(segment=>segment.id===part.id).code)+'</span>').join('')+'</div>';
+    $('radioStoryTime').textContent='01:00';$('radioStoryTag').textContent=!item.title?'':index===script.length-1?'THE LAST SENTENCE / YOUR SIGNATURE':'PROGRAMME / '+(r.order==='life-first'?'先人后事':'先事后人');$('radioStoryTitle').textContent=item.title;$('radioStoryBody').innerHTML='<p class="radio-on-air-copy">'+esc(item.body)+'</p>';$('radioStoryActions').innerHTML='';$('radioStoryFeedback').textContent="导播：红灯已亮。这一版的口播稿与引用原件将同步锁入档案。";$('radioStoryCount').textContent=String(index+1).padStart(2,'0')+' / '+String(script.length).padStart(2,'0');$('radioStoryNext').disabled=false;$('radioStoryNext').textContent=index===script.length-1?'播出结束 / 切回录音室 →':'播出下一段 →';
+    $('radioStoryArt').innerHTML='<div class="radio-air-sign"><i></i><span>ON AIR</span><b>AFTER HOURS</b><small>FM 107.9 / RECORD 002</small></div><div class="radio-air-progress">'+script.map((part,i)=>'<span class="'+(i<=index?'played':'')+'">'+esc(part.id==='life'?'B':part.id==='editorial'?(i===script.length-1?'END':'MIC'):part.id==='ident'?'ID':D.radioSegments.find(segment=>segment.id===part.id).code)+'</span>').join('')+'</div>';
     $('radioStoryNext').onclick=()=>{if(r.transmitIndex<script.length-1){r.transmitIndex++;G.save();renderTransmission();}else finishTransmission();};
     $('radioStoryNext').focus({preventScroll:true});window.Onboarding?.refresh();
   }

@@ -1,7 +1,7 @@
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.PW_PATH||path.resolve(__dirname,'../../assets_all/workspace_history/work/v14-node/node_modules/playwright'));
 process.chdir(path.resolve(__dirname,'..'));
-const root=path.resolve(process.argv[2]||'.'),out='validation/v36/';
+const root=path.resolve(process.argv[2]||'.'),out='validation/v37/';
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
  const b=await chromium.launch({channel:'chrome',headless:true}),p=await b.newPage({viewport:{width:1366,height:768}});
@@ -78,6 +78,10 @@ fs.mkdirSync(out,{recursive:true});
    await f.locator('#stationEnd').waitFor();await shot('finished-'+id+'-'+kind);
    await music(5);const data=await s(),record=data.logs.at(-1);
    ok(record.kind===kind&&record.guest===id&&record.used.length===(id==='koharu'?19:21)&&data.logs.length===count+1&&!data.route.fast[id],id+' real '+kind+' archived once');
+   if(id==='koharu'&&['good','bad'].includes(kind)){
+     const tail=record.script.slice(-3);
+     ok(tail.length===3&&tail.at(-1).body.includes(kind==='bad'?'坏人':'好人')&&tail[0].body.includes(kind==='bad'?'一千二':'两分二十三秒'),kind+' has three distinct opinion pages');
+   }
    if(!cg){await f.locator('#stationEnd').click();await p.locator('body[data-page=after]').waitFor();return}
    await f.locator('#endingPlay').click();const inner=f.frameLocator('#cgFrame');await inner.locator('#enter').click();await inner.locator('#opening').waitFor({state:'hidden',timeout:25000});
    const d=await inner.locator('#audio').evaluate(a=>a.duration);
@@ -106,11 +110,14 @@ fs.mkdirSync(out,{recursive:true});
  ok(await pg()==='after'&&!(await s()).route.gifts.length,'leaving tape goes directly to the first farewell');
  await a('advance');await shot('flower-farewell');await a('advance');
  ok((await s()).route.gifts.join()==='koharu'&&/钥匙/.test(await p.locator('.intro h1').innerText()),'gift kept, letter responds to chosen bad ending');
- await p.reload();await a('new');await a('advance');await shot('handover');
+ await p.reload();await a('new');await a('advance');
+ ok(/抽屉缝/.test(await p.locator('#screen').innerText()),'resume from listener reply to studio night shift');
+ for(const term of ['鱼丸','八秒钟','濑户悠']){await a('advance');ok((await p.locator('#screen').innerText()).includes(term),'handover '+term)}
+ await shot('handover');
  const introText=await p.locator('#screen').innerText();
- ok(await pg()==='handover'&&/濑户悠/.test(introText)&&/久世律/.test(introText)&&/赎金/.test(introText)&&!/泵房|骨折|打了|停手/.test(introText),'listener letter and previous programme precede guest without giving away the case');
+ ok(await pg()==='handover'&&/濑户悠/.test(introText)&&/久世律/.test(introText)&&/赎金/.test(introText)&&!/泵房|骨折|打了|停手/ .test(introText),'listener letter and previous programme precede guest without giving away the case');
  await a('unfold');await shot('letter-2');
- ok(await pg()==='letter'&&(await s()).route.read.join()==='koharu'&&await p.locator('.letter-view article p').count()===1,'second letter contains one line, not accepted yet');
+ ok(await pg()==='letter'&&(await s()).route.read.join()==='koharu'&&await p.locator('.letter-view article p').count()===1,'second letter not accepted yet');
  await home();await shot('one-case');await a('board');await shot('unread');
  ok(!/久世|律|临界|募款|八秒/.test(await p.locator('.board').innerText()),'second sender and story hidden in incoming list');
  await a('openLetter');await a('unfold');await a('accept');let r=await frame('ritsu');const prior=JSON.stringify((await s()).states.koharu);
@@ -118,7 +125,7 @@ fs.mkdirSync(out,{recursive:true});
  ok((await s()).states.ritsu.intro===0&&JSON.stringify((await s()).states.koharu)===prior,'undo in second chapter leaves the first unchanged');
  r=await quick('ritsu',1);await cast(r,'ritsu','objective',1,true);
  ok(await pg()==='after'&&JSON.stringify((await s()).states.koharu)===prior,'return to record then finish, first programme stays intact');
- await a('advance');await shot('pick-farewell');await a('advance');await a('advance');await a('advance');await shot('cleared');
+ await a('advance');await shot('pick-farewell');await a('advance');await a('advance');await a('advance');await a('advance');await shot('cleared');
  const saved=await s();ok(saved.logs.map(l=>l.kind).join()==='bad,objective'&&saved.route.gifts.length===2&&saved.route.done.length===2,'two choices preserved separately');
  ok(!await p.locator('.case').count()&&await p.locator('.tape-progress .character-tape').count()===2&&await p.locator('.desk-gift').count()===2&&await p.locator('#room .studio-prop img').evaluateAll(ns=>ns.length===2&&ns.every(n=>n.complete&&n.naturalWidth>800)),'two original cassettes, two illustrated gifts');
  for(const [width,height] of [[1440,900],[1024,768],[768,600],[390,844],[360,640]]){

@@ -136,7 +136,9 @@
     if (stateChanged) updateState();
   }
 
+  let prepared=false;
   async function play() {
+    if(!prepared)return;
     if(loadingScene.loading)return;
     const loadedBeforePress=loadingScene.loaded;
     if(loadedBeforePress)signal.mechanical(rate===1?'release':'key');
@@ -305,12 +307,25 @@
     $('duration').textContent = '/ ' + format(duration);
     $('endTime').textContent = format(duration);
     waveformTime = -1;
-    if (time > 0) syncAudio();
   }
 
-  function toggleMute() {
-    signal.mechanical('switch');
-    signal.setMuted(!signal.muted);
+  let mutePromptSeen=false;
+  async function toggleMute() {
+    if (MasterMute.open) return;
+    const stopSound=!signal.muted && (mutePromptSeen || await MasterMute.confirmMute());
+    mutePromptSeen=true;
+    setMute(stopSound);
+    if (parent !== window) parent.postMessage({channel:'dead-air-chapter', event:'masterMute', muted:signal.muted}, '*');
+  }
+  window.addEventListener('message', event => {
+    const m=event.data;
+    if (event.source===parent && m?.channel==='dead-air-chapter' && m.action==='mute') {
+      mutePromptSeen=!!m.mutePromptSeen;
+      setMute(!!m.muted);
+    }
+  });
+  function setMute(value) {
+    signal.setMuted(value);
     const mute = $('mute');
     mute.classList.toggle('muted', signal.muted);
     mute.setAttribute('aria-label', signal.muted ? 'Unmute' : 'Mute');
@@ -346,7 +361,7 @@
   if (audio.readyState >= 1) updateDuration();
 
   document.addEventListener('keydown', event => {
-    if (event.ctrlKey || event.metaKey || event.altKey || event.target instanceof HTMLInputElement) return;
+    if (MasterMute.open || event.ctrlKey || event.metaKey || event.altKey || event.target instanceof HTMLInputElement) return;
     const key = event.key.toLowerCase();
     if (!loadingScene.loaded) {
       if (key === ' ' && !(event.target instanceof HTMLButtonElement)) { event.preventDefault(); play(); }
@@ -357,7 +372,7 @@
     else if (key === 'arrowright') { event.preventDefault(); seek(time + 3); }
     else if (key === 'j') scan(-3);
     else if (key === 'l') scan(2.5);
-    else if (key === 'm') toggleMute();
+    else if (key === 'm' && !event.repeat) toggleMute();
     else if (key === 'c') cinema();
     else if (key === 'f') fullscreen();
     else if (key === 'escape' && game.classList.contains('cinema') && !document.fullscreenElement) cinema();
@@ -366,5 +381,10 @@
   document.addEventListener('fullscreenchange', resize);
   resize();
   updateState();
-  requestAnimationFrame(frame);
+  window.prepareTape=async progress=>{
+    await ReceiverLoad.tape(film,audio,signal,progress);
+    updateDuration();resize();updateState();
+    prepared=true;viewport.inert=false;$('enter').disabled=false;
+    requestAnimationFrame(frame);
+  };
 })();
